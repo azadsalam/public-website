@@ -1,309 +1,558 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdus Salam Azad</title>
-<style>
-  body { max-width: 820px; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.5; }
-  nav a { margin-right: 1rem; }
-  section { border-top: 1px solid #ccc; margin-top: 2rem; padding-top: 1rem; }
-  img { max-width: 100%; height: auto; }
-  table { border-collapse: collapse; }
-  th, td { border: 1px solid #999; padding: .3rem .6rem; }
-  .video { margin-bottom: 1.5rem; }
-  .video .embed { position: relative; max-width: 560px; aspect-ratio: 16 / 9; margin: 0.5rem 0; }
-  .video .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdus Salam Azad</title>
+  <meta name="description" content="Abdus Salam Azad: research on autonomous agents, reinforcement learning and LLM agents.">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root { --link:#1772d0; --hover:#f09228; --text:#222; --muted:#666; --line:#e6e6e6; --soft:#f6f8fa; --hl:#ffffd0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:64px; }
+    body { margin:0; font-family:'Lato',Verdana,Helvetica,sans-serif; font-size:15px; line-height:1.55; color:var(--text); }
+    a { color:var(--link); text-decoration:none; }
+    a:hover, a:focus { color:var(--hover); }
+    img { max-width:100%; }
+    .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+    .muted { color:var(--muted); }
+    .small { font-size:13px; }
+    .note { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
+
+    /* ===== Navigation ===== */
+    .nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:52px; }
+    .brand { font-weight:700; color:var(--text); font-size:16px; }
+    .nav ul { list-style:none; margin:0; padding:0; display:flex; gap:20px; }
+    .nav ul a { color:var(--text); font-size:14px; padding:6px 0; border-bottom:2px solid transparent; }
+    .nav ul a:hover, .nav ul a.active { color:var(--link); border-bottom-color:var(--link); }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:18px; line-height:1; cursor:pointer; }
+
+    /* ===== Sections & headings ===== */
+    section { padding:36px 0 16px; border-bottom:1px solid var(--line); }
+    section:last-of-type { border-bottom:0; }
+    h1 { font-size:30px; font-weight:400; margin:0 0 10px; }
+    h2 { font-size:24px; font-weight:400; margin:0 0 16px; }
+    h3 { font-size:18px; font-weight:700; margin:28px 0 12px; }
+    h4 { font-size:15px; font-weight:700; margin:0; }
+
+    /* ===== Bio ===== */
+    .bio::after { content:''; display:block; clear:both; }
+    .bio-text p { margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .bio-photo { float:right; width:200px; margin:4px 0 10px 24px; shape-outside:circle(50%); }
+    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; display:block; }
+    .bio-text p.links { text-align:center; }
+    section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .links { text-align:center; }
+
+    /* ===== News (dated one-liners) ===== */
+    .news { list-style:none; padding:0; margin:0; }
+    .news li { display:flex; gap:14px; padding:5px 0; }
+    .news .date { flex:0 0 72px; color:var(--muted); font-size:13px; padding-top:2px; }
+
+    /* ===== Publications (text-first, thumbnail optional) ===== */
+    .pub { display:flex; gap:18px; padding:12px 10px; border-radius:6px; }
+    .pub.highlight { background:var(--hl); }
+    .pub .thumb { flex:0 0 150px; height:100px; border-radius:4px; background:#eef1f5 center/cover; }
+    .pub-body { flex:1; min-width:0; }
+    .pub-title { font-weight:700; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:2px; color:#fff; }
+    .tag.c { background:#1772d0; } .tag.j { background:#2e7d32; } .tag.p { background:#8e6c00; }
+    .me { font-weight:700; }
+    .pills a { display:inline-block; font-size:13px; padding:0 8px; border:1px solid #cfe0f5; border-radius:10px; margin:4px 4px 0 0; }
+
+    /* ===== Compact entries (title + 1–2 lines; long text clamps) ===== */
+    .entry { padding:10px 0; border-bottom:1px dashed var(--line); }
+    .entry:last-child { border-bottom:0; }
+    .entry p { margin:4px 0 0; }
+    .entry .meta { color:var(--muted); font-size:13px; }
+    .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .clamp.open { -webkit-line-clamp:unset; display:block; }
+    .more-link { font-size:13px; background:none; border:0; padding:0; color:var(--link); cursor:pointer; }
+
+    /* ===== Card grid (many short items) ===== */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .card { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+    .card h4 { margin-bottom:4px; }
+    .card p { margin:0; font-size:14px; color:#444; }
+    .card ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+
+    /* ===== Collapsible group ===== */
+    details.group { border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+    details.group > summary { cursor:pointer; padding:10px 14px; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    details.group > summary::-webkit-details-marker { display:none; }
+    details.group > summary::after { content:'+'; font-size:18px; color:var(--muted); }
+    details.group[open] > summary::after { content:'–'; }
+    details.group > summary .count { font-weight:400; color:var(--muted); font-size:13px; margin-left:auto; margin-right:10px; }
+    details.group > .inner { padding:0 14px 10px; }
+
+    .playlists { display:flex; flex-wrap:wrap; gap:8px; }
+    .playlists a { border:1px solid var(--line); background:var(--soft); border-radius:18px; padding:6px 14px; font-size:14px; }
+    /* ===== Video grid ===== */
+    .videos { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+    .vid { color:var(--text); display:block; }
+    .vid .frame { position:relative; aspect-ratio:16/9; border-radius:6px; background:#dfe3ea center/cover; overflow:hidden; }
+    .vid .frame::after { content:'▶'; position:absolute; inset:0; margin:auto; width:42px; height:30px; border-radius:8px; background:rgba(200,0,0,.85); color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .vid .cap { font-size:14px; margin-top:6px; line-height:1.35; }
+    .vid:hover .cap { color:var(--link); }
+
+    /* ===== "Show more" for long lists ===== */
+    [data-limit] > .is-hidden { display:none; }
+    .show-more { display:block; margin:12px auto 0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 16px; color:var(--link); font:inherit; font-size:14px; cursor:pointer; }
+
+    /* ===== Tables ===== */
+    .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table.data { border-collapse:collapse; width:100%; font-size:14px; }
+    table.data th, table.data td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    table.data th { background:var(--soft); }
+    table.data td.num { text-align:right; white-space:nowrap; }
+
+    /* ===== Simple link list ===== */
+    ul.plain { margin:0; padding-left:18px; }
+    ul.plain li { margin:4px 0; }
+
+    /* ===== Two-column (Awards | Services) ===== */
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .kv { padding:8px 0; border-bottom:1px dashed var(--line); }
+    .kv:last-child { border-bottom:0; }
+    .kv .what { font-weight:700; }
+    .kv .detail { font-size:14px; color:#444; }
+
+    .tldr { margin:6px 0 0; padding-left:0; list-style:none; font-size:14px; color:#444; }
+    .tldr li { position:relative; padding-left:14px; margin:2px 0; }
+    .tldr li::before { content:'›'; position:absolute; left:2px; color:var(--muted); }
+
+    /* ===== Experience ===== */
+    .xp { padding:12px 0; border-bottom:1px dashed var(--line); }
+    .xp:last-child { border-bottom:0; }
+    .xp-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+    .xp-org { font-weight:700; }
+    .xp-date { color:var(--muted); font-size:13px; white-space:nowrap; }
+    .xp-role { font-style:italic; }
+    .xp ul { margin:4px 0 0; padding-left:18px; font-size:14px; color:#444; }
+    .xp .meta { color:var(--muted); font-size:13px; margin-top:2px; }
+
+    footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 0 40px; }
+
+    /* ===== Tablet ===== */
+    @media (max-width:860px) {
+      .menu-btn { display:block; }
+      .nav ul { display:none; position:absolute; top:52px; left:0; right:0; flex-direction:column; gap:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 6px 12px rgba(0,0,0,.06); }
+      .nav ul.open { display:flex; }
+      .nav ul a { display:block; padding:12px 20px; border-bottom:1px solid var(--line); font-size:15px; }
+      .nav ul a.active { border-bottom-color:var(--line); background:#f3f7fc; }
+      .cols { grid-template-columns:1fr; gap:0; }
+    }
+    /* ===== Phone ===== */
+    @media (max-width:600px) {
+      body { font-size:16px; }
+      .wrap { padding:0 16px; }
+      h1 { font-size:26px; text-align:center; }
+      .bio-photo { float:none; width:150px; margin:0 auto 16px; }
+      .pub { flex-direction:column; gap:8px; padding:12px 0; }
+      .pub.highlight { padding:12px 10px; }
+      .pub .thumb { flex-basis:auto; width:100%; height:150px; }
+      .videos { grid-template-columns:1fr 1fr; gap:10px; }
+      .vid .cap { font-size:13px; }
+      .news .date { flex-basis:60px; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>Abdus Salam Azad</h1>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#teaching">Teaching</a>
-    <a href="#teaching-material">Teaching Material</a>
-    <a href="#students-project">Students' Project</a>
-    <a href="#awards-and-services">Awards and Services</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">A. S. Azad</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#awards">Awards &amp; Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-<!-- ===================== HOME ===================== -->
+<main class="wrap">
+
+<!-- =================== HOME =================== -->
 <section id="home">
-  <h2>Home</h2>
-
-  <!-- Photo is inlined so the page works as a single file; a copy is in images/profile.jpg -->
-  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/6xaJSlACEQAAAAEAABZ/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFllqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjZmZGI0ZTdiLTYyNDUtNDdlYy05YWM3LTYyYmZmMTBlNWVkNwAAAAOUanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuWp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoEWF3XXJgeVbM5umA+ze84QAAAG1jYm9yo2lkYzpmb3JtYXRqaW1hZ2UvanBlZ2ppbnN0YW5jZUlEeCx4bXA6aWlkOjFkNWZkYTA1LWZjOGEtNDkyZi05ZTU4LTEwNDBjNjY2YzU2YmxyZWxhdGlvbnNoaXBocGFyZW50T2YAAAHianVtYgAAAEFqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmFjdGlvbnMudjIAAAAAGGMyc2iTze34YdnjsqwkLCtfPVKZAAABmWNib3KiZ2FjdGlvbnOComZhY3Rpb25rYzJwYS5vcGVuZWRqcGFyYW1ldGVyc6FraW5ncmVkaWVudHOBomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCD0Ts4zzyNUQgmJIfn3brYL3OjBQIGFqMiUS4RglSoLKRmYWN0aW9ueB1jb20uYW50aHJvcGljLmNsYXVkZS5wcm92aWRlZGpwYXJhbWV0ZXJzoXgfY29tLmFudGhyb3BpYy5vcmlnaW4tY29uZmlkZW5jZWd1bmtub3dua2Rlc2NyaXB0aW9ueGZDbGF1ZGUgcHJvdmlkZWQgdGhpcyBmaWxlIGF0IHRoZSByZXF1ZXN0IG9mIGEgdXNlciBhbmQgbWF5IGhhdmUgY3JlYXRlZCBvciBtb2RpZmllZCB0aGUgZmlsZSBjb250ZW50cy5tc29mdHdhcmVBZ2VudKFkbmFtZWZDbGF1ZGVyYWxsQWN0aW9uc0luY2x1ZGVk9QAAAMhqdW1iAAAAQGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaGFzaC5kYXRhAAAAABhjMnNoYIMxO/BuGYho3A9WmhglAwAAAIBjYm9ypWNhbGdmc2hhMjU2Y3BhZE4AAAAAAAAAAAAAAAAAAGRoYXNoWCBaw9ArUIgrNz1gOHEC+IgxoY4DFuV6EATgaW5YCHC7c2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBRmbGVuZ3RoGRaLAAACPmp1bWIAAAAnanVtZGMyY2wAEQAQgAAAqgA4m3EDYzJwYS5jbGFpbS52MgAAAAIPY2JvcqVjYWxnZnNoYTI1NmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6NmZkYjRlN2ItNjI0NS00N2VjLTlhYzctNjJiZmYxMGU1ZWQ3L2MycGEuc2lnbmF0dXJlamluc3RhbmNlSUR4LHhtcDppaWQ6ZGM0ZDZlNWMtYmE0ZC00NDY2LWFjYjctNTc0ZjY5OTgyZjU0cmNyZWF0ZWRfYXNzZXJ0aW9uc4OiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIIPROzjPPI1RCCYkh+fdutgvc6MFAgYWoyJRLhGCVKgsomN1cmx4KnNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuYWN0aW9ucy52MmRoYXNoWCCV/TrM1F2DYgyuj2Zunwpt4x1FhFmVxY/krRIWCQa8LqJjdXJseClzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmhhc2guZGF0YWRoYXNoWCDafEoJVRhHYtc9ZhV46n+kYpnIsdmGWA2r8BTFxWx9QXRjbGFpbV9nZW5lcmF0b3JfaW5mb6NkbmFtZW9BbnRocm9waWMgRmlsZXNndmVyc2lvbmUxLjAuMGtzcGVjVmVyc2lvbmUyLjQuMAAAEDhqdW1iAAAAKGp1bWRjMmNzABEAEIAAAKoAOJtxA2MycGEuc2lnbmF0dXJlAAAAEAhjYm9y0oRZAhKiASYYIVkCCjCCAgYwggGNoAMCAQICFEDloAruwjnQvriD+gZCBT1nVRMAMAoGCCqGSM49BAMDMEkxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMS4wLAYDVQQDEyVBbnRocm9waWMgQ29udGVudCBDcmVkZW50aWFscyBSb290IENBMB4XDTI2MDgwNzE4NDM1NloXDTI4MDgwNjE5NDM1NlowRDEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxKTAnBgNVBAMTIEFudGhyb3BpYyBDbGF1ZGUgQ29udGVudCBTaWduaW5nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmHoKa8tQGAUU1TS9QqU5W0Tp2N3XsvlK7BfQt6YWKwEzd2R3/dzKPEUDdCjlLjp9fT+KFjRVnuZ9v0oXvTe3k6NYMFYwDgYDVR0PAQH/BAQDAgeAMBUGA1UdJQQOMAwGCisGAQQBg+heAgEwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBTOUeIEgU5kWyP448TPmj6cwddcwjAKBggqhkjOPQQDAwNnADBkAjAxcx0UngF60stVjs5G4T2eiptsBk5mf9oCtfJPAUBl8qs/PEXa8+gk1/X5QJ2DVcYCMHBfXN31YapiSqYvlIWrDVDJKOvXMl+kkz37Wt0PBI8sw486Mq6JeOhT+lRR4b1HCaFjcGFkWQ2eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9lhAfsDhwpWX2PYmWJtKxcLIEFbepvoS5GGeuXuxEQFIiNpeDL8ODtmvl+yY9LpB1WF7l0qzUXz0VCK9ZoxWbzgYLv/bAEMAAwICAwICAwMDAwQDAwQFCAUFBAQFCgcHBggMCgwMCwoLCw0OEhANDhEOCwsQFhARExQVFRUMDxcYFhQYEhQVFP/bAEMBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAgUBkAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APtP/YpyJsWm06gB6U/ZQlO6/wDAqAFT7lO2bKYibFqZPnoAZs+enpTN+9qf/t0AH8dO/jo2J96hKABP71Cf7NPp9ADPv0fJ/DT3+ShKACh/k2UU56AD+Cj+Cin0ACUUUUAFH36KKACn0UUAMoRKfso+4lABso2Ub2/u0ed8+2gB2yjZT6elADKKe/yN/vUx/k/2KADZT6Yk2/8A+IqX/gNADf46d9yh6E+egB9M/joT+7T6ACjZT6KAGbKKlptADNlFPp1ADf4KKdRQAfwU3ZTqKAB/71CUJRQBxqfcp2ympUtAD0+7toSmfx1LD9ygB709PkamUfx0AP2fPTk+9toRKHSgA2fw09KZDT0/u0AH33p/8FM/jooAfR/Dto/jp1ADU/u05KKelABRRRQAUbKKfQAUUUx5tn8LP/uUAP2Ub6Y8yu237lcf4z+K/hXwBE7ahqttDL/zxe6VP/H2fbQB2CTJ/C1DzRQ/eb5/7lfGnjz9vCzvLxIPDk9pbRebs864gd5f+AJvSvBfGH7SeveJ7e9a81rWdSt9zp5O37Laf7nyv+9agD9MLnxbY233mVP+2sX/AMXViHXrO8X5fnf7/wAnz/8AoNfj/YfFG+s7pJ4GazlRvlf/AFu3/vr7tdrD+0/4jtpUlinnuX2/LNLdSo8T/wAezZsVaAP1NTVd77VlVP7vnLWLr3jyLw9b+bctAn8C/e2N/uPX50p+2N42SKKJtX2RbdjJfRLcIyf7b7N7Vzvi39pbxL4tt7e2udTg2Rbvnt1dP/QqAPurW/2rrHR9kVzpF3+93+U9vtfft/uVyt/+3PpVsvmr4e1K5iXY8ssPlP5X+/8AP/uV8Uv4w8OX8UXm6RLfyo3zfaLzYkvyf3F/4BT/AA9rGg2cqebosiRJ87fZ7x0ff/f2f5/joA+09H/be8IaldbZ7mfTZf8AptBvT/x169I0r9pnwrf2qXMWq21zabtks0Lf6rd9zejIjLXxZeeIbGbw+jQafpd/4cdkTZLZxfaLL5E/jXZu/wB/yq80159I0HUfP0O+lhtPk22lxK7uj/3El/u/79AH6p6D8V/C/iqVItP1eDzW+fynbY7/APfVdajru3L/AMCr8hbPxgzxJBLPBCiv8tum5Nj/APAK9o+Gn7QnijwfdW9tc3lzeWkqr5UMV19oi2f3HRn+X/vugD9FU/1r/wC7T68U8B/H6z8bQI2lKtzLEu+eGaXypYP7+75PmX/b+Va9O0rxtp+pRI+7yUZfvv8Ac/77oA3aKhSZZt+1qmf7m5aAHU16d/BRQAUUUbKACiin0AMop9FADKelMp/8FAHGJT/v0xKf9/8A4BQAfcp6P/FRs3/doTbtoAlSnp/epiU+gCVH2L92j+OmU+gASihKEoAfR/HQlOoAHo/goooAKKfsooAKKKKACh6N6f3q4/xt4/tvDa+VFPB9oZvKa4f54oN39/b/AOgUAdHrGsWej2/n3kqwp/t15p8S/wBoHSvhpodxfXLW3m7tkUTz/wCtf+4leD/Gn9oHSPBlvd3325dV1i33xQPdruTzW/uJ/sfPXwf8RfiXr3xI8Qy6nqd9PeO33Yfn2RJ/wL7q0AfSvxU/bb8R+IfNgfU4La0ben2HSWZNn+28v3n/ANz7tfO+vfE6e/2eQsrys29nRVTzf/Ztv/A/+AV5695bW29Z7lryX+5afcT/AIHUP9vXky/KkVhF9z5/v/8Aj1AHYXPjPV4bBIFuV020+XbFb/feuffUry5lllaVpt3/AD8fJWbDNLudmZpnT+PbR802z5l2f33oAuvqU/m7VZn/ANh6u/2lvi82BlS4X7zu38P+dlUraGSZEia52J9xXTfvT/xyqkn2nTbrcv8AH8//AF1X++lAFtNblhXcrb9n3k/9kq2mpb089WXyt2z733a5+Z1hndovkSX50+X5N9Mhm8l327tjL8yPQB1ttqXkv5TN8jrs+9XQW2trMz+f86fcab++n9+vN0vFSDyl+f5t/wA9Xra8ZJU3NvZf46AO9/tX907K0s0S/PK7ts3/AD/3K0tN8crYWF7Z2y7Le9bfLC8SPu/ufO3zV567/Y1dmRvsj/elT/ll/t/7tXbl/wDRYp2WPypfnV9uzZ/uPQBsJeLcrKu5of41Tc9W7DxDLpvyx3Oz7nyO2zdXPw7Et0Rvuf8ALKZPuN/sVn6lf3NtE8E6/abTd8u/+H/4mgD3jwB8ZtQ0TVLe5+0z/bbVk+5/rYv/AIpdtfavg/4qaR42sNPn0y8/sTVbhYt32ddkTP8Aff8A2f8Ab3/3a/MXRL/fr0LRS/Jt+aV2+5t/v16Bo/xFn8KpLLbM0Lsr27bPk3qyfwOv+/QB+ltnr3iiwiS+ttVgvLR13siWvlP9z+NP4W/4Atdx4M+MemarKlnqcsFnds2xfmTY7/8Asrf7FfnJ4e+N/izx5dJAutT6VbuqJ5vn77iV1+4if7P3P4KY/jy5+Hvjx9O1edtYh8hnluEndHV/n3/7uz+5/v0Afq5DeLMnystT799fN/wH+Ma6ra6Vouq6h9p+2Qebp13cL/x9Rf3P95PuV9EWz7Pl3b0/hoAt0UxKfQAUU9KHoAZso/joooAKKKKAOMp6UInz09KADZ89OShKNmygB/8AHT9lMT52qVPkoAHT5KelFCJ8lABT6YibqfQA779H8FCUUAFPplPoAKKKKAGu6p96med/0yZ6d/y1/wCA15b8dfjHp/wl0GW5vJ4vtEsX7qJ2+f8A74/ioA2vGfjyDTXlsVlWGVF3zzbv9UtfEv7Rv7SGnTWcWh+HJ7tLeCXfdXHyRb9v39n8S/N/n79fP/xU/aH1rxtdXtt/a8iWUrfMiM/zf77r96vHLzUmm/iXY/3qANvxJ4kn8SXr3dy2zf8AJsTe+1q5/wC2NfxReUrJEjb2d3+9ViGaW5l8pYF2bdm96E0r5Xi3Rb3+6jsyb6AKN/5CXHzebsZt+y0/9AqJ/wDW7v3VhF/c/j/77qxMipP5at/pCfJ8i7Nn/A6ifTWR9zRRu/8Atq7UAQ/b7VGfc2//AG3bd/3xVizuYH2Mlszov8f3Ep8Nt825ltoU/wBhNlaVtbRTbIvK/wC/1AEFtqSwvtXbCn9/Zvpz3MV5EkE7N8rfL82/ZWsltFbJ5ssDJ/fd7Pen/jr0XNnZzI/zQbH2fci2P/3x/lqAOUdGR3tmXfuXer/wNVeZ2T5lX7n/AKBWnNYLcy/Y4JYnZv8Aj1/v7v7n+f8Ab/3az5oblEdZ7NkuLf70L/I67v8AP/j9ADN+x/lX5G/z/wB9VdtnZ2Rl+/8AxJTdNSK8/hV0+5s/jrQTQZU/fwNsT+F3+43+xvoAsW1yrr5W75G/1T/3aRJnsPNi8hporj/W2+35P/2v/wBqnw6a0yeVOuy4+59z56tvbfYNkV9FHsl2JFL99KAK9n5ryy2u3en31l27N67/AJKZeQypLFKrM8UsXlMn+7/+3/45Vi5vJdNuHiWKX5F+59/7tFteRO26VVeL76P/AHf4v/i6ADSkWFU+7sX5/N/vv91ErThm+2RXETS/JF/G/wD7JWV50D+bFE37ppXdU2/xbNlX/t8Vnp1vFKyu7f8ALZP7/wDsf98UAeo/CW/g8PeI7LdLHbOs6vePcfcii/55fL/n5K7j4r6DZ+JLfRNX0i2itnvPNt/Jh+T5vvomz+9sfZXiU15Y2ely2dtFcpLLPvV0+T5/n/z/AMArp/CXxFvvtWiaC0v2myinR2hml+Rn/wAu/wD33QB7H4M+JGlab4P8OfbLyRNV0G6lRUdvuRNv+R/73zbK+8PCXjO8e1t5223mnzwRXqvEzO/lMn8Ffk5r2lXOj3qXkqxvb3U728sKbP8AgHyL/F8lfb37OXxXns/hVo8ErSzXFg32KBJVVHd9+x4v+Ab/APgW9KAPsjTdSW/gSeCVXib+OtJNrpXium+M7OzV1ilbyt29vl+8/wDzyRP73+f4K73w94zg1Vkiif733EmVt/8A49QB2FPqvDMzqjfwP/cqVKAH0UUUAMop9FAHH/x0UxKlT52oANlP2fJTKfQA9KdTfvvTqAHpRR/BT0oAESnU2nUACU+mJT6AGU+hKZQA+mPRVXUr+LTbOW5l3bEWgDnPiX8SNI+GPhK91zV7lbaK3ibYn8crbPuJX5H/AB7+M2q/F3xDcavqdzsi3fuLd/4Yv4Er1j9sP42N488ZS6es/k6fYK6LDu+Td/fr5Pv5t7/eXf8Aw7/vtQBXublEdNm7f/f+5T7OHzm+VokT5naZP4KzNSvPnddy/d2LVSG88lkZfnTd9ygDrftLvvVd0Np/vbHemvfrbW+7f5Kf7fz1nwpLt/ftHvZvli3VY1vyPssXlK0z7d+z+D/foArvqsTxfut2z/xyiG585flf5P79Z6O7r/qlSpX2vF/rfkT7qJ/foAvWfz3G1Fi/ub5fnrah0pXV5Z75Ydn3kRmT/wAc2Vyv2+dNiwNHbP8Acbe3z1atryWHZJJqux/nb733f/ZaAOg+zRQ/LBFLcui/f3f/AGCVi373Nmjr5TJs+T5NnlP/AOzVU+3q9x58t9PeJF959iJ/6F9+n/8ACQ2MO5YG1DfL95HZdj0AYial+92yrv8An+V/uOj1etvEkkyot3I80sW5F/2ov7lMvLP7ZL81t9mib+N/kSmXnhu581J4EZ0+X/vr+OgDQhTZdLPZt9pRvnRN33//ALKu78PXNjf2CLFLs3r80Vw38f8An5a4S20S8s4JVVW2bfNid6uw6bKipLArQ3cX3rfd8j/7lAHV+IfKtokWJvni+7Mjfdf+5Wemvf2xE9i3yXC/8sX+5L/uf53Vlb2uWdWlZHb5Nn8Dp/c/z/8AtY94mx9u6f5PnX5fuPQB0EzrDeotz5cNv/DNK3zxPVezv4Ib+W2aJtm3zYvN+5v/ALn/AI/WDquqz3+lo0q/Ovyb0qvYXkr7VZfnt/nV0/g/v0AXkm/fptb/AJasjf7NdE7xPFaNL/yy27U3fxVw77kvfNZdn95K2JrnztLSddruu9NlAHUPebLVPKl3o0v/AB8bfv8A9/ZVvwlNLczveRNvuIN7qjxfJsXZ/HsrzxPENzv82L7m35UevUfDmpNo3w/gu0ngN7qk+6W3lX/VRRf8C/j3v8n+xQB0XjDWIE0HR7GBp4b1521CeV1+4+zZsT/vv/xyuw+GPxIbw27qzNeRXCvcfZE+55/mp89eReOfGEFzqUX2G5W5SyWLbN5Wx3fYm9/93+HZ/uVD4V3Xmxp7lntP+WsUXyJKzfwUAfZHhL4wX15exW0uvW2lI/mvPcbkluG3J9z5n/8Aia9m0HXl1XTbKKLU9ZvLiX793DdM/wC9/wByL5f/AEKvm/4e38CT6hBo/wDYn2hokt/tFpA/+i/IiO6PK/3vv/3mavavA2t+FdSlsrW+0+20155Vt7G7t12I9x9/zZZf+AfIj/N/6DQB9B+DPid/Yk9vpmuX0tzu+SLUZV+98n/LX+7XsttN53z7v++K+dfEnhK5tvDlvqtizXKW+/zbdNjvsV9/yf7Pyf8Aj+6vUPhprC+Ulj832dl32u/+Bf44v+Af5+5uoA9Ap1Np1ADdlOoooA4pP7rVLDTacn36AHpR9yin7KAHJRRT6ACn/wAFMp9ABTqKKAD+On0UUAMp9MooAN+yvmL9rf4623w90hNPiuW/tC4ibyvK/wCWX+3X0R4n1uDw3oOoanctst7WB5Wf/dSvxy/aQ+McvxI8YXF80q+Vt2RJ/B/n56APP/FWvNrF/wDadqu+53+f+OuOubmXe+6NU3/d2Us2pfOi/K6fPupJvKf7v39n/fdAFCb53+8r7v7lOsEa2d512+V9z56Ps3z/AHv9vfU3y3Oxd3z/AH/3P8dAGrbbX2Tyy70Zvmf79RXM0s0rtFK3/XFKhsJl+S2gbe8v8CfJVjZvd4Lb9838Tp/6BQBU3xb9rbn/AOBVS/0m5bbFE3k7vv7q66w8MeTEks6rv/55VpWeg+c8q7f92gDjbbSmSb5Wld2/5Yw//F10Fnpqwt8tm1y/+3P8ldhYeFdny+Vvfb8yItdLpvgaV/vRLCr/AHdnzu9AHCQ+HmmTzVtoEf8AuJ/ndWtYeA5Ztkstsqf8Br13SvBkVtEn7pd/8T10cPhW2SLzf43+egDxaH4bqn3Vab/YeuhsPhuqbPlV03f3fv16xDokXyKvz/7laUOlKn+x8vyulAHks3w03wfuoF3/AOxVSb4aM6PsZk+XZ8n8Fe4eSuxYli85/wCJK0LPR4LnfFKvyfx7KAPmq/8AhjqEPy7mdG/vqmyucvPAE9tK/n229Fr7Dm8KxeRtWVtjfOu+q83gNbnf58S/Ls+dIqAPje/+HX2m33W1ivz/AHnRnfZXCar4P1DR5fPbds/h2Kvy192v8NILOyf7MsqSo3zS7fvVzusfDGz1WJ1lgZ3b/lts/joA+J5raK5i82W5i+0fc+Rvvf8AAKdbTLcxPYszW27+O4+5u/2K9+8W/s6rcxTNp8Tearf7leL6r8OtQ8PXTreR/Ivy79u9KAOUm0vULCfdLEyf3f41+atG/wDE1x/ZtvptrFshRev8Ur/3v/HqTUdNYRf6KkjxJ/Bu2ulYmxUfau5H/h3/AHKAOj0eT7HaywQQfbNQn2bZXT/VfxfJVTUrmWw1F1+0t9ri/dNNFLv3/wDA6E82awedW2W6xLF8jfxVX0qbT7O6iefz3iX5/wDdoA9r+Gnh68vILJ01GfftWVIXnf50/jiibZ8sr79n3Pvf+P8Auum6JqttqKRRL9jt55Xi/sZ4vkliX7j/ADf8tdj71+RfufIj/dryL4VpAkFlqErWWsO3+j2aefLFcWW10dPkX5W+T7mzd/ufJX2L4Y8W6D450a0XXtPkuX+Wyg1a4g8qX/rk7/8AAG27P7m9Nj/LQB03wK+LsGq7/Dl9KqW90v7p5pXf59n+q+b5t3yP9/8A2/7le9abC1hFp9yu5Lv5ZW2fxff/APs0/wC+K+PPip8KNV0rfrmgz/bLuw2S/aLRl33Vv8jJcf7yfd/2tm7+/X0p8BPiRB8V/h5p8vmx/wBq2reVL/0yb+Df/vp/6A9AHv8AbXP2mJG/vfx1NWJoM3nWES7fni+RU/8AZK20f+79z79ADqKKKAON++9OpqPTk+RqAFT7lSp9ymfNT4aAHJT0plP/AI6ACn/wUb/kooAdRTf4KdQA+iiigAeq8zqiOzt8iVLXK/Evx5pHw38K3etauzfZIP8Alkn35X/uJQB8r/t+fGC80HwymgwXK2FvcRO91/fdf4E/76r8wdVuZbl4t23Y3/LGvWP2jfjHefGD4ianrkqy22n/AOqtbd/4E/gSvGrm/Z2fylVJf4n/ALlAEU0K7fK3t8n8CLTEmbyNrbvkb5ZUpk1/sT/lnc/7f8a037T538X/AH2tAEs0zJ8yxN8v+z92izuZ7y48raqf7/8ADUTzNNL5Sy71b/ZroPCvhufxIzwW0DJb/wDLWX+9QBY0ezl16XyLRG+zp/rbt2+9/wDY13GleGIraLbEvyLXpHgz4e2elW8SPBvRdnyf7dda/hiLe/yqn/AaAPJ7Pw3PeS7m/wBVXQWGlfYGTbbf7bb67j+xIrNfM3bP9imW2lM87s38f9+gDKsNKZ/4VR2Wur0rSokZFZfn/jerFnprbE27t+35nrasNHWFk3fO/wD6HQBEmmxeb5Svv2VoQ2e99iqz/wB7+OtBLPY6Lt/3a1bOwRH+Vfnf+CgDHSw+dGX7n996sfY2TZEq7/7v9yt5LBdqM38P/fFO2LNK+37i0AZVnprJ80v96ugs7PyZUXyvvf8AjlW7PyN259qbf9qtKz8qZNjLvf8Ai/uUAVYYYLZv38W9P4n/AI62Iba28hPKXen9x/npyPE8u5m+/wDdqxbW0uz5V+Rf46AK80Nt8m7d/wADp9t4Vsbn5miV99P+zSv8yxL/ALVaum3PyRebAyP9z7tAHNXPgaC2SVUXfv8A/Qa4/wASfCjRfElq9tc20cLt/f8A79e1u63KJtZdm77j1g6lYKl1tlVUR2/77oA+LPH/AOzqthua2g+R1+5Xzv4w+Hsuju6yxN+6b7/9+v028T+HoLmzRfm81V++/wBzbXhnxR+GNnf6b56r8/8Af+/QB8KWc1zNby20Cqm1v9Tu2PVzUb65tLNGlgtm2tslSa1XzV/3t1df4n8AT+G/EG6Vl+zvvdti1w+qu9tq00F432lG/db/APaoA9W+Fnj/AMLWunX2mXGlNZzXTxMup2jt+4ZH3fNF/c+/9za3+/X2Po9/p/iS6mvtMvFv7i9X9+9pO0tvdRSp89u7y/8ALX7m1Jdrbk/jr87YbOXw3exRN/qrpd6yp/cr0XwB4/1PwZe+fbXjQpLsSXZtdHT/AGk+6y/7FAH3n4M+JbaP4mt9Pl1BtS0K6i32M1x99fuf6PL/ABfJ9z5/771yOj+Kv+FCfGv/AIl8+/w5q0u+KFH3/L97Y6f89UZ9n/ANteW23j/Q/FVnaXL+Zpuseb9oa4tG/db/AJ/n2f3vuNv3/wDfOzdXYfEi8tfHmg3Et5B9m1iz8pJZYZX/AHrf8srhE2fd+dFZ/wDbSgs/RLw3qsF5E9zBLviZt67P+Wu75/8A2f8A8crqLb5Gf/a+7Xyv+xn48bxb4FSCeVnvYFZJd7fPvV9v/ANnyfJ/ddK+prOZtnzbfk2PQQWqKKKAONSnbKaj1L/BQAU/+CmJRQBLT6iT7lWEoAZT6ZT0SgB38FH92iigB9FCUPQAV8Ff8FCPiFLDBDpkU/zrL8v9yJPvO/8AvV9y69qUWiaHqGoTt+6tYGlb/gNfkP8AtY+M9Q8f69LPfS+T9gb7O0O75GZvmf5v9jZQB81X9y1+21pf3SNv3/36z7m8/wBH8qL5NzVLf3C7X2rst/8AY/jrP/1zI0rbE/hoAejskW5tu3+Hf9+j+P8Avv8AwJTHRvNT+4v/AI7W34b0Se8liVF3u38FAF3wl4YufEN/8q/K7fM9fSfgPwNFpSxRfc2J/wB8Uz4b+A10S1iWWL/SNvz/AC16bYWez5l3fe2fPQAW2mrDEjS/fRKm+zed8zO3+5V13/cfMv8A+3UT7kfbLQBnzWbea7Ku91apbPTYt+5lp7zL/sp/sVdsNrpuZfnb7tAFjTf9ajJF5KItbEKM+zav3/k2PTLa2WZE/dN93Y1b1tbfc27n2r82+gCj9g2fK3yJVhEnREjiX/eeryJ+9d9u92+6+37lWPlm2LP8n/TX+89AFd0ZLXazbNtV9k/++n397tVq5m+XarM6ff2OtW0Rdnmq3yP/AMAoAr22myvdeV5v/fDVsW1sqbPvbP79Ps9Nk81GZtm/5/8Acpz2zeejN8iff3vQBoW3lI+35X2fOta1hf8Ak71/vf36wYUbzdqqvzVYtrNtnmy/O/8AH/sUAayXLTXHy7fu7E+WpX3fJuX5/vq6VUsLaeaXzYm+StB3be6yt89AD02o+35nT/Y+epb94rm18pvv/wADp8nz0Q7d/wC6+f8AvJU0MPnKj/N83yUAc5qUNzNAltLtfY3+u+//APs1wmsaUrxPF/f+66bFr1jUtKns1SeD50/iSuN1ubzrpGi+d2+T/foA+d/HPgC217TruJl2XEXz/P8Ax18b/EXQrrStel8xdkW52V/9r/8AZ2V+kXjOw+2WXyrsdPk+78++vmr49/DffB9us4POt02v937r/wBygD531KZba6tLaWJURLr90j/wfP8AxvT7aFrCV4Ivv/w7/nRKdeWF5bJZTz/vopW+V9v+3vp81zBNOk8Ss8TfI399KAOj8N38qXEXlMqPu2bPv17r4b8ctc2sVs0ttbIqrb+dMu/7ru+z/d/h/wC+PvfJs+fLOZoX81ZfOi/57J87pXXabrG+Lav37hkf5PuO/wDfoA+mv2XdebwH8WEtp52S3v2/1P8AAz7/ACnRP73yuj/8Ar9I9NufOgSXeu/bsfY3yV+Rnwu8TwaV4mt4r5dj7f8ARbjzW2QS/e3/APjlfp74M16W8g0+efa9pcWsX3P9pKAPS6fTKfQBxX8dOptS/wAFAAibaen3KYn3KeifJQA5Pkp9Mp6fcoAelFCUfwUAOSjZRRQA9KH+/RRQBxXxjuWh+G/iVkl8l10y4ff/ALsT1+NPxs1KCHVL2xi2/NdebO+7e7P/AHHf/wBD/wBp6/U79szx4vgb4PahKrbLu6niii/3FdHevxk8Ya3Lqur3crsz+a29v9v56AOfuXaaX5qNn3F2/e/gqWGFn+dvv/w1oW1t5O+dv4P46AK/2NUuIovvzP8Aer3v4S+D1uWS82r8n3a8f8DWcuq6p5sv3F/j2/xV9i/DHQVs9IVvKXZtoA6DSrD7NFub/vitB0Xf9/8Ai/8AHKa7/wAG3+Kobl98T/L/ALtAETzRea7N9ymTXLP+9+4n8VVZn3ptdl31Ck38St97+/QBpw2e9/l/irY0qzZ/mZl2J/s1hWzyw/vZW2IlbVg7eUksrb3T7qPQB0ELrbI8Sf3v+AVYhv2mfbAqon996zbN12OrStvf72xv/Z60rOFvNRVbyUT/AMeoA1razZ9ksrf7fz1YSzV/m3fI71LsZ1RVZdi/x1oW1tvf962zZ/foAqQ6VvdFX7i/xu1Xn01Ui2fc3/3KdMnksiqrbN2/fWg6QXOxZ5dj7f4KAGwwxIybl+T+F9tOudMaZdzNv/4FV5IYnXbtbYv/AACrEPkbPvf3KAMS20poUVmZvNT5/u1u2FhLs2tErvT7a2VLh2/uf7FaFmivLt83fv8A9n7lADdiwsn7jft+fYlOSFZp/l2/e/u1p21s3yIy75W/jqX7Bs+63z7v4KAM9IbZ3f5vn3ffSiFJYW3fwfxb6sXNs27cu5E/2KqJMnzr5TbF+TZQBNv85Nrbk/365zUrD7MqNFEqba6BIfvo7fw/JUU1tFNFKsrf7dAHnmq6V9vif+N3+9/c2f8AsteaeM9Baawu9PuYont7r5PNf+CvcLnStlx56r+92/On8D1x/irSmvF82KJU2/IqP/foA/PL4wWdz4Puv7M/5dGi+fZ/G/mu/wD7Pvrj/syvLt/5d5VR9/8AeT+//vJX0B+054Pg+ypebWTZK+5/vuu7ZXzZ/pMNvaXMCs9xatsZEb/gaP8A+h0Ab2m/adKupbaXbCsWz54mR9n/AMTXW6UkVysTfukTzfv/AMH/AAOuKtryK5s/tO1obizZUaVF/wCWTf3/AP0D/gaV1WgzeSm6BV/64v8A5+agDq7C2Z5f36+TLB8jpu3/AN/fsr71/Zv+K954n0HR4LydZmtZ1+dF/euqptdNn+6+/wD4B/sV8L2zwXOlxXlsv+kf6qWH/nkv/wATXq37OXi1vD3xL8P6hLL5Nk862t4j/P8AK3yJQB+qulXPnWUXzb/l+/WhXOeD5lfw5p7K2/5flf8A2P4K6OgDjESimpUv8FABUtRJT6AHJU38FMSn0ACfcooRKP46AHU/+CmU/wDh3UACUUyqut6rFoOjXeoSqzpBE0uxP4/9igD8/P8Agp34zlfXPD+gxT/6PFA0sqI38bP/APYV+eX2Npv9Jb/vivoL9rrxDc+JPiXdteSs8v333/3v40/4A29f+AV4QiNqUsSrtSLdsZ0/joAZDpvky/N8lOuYf3Xlf98pW2iLNcSr/wAsov8Ax9qz7+b/AEfd/G7UAdR8ItBa8v4oovn2S/8AfdfXGlI2m2/lf7Kp8n/j9eFfA3Slhl+1L/wGven+e3T5m/vtQAP/AKqs+5mV3qzczK7y7Vb/AGaxpkb+NvvUARTXOzf5qs/z/cSnwzfuk/j/ANys/YyN/wChf33q7bTRJK7bW+9QBuw7tyrubZ9/5627aFHg8pfn/jrMsLaW8TbGrb9v/fFW7O2aG32ttS4T/wAeoA0Lbckv+qV/l/vV0EM2y32/fdqykhb7Oku1f++a1bO2im2Kq/Orb1f+5QBu2yed5SyqyfwfI1dHbaa39790n9ysLTZltt7S/wAP3a1dHm+zbIml/wC+6ANiawi3fdZ3pjwqlx8235/kWs99SX7R8vyeV8lCXio6NQBrWzq8Tqu7f9ze/wDuVdSwi8pIv4PvtsrES8i83arMmz+P79aCarLu/dKzp/GlAFuFFRXi/e/8AqW2miRPlf56LC/Xz/K8pv8Af3VYufKhT5fK+b+N6ALdhefv925kfZ8vy/cqw9/9mlRmVfvf98VU02ZU2ean36mubyB28pvn+WgCx9si2blb/gG6q7vElxu8r733XrMtnX7RKrfOkXyLsrTs4dkTqvzun3d9ADpk+R/l2S/fVKa6MnzL/wCP/cq15PnW+7/ZqJN397/YoArom+J9rK+z51rMvNNW5tfKnX59u/5P738dbb2H73dt8mrCJ9p37aAPlT49+FWv/Cmu2MsSvKmyVX2/w76/Pp3azvfKl/co7fK/9xl/v1+rfxg0T7fYO/lfO67G/wBuvzJ8eaJLYeIbuBl2IjP9z+OgCrZzN887Ls+X5vKT+D+Pen8a1oaV/wASrUolillmi+Xynf8Auf79Ymj3LW1wiNL51v8Aw7/v11cOiNMqS2bM8Mq7P+Af/YUAem+G9KbynuYGi2N86pN8iN/n+5XV/A3w9a+JPiXaaVLuS3v2e3VE/wCWTsj/AMf+w9cZ4RmnudIfdteWJVeX/Y/20/3H/wDHd9dr8ItVgs/iRol5JOulXCXX33T5N6/c/wCA0Afpd8HPEMuseD7RpW/0i3Z7K6Tdv2yxV6bXhXwo1WL/AIS/WFXdC+qRRah5O3Z8+x1d/wDxxK91RPkoA4pKlSmJQlAD6em6j+Onp9ygByUI+6mf8Bp//AaAH05KalO/goAKen92mJT9m+gBj1z/AI2RU0G4afa8X333/c2r83/sldHXm/7Q73ifBjxX/Z6s999jeKLZ/fb5aAPyC+N+sN4q8X6teNuT7ZdNLF5339u92/8AZ68587+zbCW5aJk81U8hK9O+NOjrpXjJ7ZV8lEit/N3/AMHyI+z/AHvn2f8AAK4d7OK/3rOzQvt+V/4KACzh+zWCSqy79v8A4/8Ax1zlzN9sT/YeX5a1dem8m38pZf8Ab+es2H520+Lb/rZ6APqL4S6V9j0i3aX5Pl3/AO/Xpdy+xEVW3v8A71cv4Gtvseh2n+3FW29421GZV30AUXm8l33NsRv4KzbzUvm2qjb91O1K83/L9ys1HWaL5Ytny/foAYl/K9xu+X/crbs7xn+VYl2b6o2dtFMz/L/sM71rWf8AZ9tL5Sz/ADr/ALVAG7bXM+3b/Hu+ZPuVsQ2Erzo0US7Pv70asTTfsbsjKzfJ9167Wws1RUZV/wDZ6ANHSrBZkTczJ8nzb60E03fK7RL8n8Lo1WtHs4n2bvk3f7VbENnFC6Krts/id1oAzdjQqm5tn95KtJ5UOxmb59tSvYb9/wDc3fLsqb7BLt+Zfki+T7tAGekKwyv5UXybfm/3Kt7/ALTYJt3Js+T5Kl+5s/dNsf8AuNUUz/v/AOHZ/wCOUAS6Pt+0fe37vu/LXR+dFDb+UvyPF/B/t1j2F4yM6rE2z79Suly90+5f3X9+gDYeb54tvzu/yPs/jo87zn2sv3Pu72qk/wC5ZG+Z6sJeLNKitH8jf7NAG7pvzxfLt3rV25s1m3sqxv8A7ezZWbYXkVm+2VfnenTXKoqeU2/+P5P4qAGppTW3735d/wDu1oaU+x3Vtrvu/j+TbVFNSimTYs6o7r9x6ihuZYZfNXyvm/goA3Xs5Zpfl+SLbU32bZK+37iVmW1zO9667dny10qJPcxeaq/PQBmzIzxJ93ev8FSwp/o7r/qZU+ffWhs3/wDAfkqvMmxXVtqf3NlAHGeObPfpDbt29K/M/wDaN0dtE8a3e2Jfs8rL8jrX6h+IUnmtZf76f98PX56ftgaJ9m1KKXb8n3N+752/ytAHz/DYR3ksTfL8/wDfV0/74ru/CXn20TrE3nbG3qn9+sLwfpv2+ylgbb9o/h3t8j/3HroLDVYrNklaLZcLP5UsP/odAHRX8P8AY+yezVUhuJUdU27Pn2J8n/j9adskFzZvL9mXZLt+59+KX+/RfpE8F35sDfZ7r5N/+195H/8AH6PDHn2f2jT5/Ke4tfnV5t3ybf4P92gD7d/Y88eT+LW0+LUGZ7uC1a1imf8A5aquzen+8lfY1fm5+zT4qudN+KcsEFm0O7ZK1on3H2/xxP8A991+jGm3i3lrDKrfJKu9d9AHJVKlMRKelAD0p1N/goSgB1P30ynolABUyfcplFADqE+Sn0ygB7/PXL/E7RJ/Enw78QaZbNJ9ontXSLyW+ff/AAbK6j+OmzIzr95f++aAPxm+Pdts+KviOVtv7qX7RvT59/7pH/8AQ68iS/b7FuaVoUi3bvlr3v8Aa9sF0f4seNYoPk/0r+7/ALCNXzDeX/nTxKy7Nyonyf7lAFjUnWa3Tym/hqx4Ss/tPiXRLZv+e++q/wDx8xW7fx/3/wD2St74dWzXnjrT/K+fyvk/3KAPr3Tf3Nh8u1PlqLUpvk2/wffqWFPJgiX5fu/x1ialqSou6Vtm1vvvQBm39yyJubb8y7/vVwOt+LYoZX8q5V0iapvGfiqB5ZVgXe/3N/3P++P/ALCvIdVe5vJ/9V8n+xQB3E3xInuW2q0qfL8r7vkp9n45nhunaW52fwfe315o8N5/DFJN/uLVfydQSXd5Uv8AwCgD6D0T4tRWexZZWfb/AHH+9Xqvhv4u2Nyibp2SJF+b/br4yTUrxNn3X/366DStentpUZol2fxJt+5QB996J4nsbxXWK6Wb+Nvm2ba6qw1L7Ts8idn2fe2L92vi3wx42ubaXz4pW2L8io67NtexeGPH7XiI25kd/nV93+tT+49AH0Al4ruv72V327/nq8mpRXkCMzfJXI+HtbbW7eWW2lV9/wDBN99a2LDWIprWJl2ujt/BQBYh3Iu2JVSLb8v+9TbmFXi/1Wx9vzb2+/tqvsX+0bfypfJ3fd+ben8G+rV/eRWdrKytvfazxbP/ABygAsNS8l0/erv/AOeP8dWJrnzv4ldF37XRvuV51qXi2DTX82KfZ82xP9z+/XNXnxjtrOW4XyvORP8Als8uxKAPZbbVYv4lkmf7jbF+5TNS8VaZo6JtuY0fbv8AKdv46+V9b+N/2a4f7HcqiPsdpnX7lcFqvx+1y5uJZVvI3RG+Z0gX56APsDVfi19j2NBP+9l+7s2Sps/3K4zxD8Zp/naK5/ubneX7n/APvV8par8VPEPie4e5i3WfzbG+zs6on/j9V7nUvEOpRPLPcy3KL/y2llVE/wDHqAPqDWPjxKn2eL7SttKjbFfd9/8A4H861XT4/anZ6on3k81tu/7+9/7n39v/AI/Xzvo8OuXNv5/9nzun3Fm2qif991b+0onmr5TQ7mR/Km+43/xNAH6G/C74nWPxC03zdypdwfIyI3/fHyV6hpV4zpt3fJ9xd9fnF8KPiXfeD9etJVlZIl+Rk3b0/wC+P/Hq+6Ph7450/wAZ6RFc2Nys395N33W/uUAd7s+Td/BR/E+7+P71MhmV0RlbZtoTd5rsvzo9AGbrFsjxP8v3v46+Ef2z7b/SrT5V/dM+5E+dK+/rlPl218E/tmQt/wAJV9mVd/7retAHzF4edrNUliZvNil/jb+BqsQ22zxkixf8el4sTqm7Zsf/AOKqW2tls0f5N8Tovz/8D/8Aiqz7y8lhl+0wO3+jt5qun+fvf/EUAd2/iRrm4uNK8r76+VE6f89Vf5K6P7fE8tpqDbvKltVSVHX51/z/AOg15yiNczxarbebvfbu/wCA/c/9k/77rsLbXvtlg7+U0Mqbkb5fu0Aem/s96rqb+P7TT7SeWG4i3JE+752Rf3qI/wD3w/8A33X6oeD5vtPh+0uWVkd4lZkf/ar8rf2e/wDkp3h++tvK8qK6+bZ8nytX6waVZ/YLKKBfuIqp/wCOUAcolPpiU+gAT7lS0xPv0/8AgoAX76U6mfcqZKACnU2nUAFPo/goSgAeorl/JXbUv8dZ+vTfZtIu5VbZ+6f5/wC5QB+On7UXiRfEnxk8as33XvJ9vzf3fl/9kr51vLR7lPNT55V+XY6/w17B8UbZrzxrrsu5klW8l3b2/j3/AD15/c2EthP56tvT+KJP46AM/wAPWGoTRMqQSzJ/DsX7tdb8Oof+EV1z+0NTZYYt2/Zv3v8A7H3a3fGafY4vD8EETQ2/9j2sqp/Bvb53/wDQ6z/Bng/VfiL4m0/QdFtmudQvJUiiSgD0jVfj9p6fLZ6fPN/12ZErHf4ha94kR10jwu0yP97yomuK9u8E/Bzwr4P1K409rOLWNTsG2XWo3a/8tf4/KT+6j/8AAq2vGFt9vnitraf/AEdP+WXyUAfLs3gnxjrcu6Xw5Kjt/HN+6/8AQnrVs/gz49fZLFoMEP8At+fF/wDF19EaVoNtbMjMvz/72/ZXcW2vaf4esHubydbaJV3/APAaAPlL/hTnxPRPl0qDZt/5+rf/AOLqGb4V/E22+9ou/wD3Ggf/ANnr2vxD8fp7m4eDQ9Pj8rds824+RP8AvmucTx54xv2dv7a8n5tmy3gXZ/7PQB4rrHw98Y20v+neFbnen8cNr/8AE1y95pt9pUv+k21zYP8Ac/exMlfTX9va9M6N/bMr/wCw8SbP/QKq3+t6giP9ptluYv79v/8AEUAfN9nqtzYS+bbTqn8ex/49td74M+Iv2C88q8+e3l2bklb5Frrdb0Tw5r0TytY2zu/8aLsdP++a8117wBPYW8tzp7STW8X3oX+/soA940T4lxaUlpOrLs81v4kf/viui0T4oq7PB99N29a+MobyeFvlnlT/AIFWhZ+J9Th/1V5Ij0AfcelfEKCGKLzblf3TfK7y/wCxVTxD8YLGwRN0vyblRv7jpXyFZ63qGpN+/vp3T+5uqHUod/3mZ/8AfbfQB6d4k+MEX2+Vop1/2UT50SvNNS8YXOpJLF+9fc3y/NXrfwx/ZsbXvDlv4j15pUtLqXZZ2MXyebt++7v/AAr/AJ+SvYPDfwcs7CD/AEbT47NP4tkSb/8A4rdQB8j2HhLxDrErxQaVcv5v/Pb5P/H2rqNH+APizUtjRaZAnzfLvl/+Jr7KTwlpGiWvnrbQTXG77m37tcr4k+LWi2EvkW3+mSr/AMsbFd+z/gbfLQB4jpv7K/ja8fb5tkn/AG9V0dt+xn4suYkb+0LR9zbNnm/xf9916noPxFubm4SVdIZ1f+/dbHr0Cw+K9zZvb/8AFNXburfMlpPE+/8A4Bv3UAfP037G3j37PtbU1dF+6nnvsrAuf2XfH9gybp7TYreVE76i6f8AfHyV9q6D8Y/D2vS+Q222uF+9Ddr5TpXSzQ2et/M0sToy71R13pQB+cuq/BbxVokryzwK8rfx/bot8v8A306VseHvGHjr4XM98st7psUrfNNfWf8Ao8r/AO/s2/8Aj9fYvir4XWOq2ssEsqpb7v8AUovyV5vN8N5fCV75umT7E3fNE+/Yyf3H3fLtoA5fQf2w/Fmmtu1PStI1WL/p3327/wDs9ekeGP2xtFuYtutaDqFg/wB7fb7LiL/2Rv8AxyvF/jl8N9P0fQ4vFmgxR2cTN/p1inyIvz7d6J/C277/APnfynhuz+2aN5u35F+fe9AH6DeHvGemeMPD6ahpk7TW7rv2SqyOn++jfMtfEP7ZlyqfEn5pFRIrNX2f+O16t8K9ei1Lw1cXeh6mr3FqybvJ/gRXT76f3fv14j+2lputf8JGmp3NjJDaSxRI1wnzpv8An+T/ANAoA+etHvGeKWBtr7P3sG//AMfrKmsJ7ZLuW2i853+eX5f8/ferWg+bDO8s+2FPuqj/AN3+On+JPNtlt7adWSL59rps3t/t0AbfgnVd++Dyv9bAjxJu+Teu/f8A8B2VdttYgm8TXsFtuSL7UzskzfP9+sfwqjPZWk6qvmxM6In9xv7n/of/AH3XUXmm/bE+0rumlii379v8K0AfQf7HPgxfE/xVt4J4v3UC/a9if7MqbE/8fr9RbP54t275Hr4C/wCCd1nL/wAJRqc6/wDHvcac6Sv/AHJVlT/4uv0AhTyYkVfuItAHE7Pkp6PTESlRNj7qAJaen3KZSJ9+gB9Tf7dQ7Kf/AB0APp1Np1AD0eimfx0+gB6Vg+Of+RP1j5Wf/RZfkT/cre3/AD/N9+s/WHV/s8H/AD1be3/Af8pQB+Qn7QPgC58JeJrfUPKVLTVrWK63/wB5miTzf/Iu+vCry58mJ90TI6tsb+Cv1y+P37OulfEvwvK1msvm2qukVvu2Ir/eR0/4F/6G9fmF4k+D/iOz1m90iXT7m2eBvmR1+df+AUAM8YeNoL+w8L23zTRNp1vaxJ9/ZtTZ/wCh19N/8EzfD1tf/FXW9VniWaXTdOd4nf8Ag+R6+L9V8K33hVIor6XfEjebEn8aOtfcH/BMq/if4g+LbXd+9urH90n/AACWgCxcu0N1dysv/HxK7f8Aj9Z7pK6yy7vk3V0usWy21rF8rfOv8f8ABXJaw9zZweUuny3ife3pKqP/APZUAMm1hbBN0sTb1+9v2/JXluseJNQ8f699mg3fZ4m+/wDwLWh428bTw2sti+nteeb8my42b0T/AH1evL7PxDrW17HRbVrbZ87bF+fb/v0AewPbaD4bif7ZeRfd2eUkvz1U/wCF0+HNKt0i/sy5mT+/8qb64Lwxpty+o/adciudjt99G+df++q6D4neG9Fv7W3vvDzW1tZWq7Gt5ZdkrfP/ALX3qANq2+Ovh652RX2izpb/APTu3z12Fh4z8B6w6QQXNzpUsq/Kkqq3/j9fP/hVINN+Imif2mi/2f8AboHlm2708rzU3/J/F8lewPDofxL+OGq6vFax6V4cgi2bL7915u1Nn3KAMLxtonk3jz2Nyszv92WJt6NUug7rmJ1nXZK6ujI/3KwviRptt4b1m4bRdVgmt0betv5u+uj8N+KrbVdLSKX5LtIt+x/kf/gL0AeA+IbOKw8QanZwL8kV0yL/ALu/5KLPw3fXj/6pUf8Ah81q6Z0V/G/iC8kX5LNpX/4H/qk/8eff/wAArV8Nwz6rqyMm3/7CgDlEtrzRJf3sS7P78TVseHoV1vXtPs5VbZcTpE3/AH3XqfjD4b3M2g/aYol/dLvZ9teWeErlbPx1o7S/In2qJ2/3legD9MNE8KrbeA/DUrRRpFFplu/3P4mTe/8A489cF4z8bWPhK3lnnbyYovn2J99/9iu4TxPBD8NtEiuZW3pplqm9/wCH90n/AMRXyF8RfEM/ie6e5bbDp6s6Rb/uf79AFHxb8S9V8cyvFu+x6e7f6qH+L/fpuj6bBYRbp7lYYv8AxxKzNHhl1i6S2tVjh/25f4Kf8ZvB8Hhj+zFgvpLyK4+eV3b+OgD0fw94w8Naau2fV40eJdnzt/FXsPgnxP4a1hEWLxHbeay71iuNjo9fAn2aJ737NEv3m2/P9+vpDxD+zrB4V8R+EtI0q51C8uNSnbdLLKiJs2fwIqbl/wCB0Ae++MPAEGsK8vkLvi+9cQt/3w9Zvg/xPfeG9cl0XU5ZXiib/RZv767/AOP+9XnN54k8UfAHUXgvLyXVdPnXYuz76f3H2f8Ajn/AK7vwl4z8HfGnRvK+0/2PrcXzxI7fOkv99KAPa0ha/iSXzdm7amxP+AVof8IHZ6xpCMyb5XVX/j2VmeEry8TwvZQaqqpdxLEjTPL/AK1/79droOsQW1rFFLtfYv8AyxoA+dfjH4eez8F+JbOe2b7J9jl270+Tfs2bK8f+A+g3OsaT9pii3pFEjtv/AIa+kv2mZorb4d67fRLEiPa7K86/ZRsPsfgaVmiX59ifP/s7/wD7CgDzrW9E8UeA7q41Xw5eLpUsu9JbeGBNkqf3H2JXRaP8adI+K+ky+FfEdnBbaw67Ps9x9yX+/wCU/wD7JXv2paDZ6ra+VJFsR/lbfX52ftUeFf7E+LX2bSp2truK1ilXY2z5/noAz/HnglvDHii7toP+Pfdvid/n2rXLzfZry4t4vPZ3Vk27/wD2fbWr/wAJtc/ELwve2etS+T4j0Zd/mv8A8vUS/wDs1cro7y3lr9pnud8SJvT5tmz/AOKoA6Xwfon/AB8RKyzP5qS/3/8Af/8AHK7jTbPyYP38S/v1+V//AGSua8MOum2sVz5rJ5rNL8/8CVq21y02qRLAzeUm+X7v3loA/RD9gzwT/Y/g2XVd0DvLBEi7E+787u+//vhK+rU+dN1fPX7HiQWHhC70qCX7SkW24W4Rt+/cn+f++6+hUT5KAOHp70J9yj+LbQA/7lORKiqX+CgB6U9KZvoSgB9OpqU6gB/8FPSoXqZKAGbG+8rfOlMdN7puVt/396VM6f3aZv8An+589AFK8sIpn3bZX3pslR/uOlfA/wC3nf3mj/EjTItIae2eKz83ejf7b7/nr9AJnndt0Sq/+/8AIlfEP7f+g3k11o+uRRf6Pte1llRfk3L83/s70Afnv8SNYufELpc3kvnXHyRebt+/X03+xbft4G/ad8PwNLsTUbGKJU/vOyIn/wAXXzJqum/adXslb/VLL9//AIHXu2t3Mvgb4g/DzxHFL5KWs6W8su77qfwf+hvQB9AfFF20HxDe6Z5X721leJf9hlfbXmmvbrzYrbndPkd3bYn/AHxXuf7RWlfbPFv9q2y77LV7WLUIn/2JU+f/AMf314ZeW32lfKVtkS/JsRtlAGVD4b8Pb3a8nnv7tf8Al3i+5/3wtaVhYWN5cRanBpklhcbfKaFF/dSp/uVt+HrDfE6wKsLt/HTNY8GX3mvPZ3MqS/e+Rvv0AaaeG7HWLfcsESS/c+RfuVU/4VjbJdRfuv8AR/7n96s3TdV1LTbjbfKyOv8AGldLD4kXb/x8tvoAitvh1osMqSy6RG77fl37Pv8A/fFUfENh4JtpbuJvDyu6Kn8T/M9WNS8cskXyz732/wAdeb634knv2lZpWoA5/wAT6Jof2iWKzsVtot33N/z1n2E1mj2kEVmsKRfeuEX53X7z1FNN9puvm+f/AG6z/EN4uieF9Ql+5cTr9li/32/+x30AcPc6r/xKLu5b5LjVLrzfvfw/5f8A8cr2X4FeD5bzypWg+eVv41rw3wZpsvjPxLDFErPZWvyV9q/CXRGtvKW2g2RRL/BQB6tZ+ALbWNG+xqyo7r9/bXwt8cvAd58N/HjxT/uUdt8T1+l3hXSlhgil2/7FeGftq/Cv/hJ/BT61Zxf6XYNv+T+5QBmeCbxvHngOJVnZ5Xi+bY2zZ5vzp/6E6f8AAK8l+Ivga+vNbRWaW2tNOi8pUT5P+B0z9lT4hNYK+nvLsdf3X3/4N+9Pk/39/wD33X034k0S28Z6b5U6/Zv7ny0AfIOleGLb7Ui/vU/20b7ldBf+FYtbiSC8nublPvqjtXXa98NLnQZfNi+ffu+T/Y30aJ5sMTy/ZvORPvIi/eSgDB8PfAfSNVukuVuZYZYpV8p3ZvnffXuGifAq5e9e+/teX7Ru81HT90++X7/zrWb4e8Q2ds1uzWckL/f+evWtB8bRfYtsVtE/zfc3IlAHDzfs0xXkErX3n6kjrvV7h97pXBa3+zAumxJqGiyz22oRNv8A9HZ33vX0VeeM7mzt/wB7FbQp/wBNbpa5C58eQak0sC6Y15s/jiut6f8AAKALXh6HxDpXg2yinW53xeUn/Hrvf5f79dR4e16eZfKl1BbaVfl/0i1dH/8AQ6z9H168mskjazubO3aVduyffXYWCS/Y3VlW5if59kyoj0AeK/th6lPZ/CfymlgmS6nW3+Rdn8H/ANnW1+z9prab8L9Pbaqeazyq7r/wD/0KvL/2tLyJ7/wvoNszI11P9olT+4q//Z7K+hvAelPonhTStP27FSBNyP8Awv8AfoA1bmziht9v8CL8qPX5z/tVpLc/GK4uWZUeKJEb59+z/P8A7PX6R3MMX2d2Zld0+evzv/aZh3/EbULlov3Usr/c/iSgDwTVdBb7bbyfaZ7a3nbZLcIv3f8Af/vffr6N8N/shQTeCv7TtryXVbeKz+2tcQsvlS7fuIleX6D4Vaa30+K5iWa3um+ZHbZs+f7le06rD44+BVumh/2hP/Y7MtxZunz+au/em/8A3Nn3P9igDkfiv8ENa+HXgrTPENyu+ylb7OyJ/wAu8qu9ZngN7ZJbTUG8pLJP9HvPm3uu75Ef/vqvrb4u+IbPx/8Ash63qbNLcyxQW7sk0WzypfNSvib4ezfb7+3gVmhsrq6SKeHd87fP8n+989AH6g/sc+GNQ0Hwve3N95qJOyvFC/8AB8n/ANhX0bs+Suf8E6Ouj+GbKBYlh/dL8m7ft+Sug3/JQBwSO2+nffehN26nolAAlS03Z89Of79ABUyfcplFAD0p1FH/AAGgA/vU/wDu0JT6AGedvfavzvQib97S/PT/AOOhPuUAMmRni27vlryL9q7wYvjD4I63BFFvlslS6X/gP3//ABx3r2L+Cs3W9N/tjS7vT2VXiuIHSVH/AI1b+CgD8V7zR1TXNMilX5PtSJ9/+89eu/FTw8niHwpe2MS/6Qi/aIP99a4rxzbLpXiu9iZv+PW8i/8AQ/8A9v8A77r1V3+3xPKqr8q/LsoA9T+HvjmD4zfsyaVO0qv4g8M/6PdJt+dot/z/AO98/wD469eU3iN9seLb/wDZ15/o/iTU/gV40/4SXSomudEvP+QjYp9z5vv/ACf3X/z/AAV7ND/YfjyzfWvCFy1zZSrvltN3+kWv+x/tf530AS+HoXf7Ov8AwCvTbPTV+y7WgV3rzzww6wt+93QurbPn+/Xodnqttu/1qpKn3URqAM2/8KrMvmtErv8Aw1yOveBldNywbPm/3K9QTUrN03Syq7/cbf8APVLXrmD7P5ssq/39lAHz/rGiSwy7lg2O399q5S80qXa7Jt+9/wB817B4hS2dHZmV/wC6iV5/r01tpsEs9zLBYW/3/OuG8pP+AUAcE9m32jaq75W+SvIvip4n+36omlae/nJb/ul2fPvl/jf/ANlrpfH/AMV4Ns2n+GvMmll+SW+27H2f3ET+H/frP+EvgOWbVP7T1Bd7onypQB6R8IvA3/CN6TbrtV7h13S19a/C7Spba1+X7j15V4D8MNNKksq7N9fRfgywiht0VG+7QB6FpSfZrWJdvybfmo17R7bWNIuNPuYt8N1EyNvX7lbFhbK9lu2/PWfqrtDP/qtn96gD8v8Ax54V1D9nv4uXErQS/wBmSyv/AA/eib/KN/wCvqbwT8QoPEOkRXNnLFMn+w38dd1+0D8JbH4qeFNqxb7uJf3Tov8AFXw7D/wmfwB1yWJoJ7nR0bZKm35Nv+f46APrXUrn7TA/nquyX/0CuM1tPJi8pYmhTd/yx+X5awvBnxy8OeJ7dN18tncfxQ3HyPv/APZq7hNVsb+KKKC5VHRfv0AcvDc6gifum2J/ceov7b16/XyvNWHc2xdkX3a7KHyHfczq6Ouxv9qtDStHtpp0+VdifPQBzuleD59Slt2vJZLl/wCB5Xr0DRPCsthF/qtnzfLXQaPDY2drul27/wDYrV+R0Rovnd/79AG3ptgrxW8Sr/F/d/2P/sa6h0gs9N3My+Ui/Nvb+CsGHWNM8Paa95qd9BZ2irvZ5m2V85fGP9o2fx/K/g74crPN9qb7PPqcP/oEX95qAMKw8345ftGXF5AvnaPpf7rf/BsX77/+gLX1rDt3bX/1X9/bXBfAr4PxfCXwkkVyn/E1ulTz3T5/KX+5XoUyKifN/wABSgAvLZba1l2/3f46+CvjrpUuseP7i2RfnSeK3g+b+9/9m6V94TTfuJV+X7n96vg/9oR4NS8eeUvyTS3OxX3fJvXZQB6X8K/hpLeRaFFBbbLtJ4pftCOsqP8Avdr/APs++u4/a902zsLDRNKgZdlrB+6d/wC5/Alem/CXwZE/hTwvfSxQXMrWqSxXGz/Vbd/zp/tPvry/9pCzufHPxSsvDmn/ADusUW50/hoA4/x+8HhL9jLU5bqefZqjQRKm7+Pf/wDYV4P+y78OovG3jzStKg3XN3dX0UsXzfIsS/PK/wDwBFr039sbXrZNI8P/AA70z99/YcS3F9sX5PNb5dn/AABHd/8AgdfRH7Afwfs/DGlv4h/syOGVLX7PFd/PvuHZ33v8/wDuUAfYdtD9mt4ot33V2VYpjp8lCUAcUj/L/t0b/m+amf7dTUACf7NGz56P9unfx0APp6Uz+On0AOp6UxHooAen36E+RNtM/wBupqACnJTaP4KAHfx03Z5L/LTkooA/L39sz4Yy+A/iDqstsuy0umTUIv8Arkz7XT/vuobObzvC9lK2797EjtXvH/BR3RG/sjw1qarsT97E0qf8A+SvCvs0tta2lt8zpbwIjOjUARJbRTW774ldG3/J99K88vPhjfabq733hq8udBu0b5fs8rbK9YSFPKTym2J9yug0rTVeCJdq7Nv3KAPH/wDhP/i3pX/H4tjrf+3cWq7/APvtdlV3+LXxB+dm8L2j/wC5u+X/AMfr6Ys9NsXiiVYF+Zvm+Wtiz8H6e67WgVH/ANtaAPkp/ip8QZvmi8NQQ/8Af35P/H6tW3ir4u69vWDTLaFGX77xb/8A0J6+w7PwHYvcI32GPY/z7EWuos/BNjYQbpYooYk+f56APhe/8GfGTVV/0zV1sIv4vs6+Vt/4GqV5/r3wuntrp5dc1ye/uP4vm3/+Ptvr7N+J3xCs9Ktbu2i/fS/w7F+5/wDFV8i6x9s1vxGkVyy/6VOiLsb+9QBk6P4Ss/NSDT7P7v3nevYPBOgrvtLOVfnT+NF+/XQaP4Ms/D2jJAqr9oT52f8AvVY8K7Yb2WWLaiItAHp2iWC21qibfn/i+XZXqHhV9/lKsS15ZpV4l/5TfM/+w9ei+Cb/AGXG1YlR6APZrPalkm75KqarZtNL5rf+OVY0p/tkSN9/e2yt2awl8rds30Aea3mpRWHnQSqu/wDuba888T22leIZXin0+OZ/nRZnX7lep+JNEW5vX+X7vyVjp4Pl2PFt3/3X20AfGnxF/Zs8NPcebsbTXl+7Nb/J/wCOfdrhJv2dfFGjxf8AEj8UXPlbvli3Oibf+AvX1t8V/BM7wW6y7Ufa6Km7ZXjmieLbnwrqLafqG5P4In/gagDy+HwH8YtNR1i1CCZE/v7X/wDZK1dNs/jdC/7pbZ/+AxV9PeGNetr90Xd8jfPXoWjw2fm7kX5KAPk/StH/AGg9Vt/3UFkiP/G6xV0EPwr/AGh9VRIv7e02w/g+8if+gxV9naPDEiRbVV0et2202JHSVYlf+PYlAHxVoP7E+teJ7iKfxx46vbz+NrdN0u3/AHHlfb/45X0R8Pfgn4V+FcXlaHp/+l7djXdx88v/AH3/AA/7iba9VubBU+bb8/8AcrMvEa2uPN+/QBlXNsr7/P8AnrMvIf8AR/uts/uOtbc03nIjbfnSsx0VJU+6+7+N/wCKgDndV1JobK4dfvpA/wD33X56eKrmfXvHV3PA2x4Gd13rs/4BX3h48v4rDRtTl8xUiiif53bZXxp4S8PXN/Z6nqsrN5rz/am/gd/n+dKAPuP9maae58B29tOzbLPekXy/wf8As396s/xhDF4MvPGfjNbH7Zep8lnFt++yxbUSt34CWC6bo3kb1/dRP8n93dXi/wC1p4n17VU1PSNBaWHStLg+0ajcIvyb5X+RN/8Au/8AAvn+5QB82/DfwlrHxy+Kuj21zG2pPdaj9tvrtF+/8+59/wDs1+tHgzwxbeFdBtNPs4tkUC7Pu/frwf8AYh+D+meCfhfp/iFrZf7Y1aLzWuH++kX8CL/6FX0kn36ACn0UJQBwiU//AG6Ynzp8tPSgB+/fTk/3qi/jqX7j0AP+5T0pm/e1P+5QAfx0fNuop33KAH0/+CoamoAN9DvR/HTnoAbTt9CU13ZPu/f/AIaAPmT9vCwg1j4X26+fF9otbyKVUd/ufPsd6+VPtkCS7Vn3zNLv37q+s/220l034WXF8s6/a4mii3/x7JZU37P++Er4nsHl+1RK33Hif/foA62zT7T/ABM6L/GlddpUypKiy/fRtlcfprxQ2+2Ld/f2f3a6iwdnb5fn37N1AHf6Cks0u7b+6VtrfwV31hZqkW7b/F99K4LRPk/dL/d+WuwTWPJ8qJv9bt+b/coA6qw8q2i+aVXrivid8RV02zeKKX533oqJVLx58Qrbw3o0s886w7F+Xe38VfPM3ja+1u6lvr5v9Ib+D7iIn9z/ANAoAPEN5Lqvm3NzKqIrbGd/42rzWa/is/EFvP5vnJbyo/yfwVY8W+Noobi6gllk+zqv+389eYvqUVzdPPLKyRSt9ygD7Atv+JxpsUsDK+/+NP46r2FhPYXk0W373+1XzfpXxO8R+HrV4NM1BYdn/LF4t+2t7RPj3qsN1EuuLE6J92aJdjpQB9ceG7BZotq/JKn3a7rTYZbCXfu+/trxz4S/Fex8SI8VtPBNKn9z76/8Ar26G/tbyKL++n3qAPZfh68U0HzIu+uj1KZZpd3m/J/crzfw9qS2y7IGba/+1Rf+M4vNfa0szr/zx+egDtZtNW/l83f8m2npYQWdq6rtfd/HXlmpfF2XSoptqwPLF/A8/wByvNdb/aineV7azgimuNz79m/+H79AHe/E62gvNRtG/wCfdvuI2ze1eNfFHwBZ+KrB5bbbbXqssUWyLY6NW3oniGLWLhLzV7r5Lpti2/m7Nu7Z8/8Ae/8AQa1b/VYLZ5pWZkt4l/cJ8rp8vy/c/wB+gD5v8GeLbvwrrj6VqH7m4ib+P+L/AG6+lfCvieCaCJkf52rxT4o+EtP8Tq15p6rbXcTP8+/Z/Bu+f/0GsX4XfEWXz30++lZLuBtjb/79AH2roOsNDEjM2/f/AAV3ej3i3Oz5vnRt/wAleE6D4h85ImRvOr0vRNYiSKJV+/8AxbG+egDu9SmWFZZZfubfmrBv5pXXbAq/d3/PU1zqqzWb+au92+TZXLu8qP5rS79nyL833v8APyUAWn/c3Tpubey712VVSaV1uPN2v5XyJs/v/wCdlOv5l+1S7f4V+VHrNTUovKtItzb5fn2J8/3v499AHnnx11L7B4N1CVYvOfynbZu+9/45Xzp8GdB1XVYtYks/Mm0+wbY2xfnl3P8AJ/wGvY/2jdYV/DOoW0Uqo6Lvih/v7t6f+gVq/sPeFZ38Iahcywb7eWf77/fd1/g/75dKAPYPhjZy6bocrSxfZkWL+OvGvE9nF8bPH6fDvwmtz/YS3S6l4i1l3b5fv7E3/wALf7CV7L4t8E698VIrfSLbV/7B0dJX+2XES75ZU/55J/339+vS/hv8LtB+F2h/2VoNittE7ebPM/zy3Ev993b7zUAdBpVhBo+nW+n2cXk28ESxRIn3FVfuVddKf99noegA/goSmU9KAOERNnzU9KZ9x6f9+gAqX+CoqfQBKlFNT7lS76ABKd9+m05KAD771N/BUOze1TffoAP+A0Uz+On0AOSm7Kd/BR/BQB8q/t/zN/wqiVfleJLqJ/8AbVN//wAVs/74evix7mX7VaTxbXTyv9z71fff7bGjxX/wJ1hpV2SrKjq+7/gH/s9fnvpV5LNa2Xyr5qb7WVP9j/OygDsob/7HKjbv4vmRK7nw3eKlwjM2x/ufd+evEb/W7l7y3ZW2S/8AoPz/AP7deh+HvEMvm28qy7IrdXi+9/t0Aey6O/kyq21vNZdipWh4h1u202BJZWZERPnf7lcZomt/aflbc8rL9/d/e/268q/af8Vf2bo0Wn20saPdMiS7G3/I336AOH+KPxgl8YeMn+zMyaZZy7Ikf+N/79YWt+NvJ0SK23f6Xu3t8v3683s3ld/Nib5Nv977/wDn5Kr3mpNN5s7N/fT/AHKANLVdea8R1Zm+dfmd6wnvJd7qq7ERa0IdKvLxFil3JFt+VH/gXfV1PCstzdeb5TPE29PkX7tAGfpupSpFL8zOu7Yr/wB+n/2r50Tt5X/j29KJtEvEl2xQS+V8+1Ksf2JeJbpui2RbfuP/AHKALvhu81PR71L7T7mW2uF+dZk+SvpjwB+0PrkP2RdVs4rz/bhbY7f8Ar5ne2ntk3RRNv2p8n8db3hjXotKnee5RnuLf512fcSgD7lvP2mdMTS3i/0mGV12fZ4lRH/7731yV/8AtCTvYJFZyx2EX3GT+Nv+B18mTfEJb+/dlVXfclwrp/fqK/8AEP2yKWdW3+bufyn+/v8A4N/+f4EoA9if4qXl5LqrLL8iL5v+vb5v76f7Nc/4e8YQTate3zStNbxRb1if5PnZP/ZPnrgry8upv9M/49t0T+fNt+R0Z0rq/Bng+51jS0tm8pLdIl3I8v3n+R6AOt8JeLbnVdZ8/V5fJiTZcbPN2bnV3d//AEP/ANAr03xP8Qlv9N0rTFl8m9liVGd/7u/b/wAC/wDs68d1XSrmzunga2n+1ov2eKHd8if7H+98n/odaGsWcX/CQoy+aiRNL5Xzfwb9yf8AslAHdeHviKs11qC3m25ii+//AHF+dF+//vJXD+J3WaX+0tPaWHU4vnb/AG9u/Z/7JXnVn4w/sTRrhlRn+Zf+Afcf/wCLq7YeNopopYPPWGJ13qjy/fXZQB9F/Bz4xrrESRN/rV+SVP7lfSfhvXv3qS/Lsavy8h8YT+DNcTXLZtlvLs3J/wADr7Q+GPxR/wCEh0iKXc2/5fkSgD6jvNeV7W4X94j+Vv31z6alvuLKeVv3SK3kIm/+5XlmvfEiXTbe7Z/32yJ0i/vu7J8iVYh1v7BpEVstz51wkSJKj/P/ALFAHqE2tpNF8s++L5EZ3+R1/wA76rzXlncr5Ct9xvmfytnybK4TR/FS2cuoW3mq8sTbIv7jNs2/P/n+OtDwZctc3XiDU9RVd6SpEru3yf8AAKAPHf2hNSWZLi8WVvl22/8AsM7ffT/gFfQH7IWsQQ/A7SoIF2P+9Tf/AHn318nfHWa8e6Sz+a8t7xftS7G/jr6x+CF/ofw6+BWj6nqt5HYWUVn9oleVdlAH0L4bSVINytsfd8yf3q6VJv8Ae/75rwr9mD4ry/FHS9d1Ofb9il1F3sU/uxbE2I/+18j17r/t/wB+gA/j+7T/AOCiigAo/goT7lFAHBJTk+/TaclAD6f/AAUxKf8AL92gByU+mH7iU+gA/gqX+Cokp++gByffp/8At0zZT0fbQAf7lPemU+gAT+7Tv7tNoSgDyT9quzXVfgt4os5YJZklgi2+Vs3/ACyp/er8wtBvPsd5d2bLs8pmdfN+fb/sV+wHi3SotV0HVYJduy4s5Yv/AByvyv1jRJ7bxBcRXUUkL2/7r7v39v8AH/3xtoA4nXn8m4SWJW2fOi/8Cre8H6lLcrLHLL87r/3z8lYN+/k3Uts38DNt/wDH6fYTT6bL9p2tNbp/Hu+T79AHuvg94vKf/SYvNRdipt2ba8t/aH8PXN54efUEb/S7NvmdP9n/AClbWg+IYkuIp4vvyqieajfd/ufJ/wADqx421L/ilNYaWX57iBkiTbv+TZ/fagD5fsLNbaK7iglV5fKRIk/2vk31oeG/DcupavbxMnyP87PR4b0Ge/8AmlZkTcz/AGh/nr0DTXtrO98+zZUi8rZsf56AOK1Xx5baDE0n9kRXjq2z981dBonxpbVYIooPDljs/wB7/wCwrmviR4JvLnfeWzK8W3fKifwvXQfCjQbHWLPTLaWLyXiR/NdP46APSvAcMvja8iWLw9/pG2XbEjb927ZXV6l8PYv7Slg1O2bTbh9qKky7NifwbP8AvivoD9lT4XWdndaPfSxedLFau7P/AAfM/wAlep/tP/CiLxP4esrqzgX7WreV/vJQB8VW3wl0P7skDbEVU+T+D/gdWk+DPhW8/cRWy23mt8ySt/33XpHg/wCEur+Ib+WxgufJeX/W713oi/3K7Cb9nvxL4bt31Cfy7yJPvPC33E/3KAPmzxb8AbGa6t4tI0xk+bYm9PvtXZ+DP2TraFn1DXLZba0liR1hmldHi/39v3q+pfBPwc8R6rFb3kUEFsjfOnmt/eruLn4J326KC+vF8qXZu8r+L+/s3UAfH958HPD2ty+UtnElppqon2h9/wDpH39n+f8AYrY8JeFfDngyzis4tKub+W1Zt926s6bf4E/u/wByvsa5+CGmabBFKsC3O7732iuo8T+DLF/AstnBZxbPk2oi/wAdAH5/634J1DxJqlvLFA0z28+9USJ/nXe77N7/AC/eevEfi7o9z4P16J9Tg+wLE2+WGX+JV/20/wBjZX6h6V8IoNHutJ3bXR/nnT+D+9XxP+3/ADaDYeN9Qgi/fXd1aq6onzov30/9koA+JNev9Pv7W7ttPb7Sks/mq6N8m+qsNzLNYXH2Pd5srba7D4Y/By+fw7qeryrst1XYqStVfR9Kg0SJGZvOf76pt/3/AJ3oA5/xDon2bSIoLmVrm92/cT+H56+lfgbbS6PoMU8u75YkT5F/jrwTQdNl8SeMpVVt8TMiN5z/AHq+o9EhisLK3sYIPJR/4P45W/uUAbelbdSeXUGbf5TbIt6/fddm9/8A0Narzaxc7pWaWOH7Q2yW73fwf36ovrDabFLYxWf2y7uv9HgdPuRL/G/+9QmiSw2u68ngh3rstYfvvEn+433f++6ANjR/7QuU8/czxLKztDt2fMyfcd/4flRK9Ls9bi0fw5d2NzLAjpEkt07/AD7n2Pv+T/vivN5vEi6boej2e1nu7pvNWGL53279296r6leS3kV7Aq/ZrSKBHuk3b5U/j+f/AGvnT/doA5Lxn4ki8Q36agvyOkHlKn999+//AL5315peeP8AU9bvbeLUNTu7+3s5Xt7W33fJEv3fkT7taet6rP8AaknZW8qJPKWH7m9Pv/8AodexfsGfDHT/AIi/EHW9Q1O186ytYPNX5fkRvNR0/wCBbaAPrP8AYw8DT+Ffg3pjT20lt9qaW6VLj7/zP8n/ALJ/33X0Qn96q9tDFbRJFB9xF2VY+bf96gAplPeigAooSjZsoA4KnVF9ypU+f5qAH/NT0T56hqb7n8VADqPv0Ufx0ATJRR/HRQA5KP46E+/R9x6AHpT6ZT/9igASj7lHzJTqAIry2+2W+3dsf7/yV8Kftb+GP+Ee8V287W0VhFcT74riFdiSq2/5HRf4kevu6vB/2t/hvB48+F9xO0Ur3FhOl0sqS7Hi2/JvRPut9/8A2f8AfoA/OfxDYQJKku1d6y7Nj1Ufc9gkG3ZEkT7djfJV395c6dd3LL8jsybH++kq/wAD1Smh/wBAt4PmmuP4dn36AM+HUnSJFilbZ5v39tdn4nvP7b0G0ilVn8r/AMf/AM7K4R7NoXuImZkeL/a+RN1drpV432D73nJ/An8f+fkoA4e2SDSotQ8pfvNs/wBv7n36r21/E6W9ssS/Iu//AHqt+Lfk+yMsv+q+Rv7m7+Cuf013SfzbnbvVtjIlAHcaPC2saW9nctLs271RK5qzttT8Jas91Ev8LbE/gaul0p9jfw+U3z/3K6i5s4r+wX/nr/33QB6R8EP25/DXwusHi8Z6RqlndrZokSW8Xmwysv3Nj769g+An7S2oftFajrep3Nzs0y32eRpmxP8ARf8AY3/xfLXxleaP9pV7O8gimif/AJd3i313/wAE9Vb4V3V3P4ci8mK62PPbp9x9v/oNAH334DsLaz8R6rOsCo7ba9ehS2v9JuIGVX81Xr87/G37Q/xG1Kw+zeFbax02Vf8AX3EMu+4b/cRk21xMPxp+LaJafafEuuw+U37pE+Tf/v7U+b/gdAH6t+GPLh020iiX5FVUrb1LyvKtH2q7rLX5f+Hv2tPi7oj2+mrqCzJFEqLNcWKvK9S6x+0J8VvE91FLqGq6tC6fOvlL9iiT/vjZ/wCP0AfoX8cvHLfD34ba3r1tZxX8thAsq2jy+Ukvzp/H/DXk/wATv2yfB3gz4D2/jq2uba/u7jyki0Z7pEuN+/50b+7s+f8A75r5nv8Axb468eeF00PxZ448nTJWXZaJElxK/wDc3v8Axf8AA91cfD8KPDXh6XzYNKbW73crtcXzJKiuv8afw/x0Aem+PP27Ne+KnhLTZ/hz4avfDdx5++61DxDAn2fyvu7IlSXc3+992vJ7D4e6h8Y/GUuta1K1y8rL5tw67EZl/gT+6v8AsV1uieBtQ8YaonnxN5X8T7v4P7le0Pptn4V0iK2ggVEfZt2N/H/G9AHgXxLtv7E0F9PVrS20+1+SVE+//cr5i8Z6aulXFpZrF87s6b/7u5Pkr7A+MCRXOiXdtOzPFLAr/P8AP93/APbr428QpPrfiF4pZZ7lLWL5U3b02f3/AP0CgDu/gh4PifTrjV2Zrl3byn3/AHE/j/8AZEr16azvPE+oxWcXlaVZWq7IndV3/f8AnfZXE+CbNrDwbFBPPHZ28rb5YdvzvEqfx/8AAq6az1K81iLzbO2k+0Srs86b50ii/g2f7WygCXxPf2OiN/ZS3kiW6RfM6fw/+h/frCs7m81LUnlbbYaft+Z5m3/J/lKo6ki/bXuWVXeLYjIipvietjw9/wAVDeu07K+m2C+U/nN8nm7P7lAHYfDSza/8Wy6veKrxWUHywzfcR2+RP/Hf/Q6z/GdhLpU+pyy3Ku/lbFiib5JXZPv/APoH92tD+22fRrL7Gv8AoSSv+6/gl+f+/wDxV514k1iVLq7+1XK3kqsss7ruf5/u7E/2fkSgDivGbz2FqlsrM7yslvFN8n3K/SD9iH4XS/D34TpeXkH2bUNWl+1NF/cT7iV84/sx/szS/FHUbTxH4j3W2lWbNcWqOv8Ax9P/ALH+z/8AEV+idtbLbQJEv3EX5aALFD0JQ9ADKf8Ax0yn/LQAUb6Z/HT6APP/AOCpUeoqf9ygByPU3+5Vf+CpU+5QA/8Agp38FNSnUAPR/kp9MT7lPTcj0AH8dOoT79H8dADz99KfTP7tP/joAYn3vmp6UbloSgAf5Kqaxpq6rZJA6q/zfcd6uvRs+egD8nf2h/hpL8FviXd7Glm0fVp5ZYre4+/FLv8AuP8A+OVwjzXO1JVb+H/j42/5/wBiv0V/a0+AP/C1PBGoXNj8+p2q/bYIXZvmdU/gf+H/AIH8v+7X5m6DquyK7trxmS7il/1T/f8A/Q6AOvvIYvs6Ssv8W9kT/wBnrK3rtSXcuza21KZM9tNbpA8/zuv3/wDYrC1W5gsLVFidpk2/Lvbe9AD9ev1htUiVt9x93ft+6tc/DNLMzs23+/8A8CqlNcy3ku35vn/jf/2SrrpFZzpBF8iIu/8A22oA7XSnS2iii++ibPn/APQ99dn4evIn2bf+PevMtN1JvI8iVVhT+5trpbDVVhsHnb76fdd2+/QB6bNoMWq75IvLSVP9qm6Poiwv5W1kd/krn9B8YeTbpFLK3z/+P16Bo+safeXUUs/kIm77/wDHQBseFfDcCJtlibZ9z+/XWw6DP86x/ufN+9/HsqLQbmxe68q21BXi/i3/AH99dheeakqNbT2zv5Wxfm30AY+g6bPbJtgiVJX/AI3/APQ6sf8ACGLqsr7rOBH2/wCu21taDpup3KxSz22xPn/fbkfdXoGm+D5dY03dFtT5W+d2oA8t034b75d33PKbZvT/AH62v+EM/wCJui7W83bsXYvyV6honhKx8PLL9pvoJrjar/8AfNP1LxVpiaRcNZtH9riX5fOX/P8A33QBzU2m23hjTZfsy+dcRLu8lF+dq4nxPrEupXtvFbMyO8qypLt+RP8Af/8AsKpeKvFU+pazp7RzrDDcK6RXH30+Z/uPTLCZXspVnXyXt4PKZHfZ/wAD/wA/36AOC+M3iG2h8EXsU+572Vvs8r/7v/sr7P8Ax+vlLwTZ/wBq6pcfetkeXylfd9xf9ivVfjr4tW/llsWadP8AYT+6z765L4b6bp9hO8V9u2RRebK6f8tf7lAHZeFfDd5YRbpbmR7Ldv8Anb59n8GxP+AV6BeXP9leEreKxnimeBl89/vvK2z7n/2def2GvMk8tyyrsgilddn39jfcT/aatBPGEF/4ZlgaDyfKl2NL/t76AMq28Jah4qv5Z7yeK2srdm3Oku92X+5/tVd1WFdHguNMgl2W8TbNluv3vub0+b+L56H1WBLLT/syypZLF+/2N9/5Pn2f8C/9DrFv9V3y/wBoTtJbWkTNFF5zbN+7Yj7KALHifxCz3CeU2xIm37P7rKmz/wBk/wDH6h8GeHtX+IWqJplssXmvOkss1xLst1/j2O/+5WFDM2pao7K0Gy3ZUiRPnSVq+0/2SPhLbalYJqd9piu8F1LLLd3Hz792zykX/wBCZ/8AcoA+mPh14b/srw5p9nB9ke0iiR4nt4ki+X/viu4h3Q/K3z1DbW32ZHXd8m53X/vurD/3qACn/wCxRQn36AD+OhKKKABKKZT0oA8/RKe9MR/71P8A4KAHJT0plCUASp9+np89RfcqX7+xqABHp/3/AJqYlPT5KAH7/npyffpqU5Pv0AH3H+apqhqb+CgBn3Kf/BTP4KfQA7777aKNlGzfQA376vX5w/tyfs8f8I3q7+L9PWRJbrf9q+X91P8AJ99H/hZP4k/i+8n3Ni/pBsrn/E/h6DXtGvdIvtMg1jR7yJ4p7SVv4W/3vloA/E+whWbyoomldH+8m7/VOv8AwCm+JHlhd5ZbbYifd+bfXoX7QPwrl+C3xBdbO2nm0ef54ndfk+/9z77/AOf9yvPb+/iv7PbBbKj7vuOvz0Ac+l/sieVYv3v9/bvqGwmZ3lbczv8A39v3K0H+2eajNuh/uu61nvbeTK7T/c++r7aANjTXWZdytsdm++9abvKjIrSyzbW+SsTSpvnefbsdPn+7WxczXOpPFKzL/s/vaAN19SWG3Rml/wBIVd7fN/45Wtomttv+Ztku75v46x9N02BF3Sr9pl2/LEkvyVpv5To6+VB5W797N/8AEUAd1YeNpbCydlnbZ9xtldBo/wATp7m8l23ipaJt+RP4683hf7TZvFFAqM33Uf8A5ZVd0R4Nm7dF5yfeoA97s/ii2m2SStOv2SKXY0KL/wB8VvaV8Y9Ts/NWCVXil37URXr58S5vL9fI83/R0l3y/wACbl2L/wABrVs/GE82yztl8l3i+/8AwPtfbs/3X/8AZKAPUH+P0+q6vaXnzI8UDxSpN/tOn8H+f9yovG3xIufFVvbwWyrbPbqkTeUz/vf4n/8AQH+/Xmmm+CZbzZPuV/PVX+yO33Nqbv8A4iumms10S/8AKaBf37bF+z/I8X8Dp/wNP/HqAN2w8Qy/8Jhp8tzt+yRRNcNC7b/KZX27E/4EiUzxP8QpbO81O2ZmTTJYvm3r9x/9j/vivPfEOttDe3sX2NbmKK881Zdv3E/ylYn9sT6leWltcxSzS/I7Pt3pu/23/wB2gDH8ZzXly1vtVX+XZ9oi+d/7vz/98VX1JLzR9It9KW8bzZW826dNn3P+A/7ldRDDPpWpJbX1nG7SrvfYu/Z/sf7taepaOut6XcSy7Yb1Pu/On71V+bZ8v+5QBxmlaJfO8vm7ki3bF+0N99P4/wDP+3WrZ/aZtNeVmVLLdv8A7ibF+49aboqWtp5Vs321p0814l+R/wC4iO33f4Kx/E+q3kLppkUv2m7lnR5XhbfsTf8A5/74oAu3OqrcyxQNEqIi7F8lvuJv++9c/r1/FeXry3KslvZqv2WF1/dN/tvU1zeQaJE9mrf6XK3zPcbt7O330T+9/wAArnNVmie9SxiVpt8qxbN3zvQB678EPA0vxF8V2VtuZNMWXzbq4Rtm1N//AI7X6geBvCUHhvw1aaerSukSqnyfIn3Nn8P3v/Hq+f8A9i34LReGPDlxq+oNK+puyxNbuqeVF/Enyf3vm+/X1cibFoAZDbLCny7v+BtvqX+Cj79H+xQAqfcp3+3TEp9ADKP46P46P46ACn/wUUygDz+pqhp/+5QA/wDjqX/bplPT+7QA/wDgpyVF/BT0+SgA+5Uv8FM2U+gB6UUUffoAd/HT6Z9+np9+gB/36E/gplPegAenU0fcej+CgB38FPemUffRHoA8i/aQ+Cdj8YPBF3bPB52pxRN5Cf3/ALn/AI98lfj/AK3o8/gbxLe6LqbedsZkWZF+RX/z/BX7q6rc/ZrC7n3bPKid/wDxyvyd+K/hjT/HK3s95ts712d4r7+BG/23/u0AeKPDO9v+6kXYnztv+esTUptkW6WXzn3f8AqL7Tc6Vfy6fqG1Hgl2f7dS3nzpF+9X/ZoAihufn8iJfv8A3n+/XV200X2dF2tv/irnLbyvK3MvkxL/AB1saVcrcuny/Iv+zQB0ulTRJvi8jZ/BvRvnrYsL+C2l220Hnf7G2sK2eV5fKib59u9v9mtWz2o+2KVfl/j20AbdzDFfqiyztvb5GSJN+1q2P7Ni02182C2+fcqK/wD6HVTwxD9vunWdfJR2+V675PDzTKjSysluvyLsWgDl9bhaw0t4trOjbP8AY+Xf/B/33XOaC6zeIbiWC5ZPKWXdsX7yb6u+JJm+2XEtzK32fykRPm+6v3Uq3oNnbakzz21tvi3bJfm2/LQB6BbXltqV75++d0279+3Y6N/nfXOal48+wXGoWbeW97u2b0/i/v8A/of/AI5VLW9Vbwk7z2srPK8TJvT5/m/z/wCgV5ulyusXFpKyslx5v713b/0OgDrdVvItc1RGWX52/g++n+3/AOgVoar5thE95a2a20TLvVP41b73/fNc7bfZrO627v3UU/7/AHt8/wA1dPcv/aumxXMF43m2ux4pXXZvX/b/APH/APvigCazeWF4tTZlhuGXzYndX2RJv++3/fdZ/iF5/wCy3lZZYYlfZ/ty/wC/VrSrO1mZLa5la8itVXc6NvTZ95Nn97+CrMN+uvfaGuoleK1Vpfs6N8ny7/7v+fkoAhs7ZneJZ5d7paqjOn3Eb/4quX/0bStSuL5rZnuJVX7/AM+2t6whjvLeJp2lhtHZNzuv97/b/h/jrB8SJZpLd3NteR7Lj5Pn3b1VU/8Ai6AM/W7mVJYmW2XftZ3u0X53df8AbrvvgD8Frzx54li1eKWVIbKdJftfmq8tx/H8iNXlmg6beeJ/EEVtYrPMl4yRQJEu/arV+mHwf8BweAPBGn6ZFbRwvFBsZ0+R5X/jegD1v4UW0+laNLZsqvFEy/c+/XoSPvTdXBeA7zydUlgb5PNi+Wu9oAKKKH+/QAfcp9Md6fQAfwUyh6fQAfwUfwUUygDz+n/NTE+ddy09KAH/APAqcnztTU+SnInz0APT79OT79Nhp9ADvm3U+mJR/HQA/wC/T0TYtMSnp8lADqKKKAJqZ/HQlOT79AC0fcop1ABTUp1FAHNfE7Uv7K+HPiW83Mm3Trja6f7lfmv529E/jT+5X3h+1XrC6V8HtTi3fvb2WK3X/b+fe/8A46lfAXnbJfL/ANr5XoA4T4r/AA0ttYtX1PT4PJuEX96kS/f/ANuvF3v5YU+w3bN5qfd3/wAH+/X1Rcuzr5W6VE/i2V418S/ho03m31j99P8AljQB5pDctC/73/0Ku48PXMEyebLud/8Ab+evP4fk3xT7n/g/uOlaFnctYXEUTeaibty/N9ygDuEeJ5X8pZIYpf8AarsPD1t52yX5YYov7/8AHXL6ClteJFE0u/ymX50b79dmiLbRIkUvzp95P+B0AdhpVtsvLeVdqbW+VEWu9TTbn+zpd0/8W/yXb73/AABa8c017mzWWWKXYjt+6+f+Gu4h1WVLXczKnlRfwUAN1jRPt7y7oNn2dtn3vnb/AL5/4HWZo8MSWstnFLFC8GxGTc/7160E1uW5iu1eX55fk2bfv/fqonhhrOXz5ZW+bd99dj/8DoA43xJftDLd23lb3eLYsv8Adf71Q2cK3+mwzrF5PlL+9lT5/m/uf7tdBrf7nZFEuy4Zt/z/AH97JT7DbbRJPPtS3+40Tt8/+/QBmalZt9lS8WKCaWKLZKnz/P8A3/8A4r/drPTXrnSrB4JWjhSJk8qF/wC7v3fcq3rGpLbS3beV/o77NuxdnyK//wC3/wB9151qrtc37pOsm9GVN7/fVf7n+18lAHUaVrDTRXHlS+Tbs7p+5/j+T/8AbrsrCaXR9E1BZ132iRbNiMibv4vn/iauFtrBfD2l2n+tmlVvufOiff8Avv8A8A2V1GpeLWsNNdZVX7PdK8v9/wC9/HQBX8Q+LYHltFZokidd7fwbdyfP/wCyJXCfY/7SvfNiZni/v/wMi/8As1XbO2l1W6itrO2WaK3bYu996f7719B/BD4LaHqus2UrNLqTLL+/e3g/dK38Cbv4GoA7P9lH4V3iapaeJbyDZZRL/osWz+98+/8A76r7CdP3SVm6Do/9m2sUW3YsS7FRPn2r/c31sP8Ad+agBkNy2mz294v34m3769YsLyK/sop4mV0lXfXkTpvt/nWrXhjxg3hu4eKVWmsm+fYn30f/AGKAPWEoryf/AIal+HNnrb6Lquuf2DqCf8sdWia33/7jt8rV2Fn8UfB1+6fZvFGlzPL93ZeL81AHUbKEpttNFcxebFKrp/fRt9OoAP8AYoo/jo30AFFH+3RQB56lS1Ej7GqVPkoAPl/4HT6Z9ynv/s0AOhqZKiT7lOP3EoAfs2VL/t1FT0+5QA6npTPuUb6AH06m06gB70UI9FAD9/y/NRTKf/eoAdT68E+Lv7aXw3+Dl++n6hqEmpagn3rfT1V9j/3HfftryLRP+CjT+P8AVLi28K+Dm+xQIzy6hfXXyL/wBU+9/sUAav7Y3jyDWPEGn+HraVXt9OXzZ3R/+Wrfwf8AAE/9Dr5duXWZvvf7fyVu+J9YudV1K71C8l867uJfNld2+98/z1y73Pzb/legC79p/dfxJ/eqveQ/abeVW/ff3URqrzP/AHWZH2/990Q3O+JW/wAvQB4/8QvAzWE8t5bKuyX7yJXn8L7/AJW+/wDc+99yvpi/tor9Xib98jfwOteS/ELwM0N19utIv3O35ti/dagDj7DWJ9Hd1il3p/vfcr0DTfGcWpNFsl+fb8zv/v15pC62ypFKvyK33HatO20dr+4SW2Zf9lEagD2rw3rH9q7FZVeL7i/N/D/lK7uw1LTrlfKiXzv+BV872D+KNKlf/RpbyL7++Ff/AGeug0Hx42iL/pmnzw+Uv3N396gD125uYtKWZfuOjfLv/wBym3niSWaKXb8+5V8p3+fc1eWf8LUtr+88+dZZpduzYn3KzNS+JcqTwyxRN9ofe6w/3VoA9Q/thbbVop7yVZriX70rr8i/I/yVx+seMIv7Re2adZkgXZ935N/+USvPf+Eq1XVbh9rMluv3tjb9vyVoeEvB8t/cS3l5P5Nvb/em+b+Le1ADodSl8Q3VxZ+a1naKrPLv+d62/D3lPdPLErJcSps85/uW6f3/APep+q2dtoMW6ziZHni/494l/wBbtT+/TtHvG2ytcxf6W8WyJIdruz/x/wC78tAEtzbNqqXEEs8v2ff81x993+T5E/8AHP8A0Crf2DUNbureKzikmR28pXdvnVf9tF+7V7wB4Y1nxVL/AKHbL9kib7O1w/zom7/2b/vqvsD4LfAe18Nyy3N4zXjt8+9/79AHlPwf/Z+1B5fmiaH5v3r+Uieav/xNfY3hLwYvh6yitYGV/KVEVEiRERf9jbWlo+lLbb22qj7vkroETyU+VqAGwps+X+NFqxMm9adZw/L8y/e/jodPk+VaAM/+Cs+aHfv+6n+xWnefI3zbn21X8lX+bbsSgDz/AMefDfQfH+mvp+uafBqVv/C7r88X+2j/AHlr4y+LXwK174IT/wBveHLmfW/D8Xzy2krb5Yk/9mr9BZrP7T8q1yXjPw9FrGk6hZyxb4midP8AfoA+Z/hL8YNX1jw4mueENVvrCW3VUnsXb+P/AGP71fQvwu/bGZ7+LSvGNtsd22fboV+7/v18f/Bmz/4RvxN4t0yLbDFFeN8ldL4z2+aksTfJu++/96gD9M9E8W6L4k3rpmp21+6feSGVHdK06/L/AErx5qfgz+z9e0+8lhezlTz/ACm+dov/AGav0A+Ffxg0f4l6aiwTqmpoqvLb/wB7/bSgD0LZ8lCfItFKn3KAPOUqX+Ooqf8AwUAS0/fUKf3qe/3KAJaej1F/BTkoAmoplP30AS76Pv0yhP7tAD3f+9QlP/gpm9UXczbEWgB6VKn3K4LUvjr8PtHnlgufF+kJLb/eh+1K7rXlnjb9t7wZoNg8+lRT6rL/AMsn2eUj0AfQesaxY6Dpst9qFzFZ2kS72lmbZtr4h/aT/a9vtbtbvSPC93/Y+jvvia7T/j4uv9hP7teK/F39pDxH8V7zzdTvmhskb91p9u2xNlcf8OrBNb8ZS6hOu/7GqJao/wBxW/v0AZ2j/s/XnjbVE1fxVPLZ6V9+KxRv9If/AH/7texvbafoOlxafpltFZ6fAu1Yovkq9c3nzvv3fPXM39yzxOvlLv8A96gDP1K53v8Aeb/arHR9+9tv3vvvWhco235qpQozv/t/x0APfb5T/wAH916reSsKJtarcyNtfduqDY2x/wCD5qAGedv+9TJoftK7f++v9pKZN+5f5lanwzed8ystAHKeJPBNnqSOyq0KP/B8r15PrHhXU/Dzu6tviibYsqV9Gw2y3KfdX+58/wDHTf8AhG7aZNssXnJ/cmbfsoA+fNN8banbKkXnypEqbNiV0Fh4tS8liW5ggmRfn3uu90rvte+FEF4rtbfJK/3kRVT/ANkrkX+DOtQ75YrGSb/cZKAG/Y9P1KVGVYLNH+Rvs8VWJvCulWexWlb/AFW/7QlUbD4da4kssU9t9ml/h+0S/e/3NtWNK8B6u8T7vtaI/wDHt2bP++vmoA6azTw5YWCRRbf4d2xv9b/c31Uv9VtnuksbZbm/T77oisn73/Oyug0r4V30Nh9pvmb7FFLvZ7dXeWV/++Plr3D4b/AfzrLdfaYtt9s/e/vd3mp/wP71AHz5Z+G7yHUreXUP9G3rFL++/u/x/wCXr1jwZ8EG8ft9qigsk82Xzf4pX2f7fz7Vr6L0f4D6Ck6S3MDXkq/dl3bP/Qa9G8N+D4tEtdsEEFtt/wCeK7N3+/QBwngD4D6R4PsPsyqt5u+dt8W1E/3E/gr2LStKWH5vK2U/Td3lfdbZ/ff+Kt2G2+V1XbvoAb9mVETcvz/cp7o2z5f4f46tbNiJt2vUT7vkWgCWFGeL71PeH91u/uVKibIvm+T5ai+V99AGfe/6qqKJ529a1pkXcn/oFV/J2O7f980AZ7o2/wD2Kqarbf8AEul+bYm2tX5Zn+aJt/8AcrI8W3/9j+HLu5lZUSKJn3v/ALlAHwNom2Hx941ni+59s2LVjxvfrDFt3bN33Xqv4Vdf7O1DU5f+X28luF/2q4/4ha9LYTxRK33/AOOgDbudVWHwbrHntsR7V33/AO1XcfB/xtfaJFp99bXn2a7RVeJ6831Wz/tL4Vas0vySvF8qf+gbK5zw3f3OmpbwfaZ4XXb8iP8AdoA/TPw3+04ttFCviGz/AHTL/wAf1p9xP99K9g8N+OdD8WwJLpWpwXm/+BG+dP8AgFfmP4P+JF1puyz1dVvNPuPl+0J/B/v/APxdbF54kvvh74miltrmdLR9rxTRM/3GoA++PuPQn36Yj1NvoAcj0ffpqfcqVPuUAPTc9In36anyU/8AgoAl/jp/8FQ/wU9H+SgCX7lH36b/AL9eL/G/9qLw58K7C4s7GeDWPEu3YtjDLvS3f+/K/wDDQB1vxa+Nnhr4OaD9s168/wBIl/49bGH55bh/9hK+FPjB+0z4s+MCyxeb/YPh9fu6ZaS7Hl/66t/FXkXxC8ea1488S3Gr61fS3l7P955v4f8AYRP4Vqklyzoiqvz/APodAGZ4hhge60yBf3P735v4N6Vb17UvtjurM3+yn9ysTxDeM9/p7f3Za0P3Tu+779AGV5zfOvy7/wC/XpHwlm/0y7Vv4tr/AHq80v4fJf8Auf8AAa634aX/AJOrI0rbN37r71AHs0yM9vt+582+se83I21tv99dn8VdFs86L5fufw1SewabZuX59u9aAMKaH9x8u7ZVGG22fNt3/wC3trq3sGmi2/cR1++9ZX2PY7qv8H/j9AGZM/zP8rI/+9RCjOr7t1Pm/fSp/H81attZr5X+q+/93yaAOavLaVH2/f2f3PnrPRNjO6/f3V1V5Yfxf3/7lZtzYb0dtv8ADQAywTf/AL9asPyOny1i2aeS/wB7Z8u1q6Czffs3bt/8NAGrZw/xfNsrq9N0SK8T/Vfcrl4fvL/c/vo1db4V1hfN8qX5N/3U/uUAaf8Awh6XMHkeVvd2+XfXRWfw9+aJIG8n+8+7+P8A2K6Pw9bWesbEbanzJ/qd9el6b4YXyoty70+/vSgDz/Svh1bWcsW60gfyv9Vv+fb/APZV2FhoP2Zv9t/nb5q6VNHWGV9330p80MSNt8rfQBXtrBYX+Xb8/wDfWrqWzOiRfKif7dM87Y22CJk3L81WYZmhdGoAu21t8/71tif3ErVTbCvyquysy2+/8qM/+5/DWh9mZ9nzKm3/AGqAHpu+f+Onon9371HzbU/uVL8qJ80vyffoAN/y7ai8n767lof53+X/AL7enJ86/wC7/foAE+d/l+5/fpvk/N8vyf7dWE+793Z81EzrsdNu96AM94d+9Vl2P/frw/8Aao8YL4e+GOoRQMvm3C/Z0/vuzV7bqUypb/3Iq+F/2jfGH/Cc/ESy0GBv+JfZt5s+xqAOMsP+Jb4a0yx3f6qLe2/+Bq8l8Q3Lax4j8hdrpE33N1egeLdbjtvtEsTfI/yL8tef+ANKbVfEbzyrvdm+XZQB6VqUK2fhK3sfm2XEsSL8n+3vrivFrtZ62ixbkRF/jr1DWLBbnW9Ptvl2WEH2hv8Af+4n/jteVeNpvtL3E/39v8dAHRfDTVYn1JIJdro/30euo8barLojPp92ks1jEv8Aotwi+aiJ/cevKvhvf+Tftt+fb/f+T/x+va/H6fabDT7nbsRoPmf/AG6AP0I/gqX+CoqE/gagCVPuVLUW+n799AEv8O6n0xK4/wCIXxa8K/DS13a5qscNwy/urRPnll/3ESgDtUf5K89+Knx78JfCKy3avefadTdf3WmWnz3Ev/AP4f8Afr5n+KP7ZOua9bvZ+GYG8MWjfeu32y3bf+yrXzTqWqtczy3M87XN3cMzyzStvlZ/9t6APZvij+2B428cyy2emTr4V0l/k8qxbfcOv+3L/D/wCvDL+aKGyeVfneVt7PWPqupf3ai+2faV+ZvkWgDMuZt7O3zfLVizvFmt0+aqV/8AJLu+ZKopcvDK7bt9AGhraedYSzv8/kSq61Ys7ld33m2P92qqTI7yxS/6qVfmqvpszW0/2Zm/1T0AbV5Z797bW+T+/VLw9eNYasi7m+9/49XSpCtzF8332rCvNKlR3ZfnZfn30AfRvhvbqunJLErI+3e2+t7+zdiJ/cX71cP8E9VXUrDyt3+kRfwV61bWcT/e81Hf/boA5qaz/wBFf+NP4dlcvqqeS3ytsf8Ahr0C8tks/wCLZF91XSuSvLBbmXdv/wBV/HQBzKWcv2h2X/vit6zRkt0X5U/gqX7HFt/iT5alhh+ZNv8A4/QBn3MLOzr5S/L913rNewaaX+4mz/x6uqez+Z/uvvqlDbL5rr5X/wBhQBxV/YNDKjba1dKTzn+b/wBBrQ1KwX512/J9/wCSq9hZpDdJuZvkb7n9+gDYhsN8W2Jt7t/BtqKaGW2+9u+X5/8AYrqNNsGdNy/O9bH9ib4nVom3/f8AnX79AFr4b+J1hnRZZ9j7vlR6+mPDGq215aw7mX/f3V8v2fhhUdJViVPm+/8Acr0PwlusJU/fzptX7jtQB7xcvEir8y/8D/irMmhZ5dv8bf7PyVlaVqqpEkqqr/7/AN+t1LlXRPvfN/BQBSTTZfvS/J/dStC2s13puZZtn+zso+V2f7ybasQ2ao77v++6ALEPlbP3SfJ/cqw/3Ub5fl/2KiS2/u/fqx9/Zt/g/v0AWLZ2dUenPVdNqPuZdjpT3eLZuVd6UANf7lI7/wDfFRb2T/YqK5m/vS/8AegCw9yqfuvlRKh85dvy/wDAnSs25mXytzf7n+9WPquvfYLW4nlnVEiX+7QBy/xs+JC+DPC93PEypLtZIk/2q+EbDUp3/tDVbxd9xet/y1+fatdn8ZvH9z488TPbeZ52nxS15Z4t8TrDa/L8n8C7KAOd8c681/dQ2MTL8n9yvSvhL4e/s3S3vG2okS+bvrzLwZoL6rf/AGmVd/zfcr3i8toobW00O2XZ9oXfdOjf8sl/+LoAr+dPNYXeoS7vtF6zy/d+4v8AAn/fNeWeKnbypWXdsZvuV6x4kmWG1SKP/Vfwp/sV4v4nvFRH/uUAZXgx1TWfvLX0LrG288K2jLu+Rdmyvm/wrM32pJ/uPu+Z/wCNK+i7N1vPBSfe+Vv+B0AfoX/v05Kb99Uod1tonllZURf43oAd9ys3xV4t0jwTo0up61fRWdpF/f8Avt/uJ/FXlPxF/al8OeEvNttF269qCfeeFv8AR4n/ANt/4v8AgFfG/wAS/i1rXxC1yW+1W6Z3+fykT7kS/wBxEoA978f/ALYeq6k9xbeF7aPStM+5/aF389w3+4n8NfMXiHxhc3l7Lcyzz3NxL/rbi4l3yy/79Y9/qrXKRMzN/uVk3LtNv+6j7aAH/bJXX5m3/wC+tRec2923M/8Asf7dV4fN/iqVE2P/ALNAGZf7nZ/9r5/u1FZzf+hVoTQ/J93f/e+WsfYyS/won9+gC3qSb12rE3yfPXPzfe3fLXVW22aJFZf+B/x1halbf6R/sbaAKTzbF+9871Lf3m9bfUFbe8XyS/7SVUmdU+b+5/BUVnebGdNq/N/BQB6L4evIryBN235l2M9a1/pqovmL9z7nyV5p4e1L+xL/AMhpWe3l/wBU9eoWF59viT+N/wDxygCLwfrcvhLxDFP9y0lf5tlfVug39tqVnFOrrMk6/LXyveaas2/avyfw12fwx8Wz+G79NKuZ2+yS/wCq/wBigD3DW03o8C7X3N8tc49g3mvuWulttsyebtV6e9gs0TtE2zd/foA5RLBk2Lt+RP8Ax2okSXzfmX+L+9XQPbNC/wAyt8qfMifcpn2CKa3RlVn+X+9QBjvZt/dbetN/srY/71W+9v8A9+tqG2nSXytrbNv8Hz1M9g38TMm37yUAcy9h5KeVLu/ubHWq9to7eft/jX71dnZ6PE+xmVk+X7ifxVoWfh77Tv2t/wB9/wC5QBmeG7ZoU+X/AFW7Z8lel2GjrNFFt271X/crnNN0eWzfdt3v/F8tdtoLqiRLL/vtQAxPDbeVv2xJt+StCHRFR0aSJvN/hT+41dBCizbG2s6bfm2L9+nvbbPlZvk/uUAUbOFYV3N9+ujs02JuZt6f7FZjps3svybf7lWEvGR/l/u0AbcMyv8AL/6HViF/O/3KxPtK7EZlZ60LC5875trJQBtwoz/xbP8A2WpUhWFPm/77qlbTffp81/s+8u//AG6AJXff/G3/AACq81yyfdb/AHvl31XfdudvNZ0/ubar+d8/lS0AWPOXa7fN/wCztTHm/wCevyfL/wADqvN8ibl+/VL5nl/if/boAlvPkTzZVVE/26+cv2h/iolhavpVm292+Rtn/oFesfE7xnbeCfD1xcyzr5qL8u+vz68c+PJdb1e4u5Zf91HoAh17W102J9sq73+dn/264iwhl8Q6l5ku7yl+7vqok114hv8AzWZkiT5Pvffr1LwH4YV9k8u37P8AfZH/APQKANvwxYQaJpb306/uovuf7TfwfJXV+HoWdnubmXfez/efd9z/AGK5G51L+2L+KCJlSyt/9UiN99/79dtZp9j0bzfub/43+egDn/El+vlSxL/6FXjni12RXXa29v79eoeJ7nZFtb5P9uvJPE9zs37t3+5u+9QBn+Hk86/SJd3399fRfhJNnheWL/Z376+b/CU2y4/3Wr6L8Eu1zpbr/wCPpQB99eMPG2keA9GfU9au1tol+6n8cr/3ET+Jq+N/jT+0PqvjmWW2WeXSvD/8OnRN88v/AF1b/wBkrhfHPxU1Xx5r1xqGq3zXLp91PuJF/sIteealM1zvnkZndv4P9mgBmq+IZZnRd3yfwon3Kzf9dEn8f3/4qqP9/wDhR9tSo/yIvm/Jt30ARTebs3M3zp/4/Utsj3Kbd3/j1D22+JGX5/8AYpts62zbV+SgByI2x12/7vy0JCv/AANWqx5O9P3W7+9TXmdE2Mu9/wD0OgCvMjfeZf8Ax6sTVYdnzLt2VuunyJuVv9ys/Uod6/d+f+JP46ADSn8lX3fP/AtVdStmd96r/wCO06wmaFH2r/33Whcos0T/AHqAONuU/vL8m7+9VGaFUT5fk3Vs6lCqVkzfJQBFD/pkXkN8n/PJ/wC69dV4S15kuHs7n5JVbZs/v1x6P9ml3b623s/7SgWWBtl3F91/79AHrqPvRNrfOn/oFRXKedEn/PVX+/8Ax764/wAJeKvO/wBGudySr8jb/vpXYO/ybvuI39ygD1v4S/EKK8X+w9TbZdr/AKp3+Tza9aewV4kbaz/7e6vkX79wk8U7Q3CN/rf41r6F+EvxFXxJb/2VfN/xMIv43+T7Qn9+gDrbm2/e/L86O1N+xxOm75kd/wCBPkrov7K+d2+ZPmp/2NUl27lm/upQBz6Wy2yIrr8+6mfY9kvyNvT+KumSwimT5l+T+HetMfSooWRViWgDPs7Dzt+1d6fxJurbs7ZYf4W3/c2UabbL9q/uJt/groLPSvsaP97ezUAZ/wBg+ZG/g/26sabD9mbb82xGrSRN+xU+fb/A/wDcpv2bzt9AGlZzb03MzI7fwJWgnz7/ALuxf/HKx4dtnEisyo/9xKvQwt/Cv/A3oA0Hf5NqbtlV9myd/u76ZDMzttb5Fp7p5zblZUT+KgB1sm/5G/8AHK07a5WGL7zf981mQpsXZvbf/Hs+Snpc7P7z/wC/QBsPc/L81CXjP/wD+P8AgrHebf8Axb6f9p/h+Z6ANVLzzm2q299tG/Yu2L7/AP33WYkzP8sS7P8AberCIqP97e9AFvezpu+Ws/WNYg0ewlubmVfKiXf8lPvLxbZHZmVEX72+vi/9p/8AaEXVZ5fDmhz/AOjp/r5koA4/9oT43t4z8RvBBK32KJvl2fx14fN9p1ifdLL/ABfcSsl7mW8vNy7q9G8H+GJdV2bolSL+KgCx4J8Hy37IzReTEjff21u+M/EkEMH9lWPyW8XySujfff8AuV0F/f8A2O1fTLP5EVd89wn8C15PNqS69ryW1t8lvB8mygD0PwHpsty3myps3Mv8Ndxr0zWyp5TbEi+8mzZWT4JsGs7Ld83zfx0eJr9kR1aVt+7f89AHJa9Mzy7mbft+9XlXjB2/ur/vpXoGsXPy/Mu/b/BXm/ip1md2+/8ALQBmeEnb+0vvfP8Aw19MeA7lfsv9/av92vmLwk6pq8W7+9/wOvpLwHuhT5f7tAHlWj3/ANpeXe1acKL5Dsy/P9z/AH64zRLzZdbWl+d12LXYabMrxf8As9AGPMnk71X+L+/T4UV32q33lqXWIV819rfJu+/VeH5E2Mv+3QBd3q7J+62J/sL9yqsybJd3/fNS2czPA7L9z+49PmdtiMq7/wC9soAIZt8X9/f/AAbqdNueLzdq7/4U/vVVs/kTbu+SrT/vv7qbf+AbaADfEibdy/7m2q9ynyOu1U+b+5T0+Rvl+/8Afod/Og3bd7/xUAc/N/o0u1VVErV87faozLs+X+7VW5h+bd/7NVi2fe6Kn/xFAGTqsPy7mX5P7lc/cpv+f+OuzvLbfE//AKBXL3kPz/dVP9ugDn5v7taug6kqOiyvVK5SqSfuZdy0Aegaro/29EvLZlS4i/jT7j1a8MeLWmR7O8XZcImxkeq/hvWIryy8pt29VrC1uwaG63ebsl/hm/z/AA0AeofcfzYJatabftDeRXkE7Q3afPvrhfDHippn+zXO5HT+/wD+h12CbZtksUvzp8/yUAfTvwx+LS+JIv7MvtttqqfwP/y8f7lesW1gqJtlb/bZK+GoZpLZ4p93kyxfOsqN8+//AH697+Gn7QMWyLTPEbbJU+RdQ/gf/foA9wewXyvl+dP4aZDbLufa2/8AuVYs7+C/t0lglWZH+66fcqx8u7ZQBSS2dJ2ZWZ0rYhT90lV0tl3MrN/sNVqGbZv3M2ygBty/nfL8zp/sUQp5K7vmR/4/9qmQzfafmX7n+7UVy7fIy/J/vrQBYSbf92LYn9/bUvnbF+8v/AFrMS8bdtRV31F9pXzUVnX5KANt33/Mv36dbXiv/D9z/arKe83qnz79/wDtUfbFSVP3q/L/AAbaANX7Y33pfkT+5/7PUXnfNt3M6f33+Ss+G5V98rM0yb/4/kpj3izJ/qm/2fmSgDYR96p91Eqwj/PuVfv/AO3WP9sbb80vz/3E+en/AGzZs3bv996AOghm/h+Z6Zeal9gt3nnlWG3X++3yV5v42+MGi+BrJ5b65Xen3Yk++9fIXxa/aE1zx+00Sz/Y9M/ht0b7yf7dAHof7SH7US3kVxofhqdtn3JbtP4v9yvknfPeS/MzO7t8zv8Ax1Y+zNqV1t2s7tXo3hj4dbIkubxv3X36sDE8JeDJb+4SXZsi/vvXqcLxWFu9jpnySxfJLcbP9VTLaF3X7NZr5MSfemrP1vVYtK054oHVEWoA5f4heJF0rS/sNt8nm/ef+N/9usr4Y6Urv5su75v9muO168l17Wdqy7/7teyfDfR2hWL7ybFoA9Ftt1npyL8uxPkVK4/W5p3aVtrPFu+/urqtbmZLXbu2bK8/vJleVm/75oAwtbmb59vybq868TzfKy/c+b5a9F1Lb5T/AOzXmPiR9m/a3z0AUvCr7NXhl/2q+mPAH3H+b+L+9/BXy7oLul7EqM2zcu6vqX4dJ/ou9dvyr/33QB82QTst6v8AvV6FpLH7IwY7tvTNFFAEOqRqfu5X6Go7eFZpMMSW+b5s0UUASmNtsaFgwX1WmuPl60UUAMhVYw4KhhndyKcbrcg+U8f7VFFADIZPMzlQM+nFI7hMcFtvqaKKAIZv30bhulV7Xgkeg2n/AGqKKALmz3NYN7EsbhQOD0/2aKKAMC6TnzFO1vasy5hHln1FFFAE2g3rQX0RQBTurttRtFvtNErkiUfPu9v7v0oooA495DFIbYM5DdJN/wAy10fhHxNdx3RspT5yL0Y8H8fWiigD03T3NwFJ4Vv4aivYzFI4RioXpiiigDrvh78Tde8NMkFtds9r/wA8JfmWvqn4feMZvFenLJNAsEnqjZH5YoooA6uFhJuOCGXuTnNJPcuE4OKKKAGwyl96/dHtWY0s12wAl2E9GI3baKKAEmikjTf5px/dAxVUXbSRcAJ/uiiigCeV3iXazBx9MU1Jmtvuknd13GiigB9xduocKMfXmkkuMAHYpI9aKKAKlxqclszbVGFO7jg/nXgnxZ+PGuaM0ttYxxw/7Zbcf5UUVYHz1rOtX2t3pub+6luZpG+ZnasSO3Oo3KRl/LX2FFFAHp/gvwtZWy+aU807f4hW/bA6rq409W+zQn7xTlm/GiioA1dQItY5Iol2rGvy15N441ORE8sAAN1oooA4zwlZJeXkkrn5g3FfQfghY4bWH93n5NvWiigB3iG+OzGG/wC+q5C8uHjYRjBU9ciiigDA1dnkDgufmO415x4hiXY7d6KKAMfQwTdIwO07u1fV/wAOLcNorscb1VcNiiigD//Z" alt="Abdus Salam Azad" width="240">
-
-  <p>Hi, I am Abdus Salam Azad. I am passionate about designing intelligent autonomous agents to solve complex and realistic tasks requiring sequential decision making.</p>
-
-  <p>I completed my Ph.D. student from UC Berkeley (August 2024). I have been incredibly fortunate to be advised by <a href="https://people.eecs.berkeley.edu/~istoica/">Prof. Ion Stoica</a>. I also have the privilege of collaborating with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html">Prof. Pieter Abbeel</a> from UC Berkeley and <a href="https://scholar.google.com/citations?user=qS_ugJAAAAAJ&amp;hl=en">Izzeddin Gür</a> &amp; <a href="https://www.afaust.info/">Aleksandra Faust</a> from Google DeepMind. My research has been funded by Google. Inc. &amp; BAIR Commons Research initiative.</p>
-
-  <p>During my Ph.D., I focused on Environment Generation &amp; Curriculum Learning methods that algorithmically generate diverse training environments (e.g., learning scenarios) to improve the generalization of agents trained with Reinforcement Learning while improving sample efficiency. Recently, I have been focusing on designing 'agentic' workflows to solve complex sequential decision making tasks (e.g. web navigation) with multi-modal Large Language Models. In this era of rapidly advancing multi-modal LLM agents and their increasing application demand, I believe it is crucial to develop principled methods and frameworks to ensure these agents are safe, responsible, and high-performing.</p>
-
-  <p>Previously, I completed my Bachelor of Science in July 2014 and Masters of Science in January 2017 from <a href="https://cse.buet.ac.bd/">CSE, BUET</a>. During my M.Sc., I worked on improving the exploration-exploitation tradeoff of Memetic Algorithms—a variant of Genetic Algorithms—to solve complex real-world Combinatorial Optimization problems.</p>
-
-  <p>Please find my resume <a href="https://drive.google.com/file/d/1_7xBqD3tPV-pgGlqDAH4svx5VzMGN4oC/view?usp=sharing">here</a>.</p>
-
-  <p>Thanks for visiting my site. Have a good day.</p>
-
-  <p><a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/azadsalam">Github</a></p>
-
-  <h3>Selected Publications</h3>
-  <p><small>(C: conference / J: journal / P: preprint, *: equal contributions)</small></p>
-
-  <p><strong>[C] CLUTR: Curriculum Learning via Unsupervised Task Representation Learning</strong>
-    [<a href="https://drive.google.com/file/d/1clC3HoM2x__ugl11EOOrxMPn0NMaezaA/view?usp=sharing">pdf</a>]
-    [<a href="https://arxiv.org/abs/2210.10243">arxiv</a>]
-    [<a href="https://github.com/clutr/clutr">code</a>]</p>
-  <ul>
-    <li>Abdus Salam Azad, Izzeddin Gur, Aleksandra Faust, Pieter Abbeel, Ion Stoica</li>
-    <li>International Conference on Machine Learning (ICML) 2023</li>
-    <li><a href="https://sites.google.com/view/deep-rl-workshop-neurips-2022">Deep Reinforcement Learning Workshop, NeurIPS</a> 2022</li>
-  </ul>
-
-  <p><strong>[C] Programmatic Modeling and Generation of Real-time Strategic Soccer Environments for Reinforcement Learning</strong>
-    [<a href="https://arxiv.org/abs/2106.10365">preprint</a>]
-    [<a href="https://github.com/scenic4RL/scenic4rl/tree/v1">code</a>]</p>
-  <ul>
-    <li>Abdus Salam Azad*, Edward Kim*, Qiancheng Wu, Kimin Lee, Alberto Sangiovanni-Vincentelli, Ion Stoica, Pieter Abbeel, Sanjit A. Seshia</li>
-    <li><a href="https://aaai.org/Conferences/AAAI-22/">AAAI Conference on Artificial Intelligence (AAAI)</a> 2022</li>
-  </ul>
-
-  <p><strong>[J] A Heuristic Initialized Stochastic Memetic Algorithm for MDPVRP With Interdependent Depot Operations</strong>
-    [<a href="https://drive.google.com/file/d/0B-Dd6Nh5I1eYdzhKcHhuTGdtTlE/view?usp=sharing&amp;resourcekey=0-M-bETBVYMAj3KiWcMLvoAg">pdf</a>]
-    [<a href="https://github.com/azadsalam/MDPVRP_Last/tree/master">code</a>]</p>
-  <ul>
-    <li>Abdus Salam Azad; Monirul Islam; Saikat Chakraborty</li>
-    <li><a href="https://ieeexplore.ieee.org/abstract/document/7835722">IEEE Transactions on Cybernetics</a> 2017</li>
-  </ul>
+  <div class="bio">
+    <div class="bio-text">
+      <h1>Abdus Salam Azad</h1>
+      <div class="bio-photo"><img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad"></div>
+      <p>Hi, I am Abdus Salam Azad. I am passionate about designing intelligent autonomous agents to solve complex and realistic tasks requiring sequential decision making.</p>
+      <p>I completed my Ph.D. from UC Berkeley (August 2024). I have been incredibly fortunate to be advised by <a href="https://people.eecs.berkeley.edu/~istoica/">Prof. Ion Stoica</a>. I also have the privilege of collaborating with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html">Prof. Pieter Abbeel</a> from UC Berkeley and <a href="https://scholar.google.com/citations?user=qS_ugJAAAAAJ&amp;hl=en">Izzeddin Gür</a> &amp; <a href="https://www.afaust.info/">Aleksandra Faust</a> from Google DeepMind. My research has been funded by Google Inc. &amp; the BAIR Commons Research initiative.</p>
+      <p>During my Ph.D., I focused on Environment Generation &amp; Curriculum Learning methods that algorithmically generate diverse training environments (e.g., learning scenarios) to improve the generalization of agents trained with Reinforcement Learning while improving sample efficiency. Recently, I have been focusing on designing 'agentic' workflows to solve complex sequential decision making tasks (e.g. web navigation) with multi-modal Large Language Models. In this era of rapidly advancing multi-modal LLM agents and their increasing application demand, I believe it is crucial to develop principled methods and frameworks to ensure these agents are safe, responsible, and high-performing.</p>
+      <p>Previously, I completed my Bachelor of Science in July 2014 and Masters of Science in January 2017 from <a href="https://cse.buet.ac.bd/">CSE, BUET</a>. During my M.Sc., I worked on improving the exploration-exploitation tradeoff of Memetic Algorithms, a variant of Genetic Algorithms, to solve complex real-world Combinatorial Optimization problems.</p>
+      <p>Thanks for visiting my site. Have a good day.</p>
+      <p class="links"><a href="#contact">Email</a> &nbsp;/&nbsp; <a href="https://drive.google.com/file/d/1_7xBqD3tPV-pgGlqDAH4svx5VzMGN4oC/view?usp=sharing">Resume</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
+    </div>
+  </div>
 </section>
 
-<!-- ===================== PROJECTS ===================== -->
+<!-- =================== RESEARCH =================== -->
+<section id="research">
+  <h2>Research</h2>
+  <h3 style="margin-top:0">Selected Publications</h3>
+  <p class="note"><span class="tag c">C</span>conference &nbsp;<span class="tag j">J</span>journal &nbsp;<span class="tag p">P</span>preprint &nbsp; * equal contribution</p>
+
+  <div class="pub">
+    <div class="pub-body">
+      <span class="tag p">P</span><a class="pub-title" href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">MMRC: A Multimodal Actor-Critic Framework for Web Navigation</a><br>
+      <span class="me">Abdus Salam Azad</span><br>
+      <em>Ph.D. Dissertation, UC Berkeley, 2024 (Chapter 4)</em>
+      <ul class="tldr">
+        <li>Multimodal actor-critic framework for web navigation agents built on multimodal LLMs.</li>
+        <li>Improves web navigation performance by up to 24.17%.</li>
+      </ul>
+      <div class="pills"><a href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">preprint</a></div>
+    </div>
+  </div>
+
+  <div class="pub highlight">
+    <div class="pub-body">
+      <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2210.10243">CLUTR: Curriculum Learning via Unsupervised Task Representation Learning</a><br>
+      <span class="me">Abdus Salam Azad</span>, Izzeddin Gur, Jasper Emhoff, Nathaniel Alexis, Aleksandra Faust, Pieter Abbeel, Ion Stoica<br>
+      <em>International Conference on Machine Learning (ICML) 2023</em><br>
+      <span class="muted small">Also at the <a href="https://sites.google.com/view/deep-rl-workshop-neurips-2022">Deep Reinforcement Learning Workshop, NeurIPS</a> 2022</span>
+      <ul class="tldr">
+        <li>Designs diverse tasks and curates a curriculum without supervision to train robust RL agents.</li>
+        <li>Solves the non-stationarity problem of adaptive-teacher Unsupervised Environment Design (UED) algorithms.</li>
+        <li>10.6&times; better zero-shot generalization than the previous state-of-the-art adaptive-teacher UED algorithm.</li>
+      </ul>
+      <div class="pills"><a href="https://drive.google.com/file/d/1clC3HoM2x__ugl11EOOrxMPn0NMaezaA/view?usp=sharing">pdf</a><a href="https://arxiv.org/abs/2210.10243">arxiv</a><a href="https://github.com/clutr/clutr">code</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-body">
+      <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2106.10365">Programmatic Modeling and Generation of Real-time Strategic Soccer Environments for Reinforcement Learning</a><br>
+      <span class="me">Abdus Salam Azad*</span>, Edward Kim*, Qiancheng Wu, Kimin Lee, Alberto Sangiovanni-Vincentelli, Ion Stoica, Pieter Abbeel, Sanjit A. Seshia<br>
+      <em><a href="https://aaai.org/Conferences/AAAI-22/">AAAI Conference on Artificial Intelligence (AAAI)</a> 2022</em>
+      <ul class="tldr">
+        <li>Programmatic modeling and generation of probabilistic soccer scenarios to train, test, and debug RL agents.</li>
+        <li>First work to show the benefits of a scenario specification language for modeling strategic RL environments.</li>
+      </ul>
+      <div class="pills"><a href="https://arxiv.org/abs/2106.10365">preprint</a><a href="https://github.com/scenic4RL/scenic4rl/tree/v1">code</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-body">
+      <span class="tag j">J</span><a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/7835722">A Heuristic Initialized Stochastic Memetic Algorithm for MDPVRP With Interdependent Depot Operations</a><br>
+      <span class="me">Abdus Salam Azad</span>, Monirul Islam, Saikat Chakraborty<br>
+      <em><a href="https://ieeexplore.ieee.org/abstract/document/7835722">IEEE Transactions on Cybernetics</a> 2017</em>
+      <ul class="tldr">
+        <li>Genetic algorithm with stochastic local search and initialization that balances exploration and exploitation to avoid premature convergence.</li>
+        <li>New state of the art on 7 of 10 instances of the MDPVRP benchmark, a complex Vehicle Routing Problem variant.</li>
+      </ul>
+      <div class="pills"><a href="https://drive.google.com/file/d/0B-Dd6Nh5I1eYdzhKcHhuTGdtTlE/view?usp=sharing&amp;resourcekey=0-M-bETBVYMAj3KiWcMLvoAg">pdf</a><a href="https://github.com/azadsalam/MDPVRP_Last/tree/master">code</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== EXPERIENCE =================== -->
+<section id="experience">
+  <h2>Professional Experience</h2>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">CreateBud Inc.</span> · <span class="xp-role">Co-Founder &amp; Technical Advisor</span></span><span class="xp-date">May 2026 – Present</span></div>
+    <div class="meta">Formerly CTO &amp; AI Lead</div>
+    <ul><li>Architected a Human-AI teaming platform where students lead Human-AI teams to build (i) a validated MVP and (ii) a research article.</li></ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Wand Synthesis AI Inc.</span> · <span class="xp-role">AI Researcher</span></span><span class="xp-date">Aug 2024 – Sep 2025</span></div>
+    <ul>
+      <li>Turned real user data into a structured dataset that surfaces customer needs for product research, using a multi-agent AI harness.</li>
+      <li>Built an AI pipeline and harness for automated workflows, business modeling, and agent evaluation.</li>
+    </ul>
+    <div class="meta">Mentor: Kartik Talamadupula</div>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Google Brain / DeepMind</span> · <span class="xp-role">Graduate Researcher (Google-BAIR Collaboration)</span></span><span class="xp-date">2022 – 2024</span></div>
+    <ul>
+      <li>Developed CLUTR, a curriculum learning algorithm improving zero-shot RL generalization by up to 82%.</li>
+      <li>Designed MMRC, a multimodal actor-critic framework improving web navigation by up to 24.17%.</li>
+    </ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Microsoft Research</span> · <span class="xp-role">Research Intern</span></span><span class="xp-date">Jun 2019 – Aug 2019</span></div>
+    <ul>
+      <li>Designed an interactive tool for RL developers to guide and explain state exploration when building Deep Q-Learning agents.</li>
+      <li>Developers achieved a 10% improvement in sample efficiency on control tasks.</li>
+    </ul>
+    <div class="meta">Mentor: Babak Aghazadeh</div>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">UC Berkeley</span> · <span class="xp-role">Graduate Student Instructor</span></span><span class="xp-date">Fall 2021, Spring 2022</span></div>
+    <ul><li>Taught Structure and Interpretation of Computer Programs and its accompanying advanced lecture series.</li></ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Bangladesh University of Engineering and Technology</span> · <span class="xp-role">Lecturer</span></span><span class="xp-date">Aug 2014 – Jul 2018</span></div>
+    <ul>
+      <li>Taught 10+ undergraduate CS courses and supervised 70+ student projects (<a href="#teaching">details</a>).</li>
+      <li>Consulted on research and software solutions for the Bangladesh Government and industry (<a href="#projects">details</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================== PROJECTS =================== -->
 <section id="projects">
   <h2>Projects</h2>
 
-  <h3>Consultancy</h3>
-  <p>As a lecturer of the leading engineering university of Bangladesh, I have participated in a number of nationally important projects as a consultant. Here are some of them:</p>
+  <details class="group" open>
+    <summary>Consultancy <span class="count">2 projects</span></summary>
+    <div class="inner">
+      <p class="muted small" style="margin:0 0 4px">As a lecturer of the leading engineering university of Bangladesh, I have participated in a number of nationally important projects as a consultant. Here are some of them:</p>
+      <div class="entry">
+        <h4>Development of Interactive Digital Textbooks</h4>
+        <p class="clamp">A team from CSE, BUET developed Interactive Digital Textbooks for Bangladesh Madrasah Education board. The full project involves developing interactive digital textbooks (e-book), containing image, audio, video, and animation. The team also developed reader software to read the e-books for desktop, android, and iphone platforms. I wrote part of the android software and developed one e-book.</p>
+        <button class="more-link">more</button>
+      </div>
+      <div class="entry">
+        <h4>Scholarship Disbursement Using Rupali-Surecash MFS</h4>
+        <p class="clamp">Rupali bank Ltd. had been awarded the national responsibility to disburse scholarship to the students of pre-primary, primary, and secondary level using their mobile banking facility Rupali-Surecash system from June 2016. Considering the significance of the project, available time, scale, and available relevant infrastructure, the project was very challenging. Rupali Bank Ltd. requested a team of consultants from the Dept. of CSE, BUET to monitor and assist by guidance the implementation of the project. I was a member of the consultant team lead by Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=mostofa">Md. Mostofa Akbar</a>.</p>
+        <button class="more-link">more</button>
+      </div>
+    </div>
+  </details>
 
-  <h4>Development of Interactive Digital Textbooks</h4>
-  <p>A team from CSE, BUET developed Interactive Digital Textbooks for Bangladesh Madrasah Education board. The full project involves developing interactive digital textbooks (e-book), containing image, audio, video, and animation. The team also developed reader software to read the e-books for desktop, android, and iphone platforms. I wrote part of the android software and developed one e-book.</p>
+  <details class="group" open>
+    <summary>Masters' Projects <span class="count">3 projects</span></summary>
+    <div class="inner">
+      <div class="entry">
+        <h4>Finding and Describing Images with Sentences <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/1014052021.pdf">[PDF]</a></h4>
+        <p class="clamp">Relating images with sentences for retrieval requires identifying objects within images and understanding their semantic composition, which is a very challenging task. In this study, we inspected some of the state-of-the-art methods on searching images with sentence description.</p>
+        <button class="more-link">more</button>
+        <p class="meta">Supervisor: <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=eunus">Prof. Mohammed Eunus Ali</a></p>
+      </div>
+      <div class="entry">
+        <h4>Investigating Fraudulent Behavior on Ad Networks <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/ns.pdf">[PDF]</a></h4>
+        <p class="clamp">An investigation on the common fraudulent behaviors encountered from the view point of a member of the ad network and the state-of-the-art techniques to tackle these issues.</p>
+        <p class="meta">Supervisor: Assistant Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=anindyaiqbal">Anindya Iqbal</a></p>
+      </div>
+      <div class="entry">
+        <h4>Content Based Image Retrieval <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/tetra_patterns.pdf">[Slides]</a></h4>
+        <p class="clamp">Implementation of a paper on content-based image retrieval based on local tetra patterns.</p>
+        <p class="meta">Supervisor: Associate Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=mmislam">Md. Monirul Islam</a></p>
+      </div>
+    </div>
+  </details>
 
-  <h4>Scholarship Disbursement Using Rupali-Surecash MFS</h4>
-  <p>Rupali bank Ltd. had been awarded the national responsibility to disburse scholarship to the students of pre-primary, primary, and secondary level using their mobile banking facility Rupali-Surecash system from June 2016. Considering the significance of the project, available time, scale, and available relevant infrastructure, the project was very challenging. Rupali Bank Ltd. requested a team of consultants from the Dept. of CSE, BUET to monitor and assist by guidance the implementation of the project. I was a member of the consultant team lead by Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=mostofa">Md. Mostofa Akbar</a>.</p>
+  <details class="group">
+    <summary>Development Projects <span class="count">2 projects</span></summary>
+    <div class="inner">
+      <div class="entry"><h4>Ad Server</h4><p>A web server that stores advertising content (i.e., image, gif, video, and html5) and delivers them onto various publishers' websites. It also calculates the impression and click statistics.</p></div>
+      <div class="entry"><h4>Tell Tale</h4><p>A community based story writing application. The story is written incrementally by different users of the community. Available both as a web application and an Android client. Server side is designed using PHP with CodeIgniter and MySQL.</p></div>
+    </div>
+  </details>
 
-  <h3>Masters' Projects</h3>
-
-  <h4>Finding and Describing Images with Sentences <a href="http://teacher.buet.ac.bd/azadsalam/publications/1014052021.pdf">PDF</a></h4>
-  <p>Relating images with sentences for retrieval requires identifying objects within images and understanding their semantic composition, which is a very challenging task. In this study, we inspected some of the state-of-the-art methods on searching images with sentence description.</p>
-  <p>Supervisor: <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=eunus">Prof. Mohammed Eunus Ali</a></p>
-
-  <h4>Investigating Fraudulent Behavior on Ad Networks <a href="http://teacher.buet.ac.bd/azadsalam/publications/ns.pdf">PDF</a></h4>
-  <p>Short Description: An investigation on the common fraudulent behaviors encountered from the view point of a member of the ad network and the state-of-the-art techniques to tackle these issues.</p>
-  <p>Supervisor: Assistant Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=anindyaiqbal">Anindya Iqbal</a></p>
-
-  <h4>Content Based Image Retrieval <a href="http://teacher.buet.ac.bd/azadsalam/publications/tetra_patterns.pdf">Presentation</a></h4>
-  <p>Implementation of a paper on content-based image retrieval based on local tetra patterns.</p>
-  <p>Supervisor: Associate Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=mmislam">Md. Monirul Islam</a></p>
-
-  <h3>Development Projects</h3>
-
-  <h4>Ad Server</h4>
-  <p>A web server that stores advertising content (i.e., image, gif, video, and html5) and delivers them onto various publishers' websites. It also calculates the impression and click statistics.</p>
-
-  <h4>Tell Tale</h4>
-  <p>A community based story writing application. The story is written incrementally by different users of the community. Available both as a web application and an Android client. Server side is designed using PHP with CodeIgniter and MySQL.</p>
-
-  <h3>Undergraduate Projects</h3>
-
-  <h4>Machine Learning &amp; Pattern Recognition Projects</h4>
-  <p>Implementation of Decision Tree (ID3), K-Nearest Neighbor, and Naive Bayesian Classifiers, Artificial Neural Networks, Semi-supervised Learning, Ensemble Learning (Bagging and Boosting), and K-means &amp; Bisecting K-means Clustering etc.</p>
-
-  <h4>Climate Portal for Bangladesh</h4>
-  <p>A web application that helps researchers and general mass to visualize and analyze different aspects of climate for Bangladesh. The application presents several graphs representing different traits of climate data, regression analysis, Mann-Kendall trend test and Sen's Slope Estimator for rainfall and temperature data for the period of 1947-2009 from 37 weather stations of Bangladesh. The portal also has a section for agricultural forecast. The application is developed in PHP using CodeIgniter along with MySQL.</p>
-
-  <h4>Map Tracking Robot</h4>
-  <p>A robot that tracks a Map. The system was built with EPuck using its IR sensors and camera.</p>
-
-  <h4>4-bit Microprocessor</h4>
-  <p>A 4 bit micro-processor with a basic instruction set and an associated interpreter, based on the MIPS architecture. Its main features include single stage pipelining, micro programmed control unit and separate data and instruction RAM.</p>
-
-  <h4>Mega-Structure Modeling : Saint Basil's Cathedral, Russia</h4>
-  <p>Designed a 3D model of Saint Basil's Cathedral, Russia using OpenGL in C++.</p>
-
-  <h4>Physics Simulator - A Ball Shooter Game</h4>
-  <p>A 3D game using OpenGL implementing basic Physics rules according to Newton's laws of dynamics.</p>
-
-  <h4>Weather Buddy</h4>
-  <p>An android application for weather forecast. Server side is designed using PHP with CodeIgniter and MySQL.</p>
-
-  <h4>Automatic Door with Color Pattern Lock</h4>
-  <p>An automatic door system that implements a color-pattern based dynamic password protection. The pattern system is quite like Android pattern lock, but also incorporates 3 different colors. The system was built using ATmega32 microcontroller and PIR sensor.</p>
-
-  <h4>C Code Beautifier</h4>
-  <p>A code beautifier software the formats codes written in C according to Allman style. Developed with C and iGraphics, a 2D OpenGL library.</p>
-
-  <h4>Remote Desktop Access</h4>
-  <p>A software for remote control, desktop sharing, chatting and file transfer between computers. Written in Java using Java RMI API and socket programming over TCP/IP.</p>
-
-  <h4>Twin Game</h4>
-  <p>A board game written in Java. There is a grid where every cell contains a Bangla letter. The object of this game is to destroy all of the letters by connecting identical letters by pairs using a line. The line must not bend more than twice. It is not difficult to find the pairs, but the essence of the game is to find them as quickly as possible.</p>
+  <details class="group">
+    <summary>Undergraduate Projects <span class="count">11 projects</span></summary>
+    <div class="inner">
+      <div class="grid" data-limit="6">
+        <div class="card"><h4>Machine Learning &amp; Pattern Recognition</h4><p>Decision Tree (ID3), K-Nearest Neighbor, Naive Bayes, Neural Networks, Semi-supervised and Ensemble Learning (Bagging, Boosting), K-means &amp; Bisecting K-means.</p></div>
+        <div class="card"><h4>Climate Portal for Bangladesh</h4><p>Web app to visualize and analyze climate data (1947–2009, 37 stations): regression, Mann-Kendall trend test, Sen's slope, and agricultural forecast. PHP, CodeIgniter, MySQL.</p></div>
+        <div class="card"><h4>Map Tracking Robot</h4><p>A robot that tracks a map, built with EPuck using its IR sensors and camera.</p></div>
+        <div class="card"><h4>4-bit Microprocessor</h4><p>MIPS-based 4-bit processor with an interpreter, single-stage pipelining, microprogrammed control unit and separate data and instruction RAM.</p></div>
+        <div class="card"><h4>Mega-Structure Modeling: Saint Basil's Cathedral</h4><p>A 3D model of Saint Basil's Cathedral, Russia, using OpenGL in C++.</p></div>
+        <div class="card"><h4>Physics Simulator: A Ball Shooter Game</h4><p>A 3D OpenGL game implementing basic physics according to Newton's laws of dynamics.</p></div>
+        <div class="card"><h4>Weather Buddy</h4><p>An Android weather forecast app. Server side in PHP with CodeIgniter and MySQL.</p></div>
+        <div class="card"><h4>Automatic Door with Color Pattern Lock</h4><p>An automatic door with a 3-color, Android-style pattern lock, built with an ATmega32 microcontroller and PIR sensor.</p></div>
+        <div class="card"><h4>C Code Beautifier</h4><p>Formats C code in Allman style. Built with C and iGraphics, a 2D OpenGL library.</p></div>
+        <div class="card"><h4>Remote Desktop Access</h4><p>Remote control, desktop sharing, chat and file transfer between computers. Java RMI and socket programming over TCP/IP.</p></div>
+        <div class="card"><h4>Twin Game</h4><p>A Java board game on a grid of Bangla letters: clear the board by linking identical pairs with a line that bends at most twice, as fast as possible.</p></div>
+      </div>
+    </div>
+  </details>
 </section>
 
-<!-- ===================== TEACHING ===================== -->
+<!-- =================== TEACHING =================== -->
 <section id="teaching">
   <h2>Teaching</h2>
+  <p>I have taught at three institutions. Immediately after obtaining my B.Sc. degree from the Department of CSE, BUET in July 2014, I joined the department as a lecturer (August 2014 – July 2018). There I taught <strong>10+ undergraduate CS courses</strong>, theory and sessional (lab), most with <strong>over 120 students</strong>, and supervised <strong>70+ student projects</strong>. I also taught Simulation and Modeling at MIST, and was a Graduate Student Instructor at UC Berkeley during my Ph.D.</p>
 
   <h3>Courses Taught</h3>
-  <p>Immediately after obtaining my B.Sc degree from Department of CSE, BUET on July 2014, I joined the department as a lecturer (in August 2014). I have taught a number of theory and sessional (Lab) courses. Most of the classes consist of <strong>over 120 students.</strong> A summary is given below.</p>
-
-  <h4>Artificial Intelligence and Machine Learning</h4>
-  <ul>
-    <li>Artificial Intelligence Theory: January-2016 and January-2015 Semesters</li>
-    <li>Artificial Intelligence Sessional: January-2016 and January-2015 Semesters</li>
-    <li>Machine Learning Sessional: January-2015 and July-2015 Semester (60 Students)</li>
-  </ul>
-
-  <h4>Programming Languages</h4>
-  <ul>
-    <li>Structured Programming Language (C) Sessional : January-2015 Semester</li>
-    <li>Assembly Language Programming: July-2016, and July-2014 Semesters</li>
-  </ul>
-
-  <h4>Software Development</h4>
-  <ul>
-    <li>Software Development Sessional: July-2017 Semester</li>
-    <li>Software Engineering and Information System Design Sessional : July-2016 Semester</li>
-  </ul>
-
-  <h4>Microcontrollers and Hardware</h4>
-  <ul>
-    <li>Microprocessors and Microcontrollers Theory: January-2017 and July-2015 Semesters</li>
-    <li>Microprocessors and Microcontrollers Sessional: July-2017, January-2017, Jan-2016, and July-2015 Semesters</li>
-    <li>Computer Interfacing Sessional: July-2016 Semester (~40 students)</li>
-  </ul>
-
-  <h4>Theory and Others</h4>
-  <ul>
-    <li>Theory of Computation Theory: July-2016 Semester</li>
-    <li>Technical Writing and Presentation: January-2015 Semester</li>
-    <li>Digital Electronics and Pulse Techniques: July-2014 Semester</li>
-    <li>Digital Electronics and Pulse Techniques Sessional: July -2014 Semester</li>
-  </ul>
+  <div class="grid" style="margin-bottom:12px">
+    <div class="card"><h4>UC Berkeley</h4>
+      <ul>
+        <li>Graduate Student Instructor, CS 61A: Structure and Interpretation of Computer Programs, and its advanced lecture series <span class="muted">· Fall 2021, Spring 2022</span></li>
+      </ul></div>
+    <div class="card"><h4><a href="https://mist.ac.bd/">Military Institute of Science and Technology (MIST)</a></h4>
+      <ul>
+        <li>Simulation and Modeling <span class="muted">· Spring 2017</span></li>
+      </ul></div>
+  </div>
+  <p class="muted small" style="margin:0 0 8px">At BUET (Aug 2014 – Jul 2018):</p>
+  <div class="grid">
+    <div class="card"><h4>AI &amp; Machine Learning</h4>
+      <ul>
+        <li>Artificial Intelligence Theory <span class="muted">· Jan 2015, Jan 2016</span></li>
+        <li>Artificial Intelligence Sessional <span class="muted">· Jan 2015, Jan 2016</span></li>
+        <li>Machine Learning Sessional <span class="muted">· Jan 2015, Jul 2015 (60 students)</span></li>
+      </ul></div>
+    <div class="card"><h4>Programming Languages</h4>
+      <ul>
+        <li>Structured Programming Language (C) Sessional <span class="muted">· Jan 2015</span></li>
+        <li>Assembly Language Programming <span class="muted">· Jul 2014, Jul 2016</span></li>
+      </ul></div>
+    <div class="card"><h4>Software Development</h4>
+      <ul>
+        <li>Software Development Sessional <span class="muted">· Jul 2017</span></li>
+        <li>Software Engineering and Information System Design Sessional <span class="muted">· Jul 2016</span></li>
+      </ul></div>
+    <div class="card"><h4>Microcontrollers &amp; Hardware</h4>
+      <ul>
+        <li>Microprocessors and Microcontrollers Theory <span class="muted">· Jul 2015, Jan 2017</span></li>
+        <li>Microprocessors and Microcontrollers Sessional <span class="muted">· Jul 2015, Jan 2016, Jan 2017, Jul 2017</span></li>
+        <li>Computer Interfacing Sessional <span class="muted">· Jul 2016 (~40 students)</span></li>
+      </ul></div>
+    <div class="card"><h4>Theory &amp; Others</h4>
+      <ul>
+        <li>Theory of Computation <span class="muted">· Jul 2016</span></li>
+        <li>Technical Writing and Presentation <span class="muted">· Jan 2015</span></li>
+        <li>Digital Electronics and Pulse Techniques <span class="muted">· Jul 2014</span></li>
+        <li>Digital Electronics and Pulse Techniques Sessional <span class="muted">· Jul 2014</span></li>
+      </ul></div>
+  </div>
 
   <h3>Project Supervision</h3>
-  <p>I have supervised quite a few undergraduate software and hardware projects. A summary is given here. You can also find the project videos <a href="#students-project">here</a>.</p>
-  <!-- On the original site this table was an image; transcribed here as text. -->
-  <table>
-    <thead>
-      <tr><th>No. of Students</th><th>No. of Projects</th><th>Semester</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>22 in CSE 324: Software Development</td><td>11</td><td>July, 2017</td></tr>
-      <tr><td>120 in CSE 316: Microprocessors and Microcontrollers Sessional (Jointly)</td><td>60</td><td>January, 2017</td></tr>
-      <tr><td>60 in CSE 316: Microprocessors and Microcontrollers Sessional (Jointly)</td><td>32</td><td>January, 2016</td></tr>
-      <tr><td>118 in CSE 316: Microprocessors and Microcontrollers Sessional (Jointly)</td><td>60</td><td>July, 2015</td></tr>
-      <tr><td>19 in CSE 106: Structured Programming Language</td><td>10</td><td>January, 2015</td></tr>
-    </tbody>
-  </table>
+  <p>I have supervised quite a few undergraduate software and hardware projects. A summary is given here. You can also find the <a href="#students-projects">project videos</a> below.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <tr><th>Course</th><th>Students</th><th>Projects</th><th>Semester</th></tr>
+      <tr><td>CSE 324: Software Development</td><td class="num">22</td><td class="num">11</td><td>Jul 2017</td></tr>
+      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">120</td><td class="num">60</td><td>Jan 2017</td></tr>
+      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">60</td><td class="num">32</td><td>Jan 2016</td></tr>
+      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">118</td><td class="num">60</td><td>Jul 2015</td></tr>
+      <tr><td>CSE 106: Structured Programming Language</td><td class="num">19</td><td class="num">10</td><td>Jan 2015</td></tr>
+    </table>
+  </div>
+
+  <h3 id="teaching-material">Teaching Material</h3>
+  <p class="muted small">We internally share most of the teaching materials in <a href="http://cse.buet.ac.bd/moodle/">Moodle</a> for our courses. I am sharing some of my prepared materials here, too.</p>
+  <div class="grid">
+    <div class="card"><h4>Machine Learning</h4>
+      <p>Materials on Decision Trees, Linear and Logistic Regression, Neural Networks, and CNN. I have also given talks and tutorials at <a href="http://old.green.edu.bd/index.php/department-of-cse/730">Green University, Bangladesh</a> and Samsung R&amp;D Bangladesh on WEKA and CNN. <a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYTHpZUVlfU0hBcW8">Materials</a></p></div>
+    <div class="card"><h4>Artificial Intelligence Sessional</h4>
+      <ul>
+        <li><a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYSTlGMUxtTnJOM00">Solving “Flood-It” using A* search</a></li>
+        <li><a href="https://drive.google.com/drive/folders/0B-Dd6Nh5I1eYS0YzT3c2d0ZqMTg?usp=sharing">Travelling Salesman Problem with local search</a></li>
+        <li><a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYdm1CMGlnMXlVY00">Alpha-Beta pruning agents for two-player games</a></li>
+      </ul></div>
+    <div class="card"><h4>Microcontrollers Sessional</h4>
+      <ul>
+        <li><a href="https://docs.google.com/document/d/1h73ogTL1YoT8x02egaoEzfPHgZn1vsxXG5rnmNpjfTo/edit?usp=sharing">AVR: Polling &amp; External Interrupt for Digital IO</a></li>
+        <li><a href="https://docs.google.com/document/d/1vBv38EOGM-Bvn2SCUHUE8iZCimaciyhjn0eEL9ueWbU/edit?usp=sharing">Bicolor LED matrix with ATmega32: static, flash, and rotating display</a></li>
+        <li><a href="https://docs.google.com/document/d/1vhEXWvLbW2bRiCUVzfd7ghD1L1BWRKs9n-36r9TMDT0/edit?usp=sharing">ADC and LCD module with ATmega32</a></li>
+      </ul></div>
+  </div>
+  <p class="muted small"><em>I extensively use Google to find resources while preparing the materials and I try to acknowledge the sources I use. However, by mistake I might have missed some references. If you see any such unacknowledged reference, please let me know. Thanks.</em></p>
+
+  <h3 id="students-projects">Students' Projects</h3>
+  <p class="muted small">As part of CSE 316: Microprocessor and Microcontroller Sessional, students complete a project using the ATmega32. Most offerings produce a number of awesome projects. Each tile opens the video on YouTube.</p>
+  <h4 style="margin:0 0 8px">Playlists</h4>
+  <div class="playlists">
+    <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U7eoUVyAyJ0f0M6l_CTot30">▶ January 2017</a>
+    <a href="https://www.youtube.com/watch?v=ffhUsx_OedA&amp;list=PLW05EyVnaEOGUPdlTfO-L7ZKQliHrqD-i">▶ January 2016</a>
+    <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U4cQuwCaiSwcwzrc84xdFIC">▶ July 2015</a>
+  </div>
+  <h4 style="margin:16px 0 8px">Featured videos</h4>
+  <div class="videos" data-limit="6">
+    <a class="vid" href="https://www.youtube.com/watch?v=ffhUsx_OedA"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/ffhUsx_OedA/hqdefault.jpg')"></div><div class="cap">Low Cost CNG Meter</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=sashjo0Djfg"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/sashjo0Djfg/hqdefault.jpg')"></div><div class="cap">GPS Navigator for Runners</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=zrXoMmvHLKM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/zrXoMmvHLKM/hqdefault.jpg')"></div><div class="cap">Smart Sleeping Mat: Monitoring Sleeping Positions of Heart Patients</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=EQspIUsRKQ0"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/EQspIUsRKQ0/hqdefault.jpg')"></div><div class="cap">Science Combat</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=CCYiNa1wtP4"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/CCYiNa1wtP4/hqdefault.jpg')"></div><div class="cap">BB-8: A Robot Inspired From Star Wars</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=qtvAje42GIo"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/qtvAje42GIo/hqdefault.jpg')"></div><div class="cap">Chocolate Canon: A Hand Gesture Based Remote Object Dispatcher</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=XKFDJ7eX0XM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/XKFDJ7eX0XM/hqdefault.jpg')"></div><div class="cap">Micro Ping Pong: A Hand Gesture Based Ping Pong Game</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=L5_0OlfjsEM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/L5_0OlfjsEM/hqdefault.jpg')"></div><div class="cap">Light Following Robot</div></a>
+  </div>
 </section>
 
-<!-- ===================== TEACHING MATERIAL ===================== -->
-<section id="teaching-material">
-  <h2>Teaching Material</h2>
-  <p>We internally share most of the teaching materials in <a href="http://cse.buet.ac.bd/moodle/">Moodle</a> for our courses. I am sharing some of my prepared materials here, too.</p>
-
-  <h3>Machine Learning</h3>
-  <p>For our undergraduate Machine Learning courses I have prepared materials on some of the machine learning techniques e.g, Decision Trees, Linear and Logistic Regression, Neural Networks, and CNN. I have also given talks and tutorials in <a href="http://old.green.edu.bd/index.php/department-of-cse/730">Green University, Bangladesh</a> and Samsung R&amp;D Bangladesh on WEKA and CNN, respectively. The materials can be found <a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYTHpZUVlfU0hBcW8">here</a>.</p>
-
-  <h3>Artificial Intelligence Sessional</h3>
-  <ul>
-    <li>Solving “Flood-It” using A* search. <a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYSTlGMUxtTnJOM00">Google Drive Link</a></li>
-    <li>Solving the Travelling Salesman Problem using local search techniques. <a href="https://drive.google.com/drive/folders/0B-Dd6Nh5I1eYS0YzT3c2d0ZqMTg?usp=sharing">Google Drive Link</a></li>
-    <li>Implementation of Alpha-Beta pruning based AI agents for two player games. <a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYdm1CMGlnMXlVY00">Google Drive Link</a></li>
-  </ul>
-
-  <h3>Microcontrollers Sessional</h3>
-  <ul>
-    <li><a href="https://docs.google.com/document/d/1h73ogTL1YoT8x02egaoEzfPHgZn1vsxXG5rnmNpjfTo/edit?usp=sharing">AVR Microcontroller: Use of Polling &amp; External Interrupt for Digital IO</a></li>
-    <li><a href="https://docs.google.com/document/d/1vBv38EOGM-Bvn2SCUHUE8iZCimaciyhjn0eEL9ueWbU/edit?usp=sharing">Basic Bicolor LED matrix control with ATmega32: static, flash, and rotating display</a></li>
-    <li><a href="https://docs.google.com/document/d/1vhEXWvLbW2bRiCUVzfd7ghD1L1BWRKs9n-36r9TMDT0/edit?usp=sharing">Basic use of ADC and LCD module with ATmega32</a></li>
-  </ul>
-
-  <p><em>I extensively use google to find resources while preparing the materials and I try to acknowledge the sources I use. However, by mistake I might have missed some references. If you see any such unacknowledged reference, please let me know. Thanks.</em></p>
+<!-- =================== AWARDS & SERVICES =================== -->
+<section id="awards">
+  <h2>Awards &amp; Services</h2>
+  <div class="cols">
+    <div>
+      <h3>Awards, Fellowships &amp; Grants</h3>
+      <div class="kv"><div class="what">Google Research Funding &amp; Compute Grant</div><div class="detail">Google-BAIR Research Collaboration Project, 2022–2024</div></div>
+      <div class="kv"><div class="what">EECS Evergreen Award for Undergraduate Researcher Mentoring</div><div class="detail">UC Berkeley, 2023 and 2024</div></div>
+      <div class="kv"><div class="what">William Oldham Fellowship</div><div class="detail">Electrical Engineering and Computer Sciences, UC Berkeley, 2019</div></div>
+      <div class="kv"><div class="what">Best Thesis Poster Award</div><div class="detail">Out of 57 submissions, first undergraduate thesis poster presentation, BUET, 2014 · <a href="http://cse.buet.ac.bd/news/news.php?newsid=93">link</a></div></div>
+      <div class="kv"><div class="what">Gold Prize</div><div class="detail">Android Application Development Contest arranged by Samsung, Bangladesh, 2013</div></div>
+      <div class="kv"><div class="what">Dean's Honor List</div><div class="detail">BUET, all academic years during Bachelor's degree</div></div>
+      <div class="kv"><div class="what">Undergraduate Scholarship</div><div class="detail">BUET, all academic years during Bachelor's degree</div></div>
+    </div>
+    <div>
+      <h3>Community Services</h3>
+      <div class="kv"><div class="what">Reviewer</div><div class="detail">IEEE Transactions on Cybernetics</div></div>
+      <div class="kv"><div class="what">Organizing Committee Member</div><div class="detail"><a href="http://cse.buet.ac.bd/walcom2015/">WALCOM 2015</a>; NSysS <a href="https://cse.buet.ac.bd/nsyss/">2015</a>, <a href="http://cse.buet.ac.bd/nsyss2016/">2016</a>, <a href="https://cse.buet.ac.bd/nsyss2017/">2017</a></div></div>
+      <div class="kv"><div class="what">Founding Member</div><div class="detail"><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a></div></div>
+      <div class="kv"><div class="what">Information and Communication Secretary</div><div class="detail"><a href="https://www.facebook.com/esab.bd">ESAB</a>, Sep 2011 – Nov 2013</div></div>
+      <div class="kv"><div class="what">Judge</div><div class="detail">
+        <ul class="plain small">
+          <li>2nd IBBL-ACC National Science Festival, Jan 2016, Adamjee Cantonment College, Dhaka</li>
+          <li>1st AML-ACC National Science Festival, Dec 2014, Adamjee Cantonment College, Dhaka</li>
+          <li>First Security Islami Bank – Children Science Congress, Aug 2014, National Museum of Science &amp; Technology, Dhaka</li>
+        </ul></div></div>
+      <div class="kv"><div class="what">Problem Setter</div><div class="detail">National High School Programming Contest 2015 (NHSPC'15) Quiz</div></div>
+    </div>
+  </div>
 </section>
 
-<!-- ===================== STUDENTS' PROJECT ===================== -->
-<section id="students-project">
-  <h2>Students' Project</h2>
-  <p>As part of the CSE 316: Microprocessor and Microcontroller Sessional, students have to complete a project using ATMega 32. In most of the offerings a number of awesome projects are produced. You can find most of the project videos in the following youtube playlists: <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U7eoUVyAyJ0f0M6l_CTot30">January 2017</a>, <a href="https://www.youtube.com/watch?v=ffhUsx_OedA&amp;list=PLW05EyVnaEOGUPdlTfO-L7ZKQliHrqD-i">January 2016</a>, and <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U4cQuwCaiSwcwzrc84xdFIC">July 2015</a>. I have embedded some of them here, too.</p>
-
-  <div class="video"><h4>Low Cost CNG Meter</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/ffhUsx_OedA" title="Low Cost CNG Meter" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=ffhUsx_OedA">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>GPS Navigator for Runners</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/sashjo0Djfg" title="GPS Navigator for Runners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=sashjo0Djfg">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>Smart Sleeping Mat: A Sleeping Mat to Monitor Sleeping Positions of Heart Patients</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/zrXoMmvHLKM" title="Smart Sleeping Mat: A Sleeping Mat to Monitor Sleeping Positions of Heart Patients" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=zrXoMmvHLKM">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>Science Combat</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/EQspIUsRKQ0" title="Science Combat" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=EQspIUsRKQ0">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>BB-8: A Robot Inspired From Star Wars</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/CCYiNa1wtP4" title="BB-8: A Robot Inspired From Star Wars" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=CCYiNa1wtP4">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>Chocolate Canon: A Hand Gesture Based Remote Object Dispatcher</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/qtvAje42GIo" title="Chocolate Canon: A Hand Gesture Based Remote Object Dispatcher" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=qtvAje42GIo">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>Micro Ping Pong: A Hand Gesture Based Ping Pong Game</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/XKFDJ7eX0XM" title="Micro Ping Pong: A Hand Gesture Based Ping Pong Game" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=XKFDJ7eX0XM">▶ Watch on YouTube</a></div>
-  <div class="video"><h4>Light Following Robot</h4><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/L5_0OlfjsEM" title="Light Following Robot" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=L5_0OlfjsEM">▶ Watch on YouTube</a></div>
-</section>
-
-<!-- ===================== AWARDS AND SERVICES ===================== -->
-<section id="awards-and-services">
-  <h2>Awards and Services</h2>
-
-  <h3>Community Services</h3>
-
-  <h4>Reviewer</h4>
-  <p>IEEE Transactions on Cybernetics</p>
-
-  <h4>Organizing Committee Member</h4>
-  <p><a href="http://cse.buet.ac.bd/walcom2015/">WALCOM 2015</a>, NSysS <a href="https://cse.buet.ac.bd/nsyss/">2015</a>, <a href="http://cse.buet.ac.bd/nsyss2016/">2016</a>, <a href="https://cse.buet.ac.bd/nsyss2017/">2017</a></p>
-
-  <h4>Founding Member</h4>
-  <p><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a></p>
-
-  <h4>Information and Communication Secretary</h4>
-  <p><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a><br>Duration: September 2011 - November 2013</p>
-
-  <h4>Judge</h4>
-  <ul>
-    <li>2nd IBBL-ACC National Science Festival, January 2016, Adamjee Cantonment College, Dhaka Cantonment, Dhaka.</li>
-    <li>1st AML-ACC National Science Festival, December 2014, Adamjee Cantonment College, Dhaka Cantonment, Dhaka.</li>
-    <li>First Security Islami Bank – Children Science Congress, August 2014, National Museum of Science &amp; Technology, Agargaon, Dhaka</li>
-  </ul>
-
-  <h4>Problem Setter</h4>
-  <p>National High School Programming Contest 2015 (NHSPC’15) Quiz</p>
-
-  <h3>Awards</h3>
-
-  <h4>Best Thesis Poster award (Out of 57 submissions)</h4>
-  <p>First undergraduate thesis poster presentation, 2014, BUET. <a href="http://cse.buet.ac.bd/news/news.php?newsid=93">URL</a></p>
-
-  <h4>Gold Prize</h4>
-  <p>Android Application Development Contest arranged by Samsung, Bangladesh 2013</p>
-
-  <h4>Dean’s Honor List</h4>
-  <p>BUET<br>All academic years during Bachelor's degree</p>
-
-  <h4>Undergraduate Scholarship</h4>
-  <p>BUET<br>All academic years during Bachelor's degree</p>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
+<!-- =================== CONTACT =================== -->
 <section id="contact">
   <h2>Contact</h2>
-  <p>Email : salam_azad at berkeley dot edu, azadsalam2611 at gmail dot com</p>
-  <p>
-    <a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> ·
-    <a href="https://www.facebook.com/azadsalam2611">Facebook</a> ·
-    <a href="https://www.quora.com/profile/Azad-Abdus-Salam">Quora</a>
-  </p>
+  <p>Email: salam_azad at berkeley dot edu, azadsalam2611 at gmail dot com</p>
+  <p><a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;·&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
 </section>
 
+</main>
+
+
+<footer>Website template adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>. Want to reuse this layout? Start from <a href="template.html">template.html</a>.</footer>
+
+<script>
+  // Phone menu
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', menu.classList.toggle('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+
+  // Highlight the tab for the section in view
+  const links = [...menu.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(sec => io.observe(sec));
+
+  // "Show more" for any list with data-limit
+  document.querySelectorAll('[data-limit]').forEach(list => {
+    const n = +list.dataset.limit, items = [...list.children];
+    if (items.length <= n) return;
+    items.slice(n).forEach(i => i.classList.add('is-hidden'));
+    const b = document.createElement('button');
+    b.className = 'show-more';
+    const label = () => b.textContent = list.classList.contains('expanded') ? 'Show less' : `Show all ${items.length}`;
+    label();
+    b.onclick = () => { list.classList.toggle('expanded'); items.slice(n).forEach(i => i.classList.toggle('is-hidden')); label(); };
+    list.after(b);
+  });
+
+  // "more" on clamped descriptions
+  document.querySelectorAll('.entry').forEach(e => {
+    const p = e.querySelector('.clamp'), b = e.querySelector('.more-link');
+    if (p && b) b.onclick = () => { p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'less' : 'more'; };
+  });
+</script>
 </body>
 </html>

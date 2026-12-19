@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<!--
+  One-page academic website template (plain HTML + CSS, no build step).
+  Look adapted from Jon Barron's website; works on phones (menu button, stacked layout).
+
+  How to use: copy this file to index.html, replace the placeholder text, keep the
+  patterns you need and delete the rest. Each block below is marked "PATTERN".
+  - Nav links scroll to <section id="..."> on the same page.
+  - Add data-limit="N" to any list or grid to show N items with a "Show all" button.
+  - <details class="group"> makes a folding group; add "open" to start expanded.
+  - <p class="clamp"> cuts long text to 2 lines; follow it with <button class="more-link">more</button>.
+  - A .pub with a <div class="thumb"> shows an image; leave the thumb out for text-only.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdus Salam Azad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root { --link:#1772d0; --hover:#f09228; --text:#222; --muted:#666; --line:#e6e6e6; --soft:#f6f8fa; --hl:#ffffd0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:64px; }
+    body { margin:0; font-family:'Lato',Verdana,Helvetica,sans-serif; font-size:15px; line-height:1.55; color:var(--text); }
+    a { color:var(--link); text-decoration:none; }
+    a:hover, a:focus { color:var(--hover); }
+    img { max-width:100%; }
+    .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+    .muted { color:var(--muted); }
+    .small { font-size:13px; }
+    .note { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
+
+    /* ===== Navigation ===== */
+    .nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:52px; }
+    .brand { font-weight:700; color:var(--text); font-size:16px; }
+    .nav ul { list-style:none; margin:0; padding:0; display:flex; gap:20px; }
+    .nav ul a { color:var(--text); font-size:14px; padding:6px 0; border-bottom:2px solid transparent; }
+    .nav ul a:hover, .nav ul a.active { color:var(--link); border-bottom-color:var(--link); }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:18px; line-height:1; cursor:pointer; }
+
+    /* ===== Sections & headings ===== */
+    section { padding:36px 0 16px; border-bottom:1px solid var(--line); }
+    section:last-of-type { border-bottom:0; }
+    h1 { font-size:30px; font-weight:400; margin:0 0 10px; }
+    h2 { font-size:24px; font-weight:400; margin:0 0 16px; }
+    h3 { font-size:18px; font-weight:700; margin:28px 0 12px; }
+    h4 { font-size:15px; font-weight:700; margin:0; }
+
+    /* ===== Bio ===== */
+    .bio::after { content:''; display:block; clear:both; }
+    .bio-text p { margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .bio-photo { float:right; width:200px; margin:4px 0 10px 24px; shape-outside:circle(50%); }
+    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; display:block; }
+    .bio-text p.links { text-align:center; }
+    section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .links { text-align:center; }
+
+    /* ===== News (dated one-liners) ===== */
+    .news { list-style:none; padding:0; margin:0; }
+    .news li { display:flex; gap:14px; padding:5px 0; }
+    .news .date { flex:0 0 72px; color:var(--muted); font-size:13px; padding-top:2px; }
+
+    /* ===== Publications (text-first, thumbnail optional) ===== */
+    .pub { display:flex; gap:18px; padding:12px 10px; border-radius:6px; }
+    .pub.highlight { background:var(--hl); }
+    .pub .thumb { flex:0 0 150px; height:100px; border-radius:4px; background:#eef1f5 center/cover; }
+    .pub-body { flex:1; min-width:0; }
+    .pub-title { font-weight:700; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:2px; color:#fff; }
+    .tag.c { background:#1772d0; } .tag.j { background:#2e7d32; } .tag.p { background:#8e6c00; }
+    .me { font-weight:700; }
+    .pills a { display:inline-block; font-size:13px; padding:0 8px; border:1px solid #cfe0f5; border-radius:10px; margin:4px 4px 0 0; }
+
+    /* ===== Compact entries (title + 1–2 lines; long text clamps) ===== */
+    .entry { padding:10px 0; border-bottom:1px dashed var(--line); }
+    .entry:last-child { border-bottom:0; }
+    .entry p { margin:4px 0 0; }
+    .entry .meta { color:var(--muted); font-size:13px; }
+    .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .clamp.open { -webkit-line-clamp:unset; display:block; }
+    .more-link { font-size:13px; background:none; border:0; padding:0; color:var(--link); cursor:pointer; }
+
+    /* ===== Card grid (many short items) ===== */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .card { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+    .card h4 { margin-bottom:4px; }
+    .card p { margin:0; font-size:14px; color:#444; }
+    .card ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+
+    /* ===== Collapsible group ===== */
+    details.group { border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+    details.group > summary { cursor:pointer; padding:10px 14px; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    details.group > summary::-webkit-details-marker { display:none; }
+    details.group > summary::after { content:'+'; font-size:18px; color:var(--muted); }
+    details.group[open] > summary::after { content:'–'; }
+    details.group > summary .count { font-weight:400; color:var(--muted); font-size:13px; margin-left:auto; margin-right:10px; }
+    details.group > .inner { padding:0 14px 10px; }
+
+    .playlists { display:flex; flex-wrap:wrap; gap:8px; }
+    .playlists a { border:1px solid var(--line); background:var(--soft); border-radius:18px; padding:6px 14px; font-size:14px; }
+    /* ===== Video grid ===== */
+    .videos { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+    .vid { color:var(--text); display:block; }
+    .vid .frame { position:relative; aspect-ratio:16/9; border-radius:6px; background:#dfe3ea center/cover; overflow:hidden; }
+    .vid .frame::after { content:'▶'; position:absolute; inset:0; margin:auto; width:42px; height:30px; border-radius:8px; background:rgba(200,0,0,.85); color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .vid .cap { font-size:14px; margin-top:6px; line-height:1.35; }
+    .vid:hover .cap { color:var(--link); }
+
+    /* ===== "Show more" for long lists ===== */
+    [data-limit] > .is-hidden { display:none; }
+    .show-more { display:block; margin:12px auto 0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 16px; color:var(--link); font:inherit; font-size:14px; cursor:pointer; }
+
+    /* ===== Tables ===== */
+    .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table.data { border-collapse:collapse; width:100%; font-size:14px; }
+    table.data th, table.data td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    table.data th { background:var(--soft); }
+    table.data td.num { text-align:right; white-space:nowrap; }
+
+    /* ===== Simple link list ===== */
+    ul.plain { margin:0; padding-left:18px; }
+    ul.plain li { margin:4px 0; }
+
+    /* ===== Two-column (Awards | Services) ===== */
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .kv { padding:8px 0; border-bottom:1px dashed var(--line); }
+    .kv:last-child { border-bottom:0; }
+    .kv .what { font-weight:700; }
+    .kv .detail { font-size:14px; color:#444; }
+
+    footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 0 40px; }
+
+    /* ===== Tablet ===== */
+    @media (max-width:760px) {
+      .menu-btn { display:block; }
+      .nav ul { display:none; position:absolute; top:52px; left:0; right:0; flex-direction:column; gap:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 6px 12px rgba(0,0,0,.06); }
+      .nav ul.open { display:flex; }
+      .nav ul a { display:block; padding:12px 20px; border-bottom:1px solid var(--line); font-size:15px; }
+      .nav ul a.active { border-bottom-color:var(--line); background:#f3f7fc; }
+      .cols { grid-template-columns:1fr; gap:0; }
+    }
+    /* ===== Phone ===== */
+    @media (max-width:600px) {
+      body { font-size:16px; }
+      .wrap { padding:0 16px; }
+      h1 { font-size:26px; text-align:center; }
+      .bio-photo { float:none; width:150px; margin:0 auto 16px; }
+      .pub { flex-direction:column; gap:8px; padding:12px 0; }
+      .pub.highlight { padding:12px 10px; }
+      .pub .thumb { flex-basis:auto; width:100%; height:150px; }
+      .videos { grid-template-columns:1fr 1fr; gap:10px; }
+      .vid .cap { font-size:13px; }
+      .news .date { flex-basis:60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">A. S. Azad</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#awards">Awards &amp; Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- =================== HOME =================== -->
+<section id="home">
+  <div class="bio">
+    <div class="bio-text">
+      <h1>Abdus Salam Azad</h1>
+      <div class="bio-photo"><img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad"></div>
+      <p>Bio paragraph 1: research focus (intelligent autonomous agents, sequential decision making).</p>
+      <p>Bio paragraph 2: Ph.D. at UC Berkeley, advisor, current role.</p>
+      <p>Bio paragraph 3: B.Sc. / M.Sc. at CSE, BUET; lecturer years.</p>
+      <p class="links"><a href="#">Email</a> &nbsp;/&nbsp; <a href="#">Resume</a> &nbsp;/&nbsp; <a href="#">Google Scholar</a> &nbsp;/&nbsp; <a href="#">GitHub</a></p>
+    </div>
+  </div>
+
+  <!-- PATTERN: News — new, short dated one-liners; folds after 4 -->
+  <h3>News</h3>
+  <ul class="news" data-limit="4">
+    <li><span class="date">2026</span><span>Newest update goes here.</span></li>
+    <li><span class="date">2025</span><span>Update placeholder.</span></li>
+    <li><span class="date">2024</span><span>Completed Ph.D. at UC Berkeley.</span></li>
+    <li><span class="date">2023</span><span>CLUTR accepted at ICML 2023.</span></li>
+    <li><span class="date">2022</span><span>Older item (hidden until "Show more").</span></li>
+    <li><span class="date">2022</span><span>Older item (hidden until "Show more").</span></li>
+  </ul>
+</section>
+
+<!-- =================== RESEARCH =================== -->
+<section id="research">
+  <h2>Research</h2>
+  <!-- PATTERN: Publications — thumbnail when there is one, text-only otherwise (3rd paper) -->
+  <h3 style="margin-top:0">Selected Publications</h3>
+  <p class="note"><span class="tag c">C</span>conference &nbsp;<span class="tag j">J</span>journal &nbsp;<span class="tag p">P</span>preprint &nbsp; * equal contribution</p>
+
+  <div class="pub highlight">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="pub-body">
+      <span class="tag c">C</span><a class="pub-title" href="#">CLUTR: Curriculum Learning via Unsupervised Task Representation Learning</a><br>
+      <span class="me">Abdus Salam Azad</span>, Izzeddin Gur, Aleksandra Faust, Pieter Abbeel, Ion Stoica<br>
+      <em>ICML 2023</em> <span class="muted small">· also Deep RL Workshop, NeurIPS 2022</span>
+      <div class="pills"><a href="#">pdf</a><a href="#">arxiv</a><a href="#">code</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="pub-body">
+      <span class="tag c">C</span><a class="pub-title" href="#">Programmatic Modeling and Generation of Real-time Strategic Soccer Environments for RL</a><br>
+      <span class="me">Abdus Salam Azad*</span>, Edward Kim*, Qiancheng Wu, Kimin Lee, … , Sanjit A. Seshia<br>
+      <em>AAAI 2022</em>
+      <div class="pills"><a href="#">preprint</a><a href="#">code</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-body">
+      <span class="tag j">J</span><a class="pub-title" href="#">A Heuristic Initialized Stochastic Memetic Algorithm for MDPVRP With Interdependent Depot Operations</a><br>
+      <span class="me">Abdus Salam Azad</span>, Monirul Islam, Saikat Chakraborty<br>
+      <em>IEEE Transactions on Cybernetics, 2017</em>
+      <div class="pills"><a href="#">pdf</a><a href="#">code</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PROJECTS =================== -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <!-- PATTERN: Folding group — every project group uses this; add "open" to start expanded. Long descriptions clamp to 2 lines -->
+  <details class="group" open>
+    <summary>Consultancy <span class="count">3 projects</span></summary>
+    <div class="inner">
+      <p class="muted small" style="margin:0 0 4px">One-line intro for the group.</p>
+      <div class="entry">
+        <h4>Development of Interactive Digital Textbooks</h4>
+        <p class="clamp">A team from CSE, BUET developed Interactive Digital Textbooks for Bangladesh Madrasah Education board. Long descriptions are cut to two lines with a "more" link so a big group stays short, and the reader can expand any one they care about without the whole page becoming a wall of text.</p>
+        <button class="more-link">more</button>
+      </div>
+      <div class="pub" style="padding-left:0">
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="pub-body">
+          <h4>Project with an image (optional)</h4>
+          <p class="clamp" style="margin:4px 0 0">Any project entry can carry a thumbnail like a paper; the ones without simply skip it.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h4>Scholarship Disbursement Using Rupali-Surecash MFS</h4>
+        <p class="clamp">Short description placeholder.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="group" open>
+    <summary>Masters' Projects <span class="count">3 projects</span></summary>
+    <div class="inner">
+      <div class="entry">
+        <h4>Finding and Describing Images with Sentences <a class="small" href="#">[PDF]</a></h4>
+        <p class="clamp">Description placeholder.</p>
+        <p class="meta">Supervisor: <a href="#">Prof. Mohammed Eunus Ali</a></p>
+      </div>
+      <div class="entry">
+        <h4>Investigating Fraudulent Behavior on Ad Networks <a class="small" href="#">[PDF]</a></h4>
+        <p class="clamp">Description placeholder.</p>
+        <p class="meta">Supervisor: <a href="#">Anindya Iqbal</a></p>
+      </div>
+      <div class="entry">
+        <h4>Content Based Image Retrieval <a class="small" href="#">[Slides]</a></h4>
+        <p class="clamp">Description placeholder.</p>
+        <p class="meta">Supervisor: <a href="#">Md. Monirul Islam</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="group">
+    <summary>Development Projects <span class="count">2 projects</span></summary>
+    <div class="inner">
+      <div class="entry"><h4>Ad Server</h4><p class="clamp">Description placeholder.</p></div>
+      <div class="entry"><h4>Tell Tale</h4><p class="clamp">Description placeholder.</p></div>
+    </div>
+  </details>
+
+  <!-- PATTERN: Many small items — card grid inside a collapsible group, folds after 6 -->
+  <details class="group">
+    <summary>Undergraduate Projects <span class="count">11 projects</span></summary>
+    <div class="inner">
+      <div class="grid" data-limit="6">
+        <div class="card"><h4>ML &amp; Pattern Recognition</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Climate Portal for Bangladesh</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Map Tracking Robot</h4><p>One-line description.</p></div>
+        <div class="card"><h4>4-bit Microprocessor</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Saint Basil's Cathedral (OpenGL)</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Physics Simulator</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Weather Buddy</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Automatic Door with Pattern Lock</h4><p>One-line description.</p></div>
+        <div class="card"><h4>C Code Beautifier</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Remote Desktop Access</h4><p>One-line description.</p></div>
+        <div class="card"><h4>Twin Game</h4><p>One-line description.</p></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- =================== TEACHING =================== -->
+<section id="teaching">
+  <h2>Teaching</h2>
+  <p>Intro: lecturer at CSE, BUET from August 2014.</p>
+
+  <!-- PATTERN: Grouped short lists — cards side by side -->
+  <h3>Courses Taught</h3>
+  <div class="grid">
+    <div class="card"><h4>AI &amp; Machine Learning</h4>
+      <ul><li>AI Theory <span class="muted">· Jan 2015, Jan 2016</span></li><li>AI Sessional <span class="muted">· Jan 2015, Jan 2016</span></li><li>ML Sessional <span class="muted">· Jan &amp; Jul 2015</span></li></ul></div>
+    <div class="card"><h4>Programming Languages</h4>
+      <ul><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li></ul></div>
+    <div class="card"><h4>Software Development</h4>
+      <ul><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li></ul></div>
+    <div class="card"><h4>Microcontrollers &amp; Hardware</h4>
+      <ul><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li></ul></div>
+    <div class="card"><h4>Theory &amp; Others</h4>
+      <ul><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li><li>Course <span class="muted">· semesters</span></li></ul></div>
+  </div>
+
+  <!-- PATTERN: Table — scrolls sideways on narrow screens -->
+  <h3>Project Supervision</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <tr><th>Course</th><th>Students</th><th>Projects</th><th>Semester</th></tr>
+      <tr><td>CSE 324: Software Development</td><td class="num">22</td><td class="num">11</td><td>Jul 2017</td></tr>
+      <tr><td>CSE 316: Microprocessors &amp; Microcontrollers (jointly)</td><td class="num">120</td><td class="num">60</td><td>Jan 2017</td></tr>
+      <tr><td>CSE 316 (jointly)</td><td class="num">60</td><td class="num">32</td><td>Jan 2016</td></tr>
+    </table>
+  </div>
+
+  <!-- Subsection 1: Teaching Material — simple link lists -->
+  <h3 id="teaching-material">Teaching Material</h3>
+  <p class="muted small">One-line intro (materials also shared on Moodle).</p>
+  <div class="grid">
+    <div class="card"><h4>Machine Learning</h4><p>Short note + <a href="#">materials link</a>.</p></div>
+    <div class="card"><h4>AI Sessional</h4>
+      <ul><li><a href="#">Flood-It with A* search</a></li><li><a href="#">TSP with local search</a></li><li><a href="#">Alpha-beta game agents</a></li></ul></div>
+    <div class="card"><h4>Microcontrollers Sessional</h4>
+      <ul><li><a href="#">AVR polling &amp; interrupts</a></li><li><a href="#">Bicolor LED matrix</a></li><li><a href="#">ADC &amp; LCD module</a></li></ul></div>
+  </div>
+
+  <!-- Subsection 2: Students' Projects — video thumbnail grid, folds after 6 -->
+  <h3 id="students-projects">Students' Projects</h3>
+  <p class="muted small">One-line intro (CSE 316 ATmega32 projects). Each tile opens the YouTube video.</p>
+  <h4 style="margin:0 0 8px">Playlists</h4>
+  <div class="playlists">
+    <a href="#">▶ CSE 316 · Jan 2017 <span class="muted small">playlist</span></a>
+    <a href="#">▶ CSE 316 · Jan 2016 <span class="muted small">playlist</span></a>
+    <a href="#">▶ CSE 316 · Jul 2015 <span class="muted small">playlist</span></a>
+  </div>
+  <h4 style="margin:16px 0 8px">Featured videos</h4>
+  <div class="videos" data-limit="6">
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Low Cost CNG Meter</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">GPS Navigator for Runners</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Smart Sleeping Mat</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Science Combat</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">BB-8 Robot</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Chocolate Canon</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Micro Ping Pong</div></a>
+    <a class="vid" href="#"><div class="frame"></div><div class="cap">Light Following Robot</div></a>
+  </div>
+</section>
+
+<!-- =================== AWARDS & SERVICES =================== -->
+<section id="awards">
+  <h2>Awards &amp; Services</h2>
+  <!-- PATTERN: two compact columns of label + detail; stack on phone -->
+  <div class="cols">
+    <div>
+      <h3>Awards</h3>
+      <div class="kv"><div class="what">Best Thesis Poster Award</div><div class="detail">BUET, 2014 · <a href="#">link</a></div></div>
+      <div class="kv"><div class="what">Gold Prize</div><div class="detail">Samsung Android App Contest, 2013</div></div>
+      <div class="kv"><div class="what">Dean's Honor List</div><div class="detail">BUET, all undergraduate years</div></div>
+      <div class="kv"><div class="what">Undergraduate Scholarship</div><div class="detail">BUET, all undergraduate years</div></div>
+    </div>
+    <div>
+      <h3>Community Services</h3>
+      <div class="kv"><div class="what">Reviewer</div><div class="detail">Venue placeholder</div></div>
+      <div class="kv"><div class="what">Organizing Committee</div><div class="detail">Event, year</div></div>
+      <div class="kv"><div class="what">Founding Member</div><div class="detail">Organisation</div></div>
+      <div class="kv"><div class="what">Judge</div><div class="detail">3 science festivals, 2014–2016</div></div>
+      <div class="kv"><div class="what">Problem Setter</div><div class="detail">Contest, year</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: name at domain dot edu</p>
+  <p class="links" style="text-align:left"><a href="#">Google Scholar</a> &nbsp;·&nbsp; <a href="#">GitHub</a> &nbsp;·&nbsp; <a href="#">LinkedIn</a></p>
+</section>
+
+</main>
+
+<footer>Website template adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>. Want to reuse this layout? Start from <a href="template.html">template.html</a>.</footer>
+
+<script>
+  // Phone menu
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', menu.classList.toggle('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+
+  // Highlight the tab for the section in view
+  const links = [...menu.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(sec => io.observe(sec));
+
+  // "Show more" for any list with data-limit
+  document.querySelectorAll('[data-limit]').forEach(list => {
+    const n = +list.dataset.limit, items = [...list.children];
+    if (items.length <= n) return;
+    items.slice(n).forEach(i => i.classList.add('is-hidden'));
+    const b = document.createElement('button');
+    b.className = 'show-more';
+    const label = () => b.textContent = list.classList.contains('expanded') ? 'Show less' : `Show all ${items.length}`;
+    label();
+    b.onclick = () => { list.classList.toggle('expanded'); items.slice(n).forEach(i => i.classList.toggle('is-hidden')); label(); };
+    list.after(b);
+  });
+
+  // "more" on clamped descriptions
+  document.querySelectorAll('.entry').forEach(e => {
+    const p = e.querySelector('.clamp'), b = e.querySelector('.more-link');
+    if (p && b) b.onclick = () => { p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'less' : 'more'; };
+  });
+</script>
+</body>
+</html>
