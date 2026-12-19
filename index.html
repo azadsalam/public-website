@@ -118,10 +118,24 @@
     .kv .what { font-weight:700; }
     .kv .detail { font-size:14px; color:#444; }
 
+    .tldr { margin:6px 0 0; padding-left:0; list-style:none; font-size:14px; color:#444; }
+    .tldr li { position:relative; padding-left:14px; margin:2px 0; }
+    .tldr li::before { content:'›'; position:absolute; left:2px; color:var(--muted); }
+
+    /* ===== Experience ===== */
+    .xp { padding:12px 0; border-bottom:1px dashed var(--line); }
+    .xp:last-child { border-bottom:0; }
+    .xp-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+    .xp-org { font-weight:700; }
+    .xp-date { color:var(--muted); font-size:13px; white-space:nowrap; }
+    .xp-role { font-style:italic; }
+    .xp ul { margin:4px 0 0; padding-left:18px; font-size:14px; color:#444; }
+    .xp .meta { color:var(--muted); font-size:13px; margin-top:2px; }
+
     footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 0 40px; }
 
     /* ===== Tablet ===== */
-    @media (max-width:760px) {
+    @media (max-width:860px) {
       .menu-btn { display:block; }
       .nav ul { display:none; position:absolute; top:52px; left:0; right:0; flex-direction:column; gap:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 6px 12px rgba(0,0,0,.06); }
       .nav ul.open { display:flex; }
@@ -153,6 +167,7 @@
     <ul id="menu">
       <li><a href="#home">Home</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#awards">Awards &amp; Services</a></li>
@@ -185,12 +200,30 @@
   <h3 style="margin-top:0">Selected Publications</h3>
   <p class="note"><span class="tag c">C</span>conference &nbsp;<span class="tag j">J</span>journal &nbsp;<span class="tag p">P</span>preprint &nbsp; * equal contribution</p>
 
+  <div class="pub">
+    <div class="pub-body">
+      <span class="tag p">P</span><a class="pub-title" href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">MMRC: A Multimodal Actor-Critic Framework for Web Navigation</a><br>
+      <span class="me">Abdus Salam Azad</span><br>
+      <em>Ph.D. Dissertation, UC Berkeley, 2024 (Chapter 4)</em>
+      <ul class="tldr">
+        <li>Multimodal actor-critic framework for web navigation agents built on multimodal LLMs.</li>
+        <li>Improves web navigation performance by up to 24.17%.</li>
+      </ul>
+      <div class="pills"><a href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">preprint</a></div>
+    </div>
+  </div>
+
   <div class="pub highlight">
     <div class="pub-body">
       <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2210.10243">CLUTR: Curriculum Learning via Unsupervised Task Representation Learning</a><br>
-      <span class="me">Abdus Salam Azad</span>, Izzeddin Gur, Aleksandra Faust, Pieter Abbeel, Ion Stoica<br>
+      <span class="me">Abdus Salam Azad</span>, Izzeddin Gur, Jasper Emhoff, Nathaniel Alexis, Aleksandra Faust, Pieter Abbeel, Ion Stoica<br>
       <em>International Conference on Machine Learning (ICML) 2023</em><br>
       <span class="muted small">Also at the <a href="https://sites.google.com/view/deep-rl-workshop-neurips-2022">Deep Reinforcement Learning Workshop, NeurIPS</a> 2022</span>
+      <ul class="tldr">
+        <li>Designs diverse tasks and curates a curriculum without supervision to train robust RL agents.</li>
+        <li>Solves the non-stationarity problem of adaptive-teacher Unsupervised Environment Design (UED) algorithms.</li>
+        <li>10.6&times; better zero-shot generalization than the previous state-of-the-art adaptive-teacher UED algorithm.</li>
+      </ul>
       <div class="pills"><a href="https://drive.google.com/file/d/1clC3HoM2x__ugl11EOOrxMPn0NMaezaA/view?usp=sharing">pdf</a><a href="https://arxiv.org/abs/2210.10243">arxiv</a><a href="https://github.com/clutr/clutr">code</a></div>
     </div>
   </div>
@@ -200,6 +233,10 @@
       <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2106.10365">Programmatic Modeling and Generation of Real-time Strategic Soccer Environments for Reinforcement Learning</a><br>
       <span class="me">Abdus Salam Azad*</span>, Edward Kim*, Qiancheng Wu, Kimin Lee, Alberto Sangiovanni-Vincentelli, Ion Stoica, Pieter Abbeel, Sanjit A. Seshia<br>
       <em><a href="https://aaai.org/Conferences/AAAI-22/">AAAI Conference on Artificial Intelligence (AAAI)</a> 2022</em>
+      <ul class="tldr">
+        <li>Programmatic modeling and generation of probabilistic soccer scenarios to train, test, and debug RL agents.</li>
+        <li>First work to show the benefits of a scenario specification language for modeling strategic RL environments.</li>
+      </ul>
       <div class="pills"><a href="https://arxiv.org/abs/2106.10365">preprint</a><a href="https://github.com/scenic4RL/scenic4rl/tree/v1">code</a></div>
     </div>
   </div>
@@ -209,8 +246,62 @@
       <span class="tag j">J</span><a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/7835722">A Heuristic Initialized Stochastic Memetic Algorithm for MDPVRP With Interdependent Depot Operations</a><br>
       <span class="me">Abdus Salam Azad</span>, Monirul Islam, Saikat Chakraborty<br>
       <em><a href="https://ieeexplore.ieee.org/abstract/document/7835722">IEEE Transactions on Cybernetics</a> 2017</em>
+      <ul class="tldr">
+        <li>Genetic algorithm with stochastic local search and initialization that balances exploration and exploitation to avoid premature convergence.</li>
+        <li>New state of the art on 7 of 10 instances of the MDPVRP benchmark, a complex Vehicle Routing Problem variant.</li>
+      </ul>
       <div class="pills"><a href="https://drive.google.com/file/d/0B-Dd6Nh5I1eYdzhKcHhuTGdtTlE/view?usp=sharing&amp;resourcekey=0-M-bETBVYMAj3KiWcMLvoAg">pdf</a><a href="https://github.com/azadsalam/MDPVRP_Last/tree/master">code</a></div>
     </div>
+  </div>
+</section>
+
+<!-- =================== EXPERIENCE =================== -->
+<section id="experience">
+  <h2>Professional Experience</h2>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">CreateBud Inc.</span> · <span class="xp-role">Co-Founder &amp; Technical Advisor</span></span><span class="xp-date">May 2026 – Present</span></div>
+    <div class="meta">Formerly CTO &amp; AI Lead</div>
+    <ul><li>Architected a Human-AI teaming platform where students lead Human-AI teams to build (i) a validated MVP and (ii) a research article.</li></ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Wand Synthesis AI Inc.</span> · <span class="xp-role">AI Researcher</span></span><span class="xp-date">Aug 2024 – Sep 2025</span></div>
+    <ul>
+      <li>Turned real user data into a structured dataset that surfaces customer needs for product research, using a multi-agent AI harness.</li>
+      <li>Built an AI pipeline and harness for automated workflows, business modeling, and agent evaluation.</li>
+    </ul>
+    <div class="meta">Mentor: Kartik Talamadupula</div>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Google Brain / DeepMind</span> · <span class="xp-role">Graduate Researcher (Google-BAIR Collaboration)</span></span><span class="xp-date">2022 – 2024</span></div>
+    <ul>
+      <li>Developed CLUTR, a curriculum learning algorithm improving zero-shot RL generalization by up to 82%.</li>
+      <li>Designed MMRC, a multimodal actor-critic framework improving web navigation by up to 24.17%.</li>
+    </ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Microsoft Research</span> · <span class="xp-role">Research Intern</span></span><span class="xp-date">Jun 2019 – Aug 2019</span></div>
+    <ul>
+      <li>Designed an interactive tool for RL developers to guide and explain state exploration when building Deep Q-Learning agents.</li>
+      <li>Developers achieved a 10% improvement in sample efficiency on control tasks.</li>
+    </ul>
+    <div class="meta">Mentor: Babak Aghazadeh</div>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">UC Berkeley</span> · <span class="xp-role">Graduate Student Instructor</span></span><span class="xp-date">Fall 2021, Spring 2022</span></div>
+    <ul><li>Taught Structure and Interpretation of Computer Programs and its accompanying advanced lecture series.</li></ul>
+  </div>
+
+  <div class="xp">
+    <div class="xp-head"><span><span class="xp-org">Bangladesh University of Engineering and Technology</span> · <span class="xp-role">Lecturer</span></span><span class="xp-date">Aug 2014 – Jul 2018</span></div>
+    <ul>
+      <li>Taught 10+ undergraduate CS courses and supervised 70+ student projects (<a href="#teaching">details</a>).</li>
+      <li>Consulted on research and software solutions for the Bangladesh Government and industry (<a href="#projects">details</a>).</li>
+    </ul>
   </div>
 </section>
 
