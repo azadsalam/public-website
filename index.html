@@ -37,11 +37,12 @@
     h4 { font-size:15px; font-weight:700; margin:0; }
 
     /* ===== Bio ===== */
-    .bio { display:flex; gap:32px; align-items:center; }
-    .bio-text { flex:1 1 auto; }
-    .bio-text p { margin:0 0 12px; }
-    .bio-photo { flex:0 0 200px; }
-    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:center 25%; border-radius:50%; display:block; }
+    .bio::after { content:''; display:block; clear:both; }
+    .bio-text p { margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .bio-photo { float:right; width:200px; margin:4px 0 10px 24px; shape-outside:circle(50%); }
+    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; display:block; }
+    .bio-text p.links { text-align:center; }
+    section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
     .links { text-align:center; }
 
     /* ===== News (dated one-liners) ===== */
@@ -133,8 +134,7 @@
       body { font-size:16px; }
       .wrap { padding:0 16px; }
       h1 { font-size:26px; text-align:center; }
-      .bio { flex-direction:column-reverse; gap:16px; }
-      .bio-photo { flex-basis:auto; width:150px; }
+      .bio-photo { float:none; width:150px; margin:0 auto 16px; }
       .pub { flex-direction:column; gap:8px; padding:12px 0; }
       .pub.highlight { padding:12px 10px; }
       .pub .thumb { flex-basis:auto; width:100%; height:150px; }
@@ -167,6 +167,7 @@
   <div class="bio">
     <div class="bio-text">
       <h1>Abdus Salam Azad</h1>
+      <div class="bio-photo"><img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad"></div>
       <p>Hi, I am Abdus Salam Azad. I am passionate about designing intelligent autonomous agents to solve complex and realistic tasks requiring sequential decision making.</p>
       <p>I completed my Ph.D. from UC Berkeley (August 2024). I have been incredibly fortunate to be advised by <a href="https://people.eecs.berkeley.edu/~istoica/">Prof. Ion Stoica</a>. I also have the privilege of collaborating with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html">Prof. Pieter Abbeel</a> from UC Berkeley and <a href="https://scholar.google.com/citations?user=qS_ugJAAAAAJ&amp;hl=en">Izzeddin Gür</a> &amp; <a href="https://www.afaust.info/">Aleksandra Faust</a> from Google DeepMind. My research has been funded by Google Inc. &amp; the BAIR Commons Research initiative.</p>
       <p>During my Ph.D., I focused on Environment Generation &amp; Curriculum Learning methods that algorithmically generate diverse training environments (e.g., learning scenarios) to improve the generalization of agents trained with Reinforcement Learning while improving sample efficiency. Recently, I have been focusing on designing 'agentic' workflows to solve complex sequential decision making tasks (e.g. web navigation) with multi-modal Large Language Models. In this era of rapidly advancing multi-modal LLM agents and their increasing application demand, I believe it is crucial to develop principled methods and frameworks to ensure these agents are safe, responsible, and high-performing.</p>
@@ -174,7 +175,6 @@
       <p>Thanks for visiting my site. Have a good day.</p>
       <p class="links"><a href="#contact">Email</a> &nbsp;/&nbsp; <a href="https://drive.google.com/file/d/1_7xBqD3tPV-pgGlqDAH4svx5VzMGN4oC/view?usp=sharing">Resume</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
     </div>
-    <div class="bio-photo"><img src="images/profile.jpg" alt="Photo of Abdus Salam Azad"></div>
   </div>
 
   <h3>Selected Publications</h3>

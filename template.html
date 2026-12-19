@@ -48,11 +48,12 @@
     h4 { font-size:15px; font-weight:700; margin:0; }
 
     /* ===== Bio ===== */
-    .bio { display:flex; gap:32px; align-items:center; }
-    .bio-text { flex:1 1 auto; }
-    .bio-text p { margin:0 0 12px; }
-    .bio-photo { flex:0 0 200px; }
-    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:center 25%; border-radius:50%; display:block; }
+    .bio::after { content:''; display:block; clear:both; }
+    .bio-text p { margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    .bio-photo { float:right; width:200px; margin:4px 0 10px 24px; shape-outside:circle(50%); }
+    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; display:block; }
+    .bio-text p.links { text-align:center; }
+    section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
     .links { text-align:center; }
 
     /* ===== News (dated one-liners) ===== */
@@ -144,8 +145,7 @@
       body { font-size:16px; }
       .wrap { padding:0 16px; }
       h1 { font-size:26px; text-align:center; }
-      .bio { flex-direction:column-reverse; gap:16px; }
-      .bio-photo { flex-basis:auto; width:150px; }
+      .bio-photo { float:none; width:150px; margin:0 auto 16px; }
       .pub { flex-direction:column; gap:8px; padding:12px 0; }
       .pub.highlight { padding:12px 10px; }
       .pub .thumb { flex-basis:auto; width:100%; height:150px; }
@@ -178,12 +178,12 @@
   <div class="bio">
     <div class="bio-text">
       <h1>Abdus Salam Azad</h1>
+      <div class="bio-photo"><img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad"></div>
       <p>Bio paragraph 1: research focus (intelligent autonomous agents, sequential decision making).</p>
       <p>Bio paragraph 2: Ph.D. at UC Berkeley, advisor, current role.</p>
       <p>Bio paragraph 3: B.Sc. / M.Sc. at CSE, BUET; lecturer years.</p>
       <p class="links"><a href="#">Email</a> &nbsp;/&nbsp; <a href="#">Resume</a> &nbsp;/&nbsp; <a href="#">Google Scholar</a> &nbsp;/&nbsp; <a href="#">GitHub</a></p>
     </div>
-    <div class="bio-photo"><img src="images/profile.jpg" alt="Photo of Abdus Salam Azad"></div>
   </div>
 
   <!-- PATTERN: News — new, short dated one-liners; folds after 4 -->
