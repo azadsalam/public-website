@@ -163,6 +163,7 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <ul id="menu">
       <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#awards">Awards &amp; Services</a></li>
@@ -196,9 +197,13 @@
     <li><span class="date">2022</span><span>Older item (hidden until "Show more").</span></li>
     <li><span class="date">2022</span><span>Older item (hidden until "Show more").</span></li>
   </ul>
+</section>
 
+<!-- =================== RESEARCH =================== -->
+<section id="research">
+  <h2>Research</h2>
   <!-- PATTERN: Publications — thumbnail when there is one, text-only otherwise (3rd paper) -->
-  <h3>Selected Publications</h3>
+  <h3 style="margin-top:0">Selected Publications</h3>
   <p class="note"><span class="tag c">C</span>conference &nbsp;<span class="tag j">J</span>journal &nbsp;<span class="tag p">P</span>preprint &nbsp; * equal contribution</p>
 
   <div class="pub highlight">
@@ -235,27 +240,30 @@
 <section id="projects">
   <h2>Projects</h2>
 
-  <!-- PATTERN: Short group, always open — compact entries, long descriptions clamp to 2 lines -->
-  <h3>Consultancy</h3>
-  <p class="muted small">One-line intro for the group.</p>
-  <div class="entry">
-    <h4>Development of Interactive Digital Textbooks</h4>
-    <p class="clamp">A team from CSE, BUET developed Interactive Digital Textbooks for Bangladesh Madrasah Education board. Long descriptions are cut to two lines with a "more" link so a big group stays short, and the reader can expand any one they care about without the whole page becoming a wall of text.</p>
-    <button class="more-link">more</button>
-  </div>
-  <div class="pub" style="padding-left:0">
-    <div class="thumb" aria-hidden="true"></div>
-    <div class="pub-body">
-      <h4>Project with an image (optional)</h4>
-      <p class="clamp" style="margin:4px 0 0">Any project entry can carry a thumbnail like a paper; the ones without simply skip it.</p>
+  <!-- PATTERN: Folding group — every project group uses this; add "open" to start expanded. Long descriptions clamp to 2 lines -->
+  <details class="group" open>
+    <summary>Consultancy <span class="count">3 projects</span></summary>
+    <div class="inner">
+      <p class="muted small" style="margin:0 0 4px">One-line intro for the group.</p>
+      <div class="entry">
+        <h4>Development of Interactive Digital Textbooks</h4>
+        <p class="clamp">A team from CSE, BUET developed Interactive Digital Textbooks for Bangladesh Madrasah Education board. Long descriptions are cut to two lines with a "more" link so a big group stays short, and the reader can expand any one they care about without the whole page becoming a wall of text.</p>
+        <button class="more-link">more</button>
+      </div>
+      <div class="pub" style="padding-left:0">
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="pub-body">
+          <h4>Project with an image (optional)</h4>
+          <p class="clamp" style="margin:4px 0 0">Any project entry can carry a thumbnail like a paper; the ones without simply skip it.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <h4>Scholarship Disbursement Using Rupali-Surecash MFS</h4>
+        <p class="clamp">Short description placeholder.</p>
+      </div>
     </div>
-  </div>
-  <div class="entry">
-    <h4>Scholarship Disbursement Using Rupali-Surecash MFS</h4>
-    <p class="clamp">Short description placeholder.</p>
-  </div>
+  </details>
 
-  <!-- PATTERN: Collapsible groups — closed by default with item count -->
   <details class="group" open>
     <summary>Masters' Projects <span class="count">3 projects</span></summary>
     <div class="inner">
