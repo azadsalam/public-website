@@ -23,8 +23,8 @@
     .nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
     .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:52px; }
     .brand { font-weight:700; color:var(--text); font-size:16px; }
-    .nav ul { list-style:none; margin:0; padding:0; display:flex; gap:20px; }
-    .nav ul a { color:var(--text); font-size:14px; padding:6px 0; border-bottom:2px solid transparent; }
+    .nav ul { list-style:none; margin:0; padding:0; display:flex; gap:14px; }
+    .nav ul a { color:var(--text); font-size:13px; padding:6px 0; border-bottom:2px solid transparent; }
     .nav ul a:hover, .nav ul a.active { color:var(--link); border-bottom-color:var(--link); }
     .menu-btn { display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:18px; line-height:1; cursor:pointer; }
 
@@ -113,6 +113,8 @@
 
     /* ===== Two-column (Awards | Services) ===== */
     .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .kv-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
+    .kv-grid .kv:last-child { border-bottom:1px dashed var(--line); }
     .kv { padding:8px 0; border-bottom:1px dashed var(--line); }
     .kv:last-child { border-bottom:0; }
     .kv .what { font-weight:700; }
@@ -142,6 +144,7 @@
       .nav ul a { display:block; padding:12px 20px; border-bottom:1px solid var(--line); font-size:15px; }
       .nav ul a.active { border-bottom-color:var(--line); background:#f3f7fc; }
       .cols { grid-template-columns:1fr; gap:0; }
+      .kv-grid { grid-template-columns:1fr; }
     }
     /* ===== Phone ===== */
     @media (max-width:600px) {
@@ -168,9 +171,10 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#awards">Awards &amp; Leadership</a></li>
+      <li><a href="#awards">Awards</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#academic-projects">Academic Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -306,12 +310,10 @@
   </div>
 </section>
 
-<!-- =================== AWARDS & SERVICES =================== -->
+<!-- =================== AWARDS =================== -->
 <section id="awards">
-  <h2>Awards &amp; Leadership</h2>
-  <div class="cols">
-    <div>
-      <h3>Awards, Fellowships &amp; Grants</h3>
+  <h2>Awards, Fellowships &amp; Grants</h2>
+  <div class="kv-grid">
       <div class="kv"><div class="what">Google Research Funding &amp; Compute Grant</div><div class="detail">Google-BAIR Research Collaboration Project, 2022–2024</div></div>
       <div class="kv"><div class="what">EECS Evergreen Award for Undergraduate Researcher Mentoring</div><div class="detail">UC Berkeley, 2023 and 2024</div></div>
       <div class="kv"><div class="what">William Oldham Fellowship</div><div class="detail">Electrical Engineering and Computer Sciences, UC Berkeley, 2019</div></div>
@@ -319,21 +321,6 @@
       <div class="kv"><div class="what">Gold Prize</div><div class="detail">Android Application Development Contest arranged by Samsung, Bangladesh, 2013</div></div>
       <div class="kv"><div class="what">Dean's Honor List</div><div class="detail">BUET, all academic years during Bachelor's degree</div></div>
       <div class="kv"><div class="what">Undergraduate Scholarship</div><div class="detail">BUET, all academic years during Bachelor's degree</div></div>
-    </div>
-    <div>
-      <h3>Leadership &amp; Service</h3>
-      <div class="kv"><div class="what">Reviewer</div><div class="detail">ICML, AAAI, IEEE Transactions on Cybernetics</div></div>
-      <div class="kv"><div class="what">Organizing Committee Member</div><div class="detail"><a href="http://cse.buet.ac.bd/walcom2015/">WALCOM 2015</a>; NSysS <a href="https://cse.buet.ac.bd/nsyss/">2015</a>, <a href="http://cse.buet.ac.bd/nsyss2016/">2016</a>, <a href="https://cse.buet.ac.bd/nsyss2017/">2017</a></div></div>
-      <div class="kv"><div class="what">Founding Member</div><div class="detail"><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a></div></div>
-      <div class="kv"><div class="what">Information and Communication Secretary</div><div class="detail"><a href="https://www.facebook.com/esab.bd">ESAB</a>, Sep 2011 – Nov 2013</div></div>
-      <div class="kv"><div class="what">Judge</div><div class="detail">
-        <ul class="plain small">
-          <li>2nd IBBL-ACC National Science Festival, Jan 2016, Adamjee Cantonment College, Dhaka</li>
-          <li>1st AML-ACC National Science Festival, Dec 2014, Adamjee Cantonment College, Dhaka</li>
-          <li>First Security Islami Bank – Children Science Congress, Aug 2014, National Museum of Science &amp; Technology, Dhaka</li>
-        </ul></div></div>
-      <div class="kv"><div class="what">Problem Setter</div><div class="detail">National High School Programming Contest 2015 (NHSPC'15) Quiz</div></div>
-    </div>
   </div>
 </section>
 
@@ -482,6 +469,24 @@
     <a class="vid" href="https://www.youtube.com/watch?v=qtvAje42GIo"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/qtvAje42GIo/hqdefault.jpg')"></div><div class="cap">Chocolate Canon: A Hand Gesture Based Remote Object Dispatcher</div></a>
     <a class="vid" href="https://www.youtube.com/watch?v=XKFDJ7eX0XM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/XKFDJ7eX0XM/hqdefault.jpg')"></div><div class="cap">Micro Ping Pong: A Hand Gesture Based Ping Pong Game</div></a>
     <a class="vid" href="https://www.youtube.com/watch?v=L5_0OlfjsEM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/L5_0OlfjsEM/hqdefault.jpg')"></div><div class="cap">Light Following Robot</div></a>
+  </div>
+</section>
+
+<!-- =================== LEADERSHIP =================== -->
+<section id="leadership">
+  <h2>Leadership &amp; Service</h2>
+  <div class="kv-grid">
+      <div class="kv"><div class="what">Reviewer</div><div class="detail">ICML, AAAI, IEEE Transactions on Cybernetics</div></div>
+      <div class="kv"><div class="what">Organizing Committee Member</div><div class="detail"><a href="http://cse.buet.ac.bd/walcom2015/">WALCOM 2015</a>; NSysS <a href="https://cse.buet.ac.bd/nsyss/">2015</a>, <a href="http://cse.buet.ac.bd/nsyss2016/">2016</a>, <a href="https://cse.buet.ac.bd/nsyss2017/">2017</a></div></div>
+      <div class="kv"><div class="what">Founding Member</div><div class="detail"><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a></div></div>
+      <div class="kv"><div class="what">Information and Communication Secretary</div><div class="detail"><a href="https://www.facebook.com/esab.bd">ESAB</a>, Sep 2011 – Nov 2013</div></div>
+      <div class="kv"><div class="what">Judge</div><div class="detail">
+        <ul class="plain small">
+          <li>2nd IBBL-ACC National Science Festival, Jan 2016, Adamjee Cantonment College, Dhaka</li>
+          <li>1st AML-ACC National Science Festival, Dec 2014, Adamjee Cantonment College, Dhaka</li>
+          <li>First Security Islami Bank – Children Science Congress, Aug 2014, National Museum of Science &amp; Technology, Dhaka</li>
+        </ul></div></div>
+      <div class="kv"><div class="what">Problem Setter</div><div class="detail">National High School Programming Contest 2015 (NHSPC'15) Quiz</div></div>
   </div>
 </section>
 
