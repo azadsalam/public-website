@@ -48,7 +48,7 @@ section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:
 .pub-body { flex:1; min-width:0; }
 .pub-title { font-weight:700; }
 .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:2px; color:#fff; }
-.tag.c { background:#1772d0; } .tag.j { background:#2e7d32; } .tag.p { background:#8e6c00; }
+.tag.c { background:#1772d0; } .tag.j { background:#2e7d32; } .tag.p { background:#8e6c00; } .tag.d { background:#6a3d9a; }
 .me { font-weight:700; }
 .pills a { display:inline-block; font-size:13px; padding:0 8px; border:1px solid #cfe0f5; border-radius:10px; margin:4px 4px 0 0; }
 
