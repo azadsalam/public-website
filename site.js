@@ -23,6 +23,6 @@ document.querySelectorAll('.entry').forEach(e => {
 });
 
 // Old one-page links such as index.html#teaching now live on their own pages
-const moved = { research:'research', experience:'experience', awards:'about', projects:'projects', teaching:'teaching', 'teaching-material':'teaching', 'students-projects':'teaching', leadership:'about', 'academic-projects':'projects', contact:'about' };
+const moved = { research:'research', experience:'experience', awards:'awards', projects:'projects', teaching:'teaching', 'teaching-material':'teaching', 'students-projects':'teaching', leadership:'awards', 'academic-projects':'projects' };
 const old = location.hash.slice(1);
 if (document.body.classList.contains('home') && moved[old]) location.replace(moved[old] + '.html#' + old);
