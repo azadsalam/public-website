@@ -6,580 +6,64 @@
   <title>Abdus Salam Azad</title>
   <meta name="description" content="Abdus Salam Azad: research on autonomous agents, reinforcement learning and LLM agents.">
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root { --link:#1772d0; --hover:#f09228; --text:#222; --muted:#666; --line:#e6e6e6; --soft:#f6f8fa; --hl:#ffffd0; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:64px; }
-    body { margin:0; font-family:'Lato',Verdana,Helvetica,sans-serif; font-size:15px; line-height:1.55; color:var(--text); }
-    a { color:var(--link); text-decoration:none; }
-    a:hover, a:focus { color:var(--hover); }
-    img { max-width:100%; }
-    .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-    .muted { color:var(--muted); }
-    .small { font-size:13px; }
-    .note { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
-
-    /* ===== Navigation ===== */
-    .nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
-    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:52px; }
-    .brand { font-weight:700; color:var(--text); font-size:16px; }
-    .nav ul { list-style:none; margin:0; padding:0; display:flex; gap:14px; }
-    .nav ul a { color:var(--text); font-size:13px; padding:6px 0; border-bottom:2px solid transparent; }
-    .nav ul a:hover, .nav ul a.active { color:var(--link); border-bottom-color:var(--link); }
-    .menu-btn { display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:18px; line-height:1; cursor:pointer; }
-
-    /* ===== Sections & headings ===== */
-    section { padding:36px 0 16px; border-bottom:1px solid var(--line); }
-    section:last-of-type { border-bottom:0; }
-    h1 { font-size:30px; font-weight:400; margin:0 0 10px; }
-    h2 { font-size:24px; font-weight:400; margin:0 0 16px; }
-    h3 { font-size:18px; font-weight:700; margin:28px 0 12px; }
-    h4 { font-size:15px; font-weight:700; margin:0; }
-
-    /* ===== Bio ===== */
-    .bio::after { content:''; display:block; clear:both; }
-    .bio-text p { margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
-    .bio-photo { float:right; width:200px; margin:4px 0 10px 24px; shape-outside:circle(50%); }
-    .bio-photo img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; display:block; }
-    .bio-text p.links { text-align:center; }
-    section > p, .entry p.clamp { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
-    .links { text-align:center; }
-
-    /* ===== News (dated one-liners) ===== */
-    .news { list-style:none; padding:0; margin:0; }
-    .news li { display:flex; gap:14px; padding:5px 0; }
-    .news .date { flex:0 0 72px; color:var(--muted); font-size:13px; padding-top:2px; }
-
-    /* ===== Publications (text-first, thumbnail optional) ===== */
-    .pub { display:flex; gap:18px; padding:12px 10px; border-radius:6px; }
-    .pub.highlight { background:var(--hl); }
-    .pub .thumb { flex:0 0 150px; height:100px; border-radius:4px; background:#eef1f5 center/cover; }
-    .pub-body { flex:1; min-width:0; }
-    .pub-title { font-weight:700; }
-    .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:2px; color:#fff; }
-    .tag.c { background:#1772d0; } .tag.j { background:#2e7d32; } .tag.p { background:#8e6c00; }
-    .me { font-weight:700; }
-    .pills a { display:inline-block; font-size:13px; padding:0 8px; border:1px solid #cfe0f5; border-radius:10px; margin:4px 4px 0 0; }
-
-    /* ===== Compact entries (title + 1–2 lines; long text clamps) ===== */
-    .entry { padding:10px 0; border-bottom:1px dashed var(--line); }
-    .entry:last-child { border-bottom:0; }
-    .entry p { margin:4px 0 0; }
-    .entry .meta { color:var(--muted); font-size:13px; }
-    .clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .clamp.open { -webkit-line-clamp:unset; display:block; }
-    .more-link { font-size:13px; background:none; border:0; padding:0; color:var(--link); cursor:pointer; }
-
-    /* ===== Card grid (many short items) ===== */
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
-    .card { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-    .card h4 { margin-bottom:4px; }
-    .card p { margin:0; font-size:14px; color:#444; }
-    .card ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
-
-    /* ===== Collapsible group ===== */
-    details.group { border:1px solid var(--line); border-radius:8px; margin:10px 0; }
-    details.group > summary { cursor:pointer; padding:10px 14px; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-    details.group > summary::-webkit-details-marker { display:none; }
-    details.group > summary::after { content:'+'; font-size:18px; color:var(--muted); }
-    details.group[open] > summary::after { content:'–'; }
-    details.group > summary .count { font-weight:400; color:var(--muted); font-size:13px; margin-left:auto; margin-right:10px; }
-    details.group > .inner { padding:0 14px 10px; }
-
-    .playlists { display:flex; flex-wrap:wrap; gap:8px; }
-    .playlists a { border:1px solid var(--line); background:var(--soft); border-radius:18px; padding:6px 14px; font-size:14px; }
-    /* ===== Video grid ===== */
-    .videos { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
-    .vid { color:var(--text); display:block; }
-    .vid .frame { position:relative; aspect-ratio:16/9; border-radius:6px; background:#dfe3ea center/cover; overflow:hidden; }
-    .vid .frame::after { content:'▶'; position:absolute; inset:0; margin:auto; width:42px; height:30px; border-radius:8px; background:rgba(200,0,0,.85); color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; }
-    .vid .cap { font-size:14px; margin-top:6px; line-height:1.35; }
-    .vid:hover .cap { color:var(--link); }
-
-    /* ===== "Show more" for long lists ===== */
-    [data-limit] > .is-hidden { display:none; }
-    .show-more { display:block; margin:12px auto 0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 16px; color:var(--link); font:inherit; font-size:14px; cursor:pointer; }
-
-    /* ===== Tables ===== */
-    .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    table.data { border-collapse:collapse; width:100%; font-size:14px; }
-    table.data th, table.data td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-    table.data th { background:var(--soft); }
-    table.data td.num { text-align:right; white-space:nowrap; }
-
-    /* ===== Simple link list ===== */
-    ul.plain { margin:0; padding-left:18px; }
-    ul.plain li { margin:4px 0; }
-
-    /* ===== Two-column (Awards | Services) ===== */
-    .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-    .kv-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
-    .kv-grid .kv:last-child { border-bottom:1px dashed var(--line); }
-    .kv { padding:8px 0; border-bottom:1px dashed var(--line); }
-    .kv:last-child { border-bottom:0; }
-    .kv .what { font-weight:700; }
-    .kv .detail { font-size:14px; color:#444; }
-
-    .tldr { margin:6px 0 0; padding-left:0; list-style:none; font-size:14px; color:#444; }
-    .tldr li { position:relative; padding-left:14px; margin:2px 0; }
-    .tldr li::before { content:'›'; position:absolute; left:2px; color:var(--muted); }
-
-    /* ===== Experience ===== */
-    .xp { padding:12px 0; border-bottom:1px dashed var(--line); }
-    .xp:last-child { border-bottom:0; }
-    .xp-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
-    .xp-org { font-weight:700; }
-    .xp-date { color:var(--muted); font-size:13px; white-space:nowrap; }
-    .xp-role { font-style:italic; }
-    .xp ul { margin:4px 0 0; padding-left:18px; font-size:14px; color:#444; }
-    .xp .meta { color:var(--muted); font-size:13px; margin-top:2px; }
-
-    footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 0 40px; }
-
-    /* ===== Tablet ===== */
-    @media (max-width:860px) {
-      .menu-btn { display:block; }
-      .nav ul { display:none; position:absolute; top:52px; left:0; right:0; flex-direction:column; gap:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 6px 12px rgba(0,0,0,.06); }
-      .nav ul.open { display:flex; }
-      .nav ul a { display:block; padding:12px 20px; border-bottom:1px solid var(--line); font-size:15px; }
-      .nav ul a.active { border-bottom-color:var(--line); background:#f3f7fc; }
-      .cols { grid-template-columns:1fr; gap:0; }
-      .kv-grid { grid-template-columns:1fr; }
-    }
-    /* ===== Phone ===== */
-    @media (max-width:600px) {
-      body { font-size:16px; }
-      .wrap { padding:0 16px; }
-      h1 { font-size:26px; text-align:center; }
-      .bio-photo { float:none; width:150px; margin:0 auto 16px; }
-      .pub { flex-direction:column; gap:8px; padding:12px 0; }
-      .pub.highlight { padding:12px 10px; }
-      .pub .thumb { flex-basis:auto; width:100%; height:150px; }
-      .videos { grid-template-columns:1fr 1fr; gap:10px; }
-      .vid .cap { font-size:13px; }
-      .news .date { flex-basis:60px; }
-    }
-  </style>
+  <link href="style.css" rel="stylesheet">
 </head>
-<body>
+<body class="home">
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="#home">A. S. Azad</a>
+    <a class="brand" href="index.html">A. S. Azad</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <ul id="menu">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#academic-projects">Academic Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="teaching.html">Teaching</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </div>
 </nav>
 
 <main class="wrap">
 
-<!-- =================== HOME =================== -->
-<section id="home">
-  <div class="bio">
-    <div class="bio-text">
-      <h1>Abdus Salam Azad</h1>
-      <div class="bio-photo"><img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad"></div>
-      <p>Hi, I am Azad.</p>
-      <p>I build agentic AI, combining reinforcement learning with multimodal LLMs to solve real-world sequential decision-making problems, and bring that research into reliable products.</p>
-      <p>I earned my Ph.D. from UC Berkeley in August 2024. I was incredibly fortunate to be advised by <a href="https://people.eecs.berkeley.edu/~istoica/">Prof. Ion Stoica</a>, as well as to have the rare privilege of collaborating with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html">Prof. Pieter Abbeel</a> at UC Berkeley and with <a href="https://scholar.google.com/citations?user=qS_ugJAAAAAJ&amp;hl=en">Izzeddin Gür</a> and <a href="https://www.afaust.info/">Aleksandra Faust</a> at Google DeepMind. My research was funded by NSF and by Google DeepMind/Brain through the BAIR Commons Research initiative, among others.</p>
-      <p>Since then, I co-founded CreateBud, a passion project I continue to advise. It's a Human-AI teaming platform that helps high school students pursue their own research and ventures. At Wand Synthesis AI, I translated enterprise workflows into multi-agent reasoning harnesses, from taking a business idea to execution to building privacy-safe research datasets from live user queries.</p>
-      <p>Before Berkeley, I was a teaching faculty member at <a href="https://cse.buet.ac.bd/">BUET</a>, my alma mater, where I also architected several national-scale software systems in Bangladesh, leading work across design, development, auditing and policy.</p>
-      <p class="links"><a href="#contact">Email</a> &nbsp;/&nbsp; <a href="https://drive.google.com/file/d/1_7xBqD3tPV-pgGlqDAH4svx5VzMGN4oC/view?usp=sharing">Resume</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
-    </div>
+<section class="hero">
+  <div>
+    <h1>Abdus Salam Azad</h1>
+    <p class="lead">I build agentic AI, combining reinforcement learning with multimodal LLMs to solve real-world sequential decision-making problems, and bring that research into reliable products.</p>
+    <p class="cred">Ph.D., UC Berkeley, 2024, advised by <a href="https://people.eecs.berkeley.edu/~istoica/">Ion Stoica</a>. Collaborated with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html">Pieter Abbeel</a> and Google DeepMind.</p>
+    <p class="links"><a href="about.html#contact">Email</a> &nbsp;/&nbsp; <a href="https://drive.google.com/file/d/1_7xBqD3tPV-pgGlqDAH4svx5VzMGN4oC/view?usp=sharing">Resume</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
   </div>
+  <img src="images/profile-square.jpg" alt="Photo of Abdus Salam Azad">
 </section>
 
-<!-- =================== RESEARCH =================== -->
-<section id="research">
-  <h2>Research</h2>
-  <h3 style="margin-top:0">Selected Publications</h3>
-  <p class="note"><span class="tag c">C</span>conference &nbsp;<span class="tag j">J</span>journal &nbsp;<span class="tag p">P</span>preprint &nbsp; * equal contribution</p>
-
-  <div class="pub">
-    <div class="pub-body">
-      <span class="tag p">P</span><a class="pub-title" href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">MMRC: A Multimodal Actor-Critic Framework for Web Navigation</a><br>
-      <span class="me">Abdus Salam Azad</span><br>
-      <em>Ph.D. Dissertation, UC Berkeley, 2024 (Chapter 4)</em>
-      <ul class="tldr">
-        <li>Multimodal actor-critic framework for web navigation agents built on multimodal LLMs.</li>
-        <li>Improves web navigation performance by up to 24.17%.</li>
-      </ul>
-      <div class="pills"><a href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">preprint</a></div>
-    </div>
-  </div>
-
-  <div class="pub highlight">
-    <div class="pub-body">
-      <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2210.10243">CLUTR: Curriculum Learning via Unsupervised Task Representation Learning</a><br>
-      <span class="me">Abdus Salam Azad</span>, Izzeddin Gur, Jasper Emhoff, Nathaniel Alexis, Aleksandra Faust, Pieter Abbeel, Ion Stoica<br>
-      <em>International Conference on Machine Learning (ICML) 2023</em><br>
-      <span class="muted small">Also at the <a href="https://sites.google.com/view/deep-rl-workshop-neurips-2022">Deep Reinforcement Learning Workshop, NeurIPS</a> 2022</span>
-      <ul class="tldr">
-        <li>Designs diverse tasks and curates a curriculum without supervision to train robust RL agents.</li>
-        <li>Solves the non-stationarity problem of adaptive-teacher Unsupervised Environment Design (UED) algorithms.</li>
-        <li>10.6&times; better zero-shot generalization than the previous state-of-the-art adaptive-teacher UED algorithm.</li>
-      </ul>
-      <div class="pills"><a href="https://drive.google.com/file/d/1clC3HoM2x__ugl11EOOrxMPn0NMaezaA/view?usp=sharing">pdf</a><a href="https://arxiv.org/abs/2210.10243">arxiv</a><a href="https://github.com/clutr/clutr">code</a></div>
-    </div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-body">
-      <span class="tag c">C</span><a class="pub-title" href="https://arxiv.org/abs/2106.10365">Programmatic Modeling and Generation of Real-time Strategic Soccer Environments for Reinforcement Learning</a><br>
-      <span class="me">Abdus Salam Azad*</span>, Edward Kim*, Qiancheng Wu, Kimin Lee, Alberto Sangiovanni-Vincentelli, Ion Stoica, Pieter Abbeel, Sanjit A. Seshia<br>
-      <em><a href="https://aaai.org/Conferences/AAAI-22/">AAAI Conference on Artificial Intelligence (AAAI)</a> 2022</em>
-      <ul class="tldr">
-        <li>Programmatic modeling and generation of probabilistic soccer scenarios to train, test, and debug RL agents.</li>
-        <li>First work to show the benefits of a scenario specification language for modeling strategic RL environments.</li>
-      </ul>
-      <div class="pills"><a href="https://arxiv.org/abs/2106.10365">preprint</a><a href="https://github.com/scenic4RL/scenic4rl/tree/v1">code</a></div>
-    </div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-body">
-      <span class="tag j">J</span><a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/7835722">A Heuristic Initialized Stochastic Memetic Algorithm for MDPVRP With Interdependent Depot Operations</a><br>
-      <span class="me">Abdus Salam Azad</span>, Monirul Islam, Saikat Chakraborty<br>
-      <em><a href="https://ieeexplore.ieee.org/abstract/document/7835722">IEEE Transactions on Cybernetics</a> 2017</em>
-      <ul class="tldr">
-        <li>Genetic algorithm with stochastic local search and initialization that balances exploration and exploitation to avoid premature convergence.</li>
-        <li>New state of the art on 7 of 10 instances of the MDPVRP benchmark, a complex Vehicle Routing Problem variant.</li>
-      </ul>
-      <div class="pills"><a href="https://drive.google.com/file/d/0B-Dd6Nh5I1eYdzhKcHhuTGdtTlE/view?usp=sharing&amp;resourcekey=0-M-bETBVYMAj3KiWcMLvoAg">pdf</a><a href="https://github.com/azadsalam/MDPVRP_Last/tree/master">code</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- =================== EXPERIENCE =================== -->
-<section id="experience">
-  <h2>Experience</h2>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">CreateBud Inc.</span> · <span class="xp-role">Co-Founder &amp; Technical Advisor</span></span><span class="xp-date">May 2026 – Present</span></div>
-    <div class="meta">Formerly CTO &amp; AI Lead</div>
-    <ul><li>Architected a Human-AI teaming platform where students lead Human-AI teams to build (i) a validated MVP and (ii) a research article.</li></ul>
-  </div>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">Wand Synthesis AI Inc.</span> · <span class="xp-role">AI Researcher</span></span><span class="xp-date">Aug 2024 – Sep 2025</span></div>
-    <ul>
-      <li>Turned real user data into a structured dataset that surfaces customer needs for product research, using a multi-agent AI harness.</li>
-      <li>Built an AI pipeline and harness for automated workflows, business modeling, and agent evaluation.</li>
-    </ul>
-    <div class="meta">Mentor: <a href="https://www.ktalamad.com/">Kartik Talamadupula</a></div>
-  </div>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">Google Brain / DeepMind</span> · <span class="xp-role">Graduate Researcher (Google-BAIR Collaboration)</span></span><span class="xp-date">2022 – 2024</span></div>
-    <ul>
-      <li>Developed CLUTR, a curriculum learning algorithm improving zero-shot RL generalization by up to 82%.</li>
-      <li>Designed MMRC, a multimodal actor-critic framework improving web navigation by up to 24.17%.</li>
+<section>
+  <div class="strand">
+    <h2><a href="research.html">Research</a></h2>
+    <ul class="papers">
+      <li><a href="https://escholarship.org/content/qt5fn5r78c/qt5fn5r78c_noSplash_a0914cfd200973443a8eb87c0a31ce7f.pdf">MMRC: Multimodal Actor-Critic for Web Navigation</a> <span>Ph.D. Dissertation 2024</span></li>
+      <li><a href="https://arxiv.org/abs/2210.10243">CLUTR: Curriculum Learning for Robust RL Agents</a> <span>ICML 2023</span></li>
+      <li><a href="https://arxiv.org/abs/2106.10365">Strategic Soccer Environments for RL</a> <span>AAAI 2022</span></li>
     </ul>
   </div>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">Microsoft Research</span> · <span class="xp-role">Research Intern</span></span><span class="xp-date">Jun 2019 – Aug 2019</span></div>
-    <ul>
-      <li>Designed an interactive tool for RL developers to guide and explain state exploration when building Deep Q-Learning agents.</li>
-      <li>Developers achieved a 10% improvement in sample efficiency on control tasks.</li>
-    </ul>
-    <div class="meta">Mentor: <a href="https://www.linkedin.com/in/babakaghazadeh">Babak Aghazadeh</a></div>
+  <div class="strand">
+    <h2><a href="experience.html">Startups &amp; Industry</a></h2>
+    <p>Co-founded CreateBud, a Human-AI teaming platform for high school students. Built multi-agent systems for enterprise workflows at Wand Synthesis AI.</p>
   </div>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">UC Berkeley</span> · <span class="xp-role">Graduate Student Instructor</span></span><span class="xp-date">Fall 2021, Spring 2022</span></div>
-    <ul><li>Taught Structure and Interpretation of Computer Programs and its accompanying advanced lecture series.</li></ul>
+  <div class="strand">
+    <h2><a href="projects.html">National-Scale Systems</a></h2>
+    <p>In Bangladesh, I developed the matching algorithm that assigns ~1.4 million students to colleges, co-designed passport software for 35 regional offices, and designed the central bank's SWIFT architecture.</p>
   </div>
-
-  <div class="xp">
-    <div class="xp-head"><span><span class="xp-org">Bangladesh University of Engineering and Technology</span> · <span class="xp-role">Lecturer</span></span><span class="xp-date">Aug 2014 – Jul 2018</span></div>
-    <ul>
-      <li>Taught 10+ undergraduate CS courses and supervised 70+ student projects (<a href="#teaching">details</a>).</li>
-      <li>Consulted on research and software solutions for the Bangladesh Government and industry (<a href="#projects">details</a>).</li>
-    </ul>
+  <div class="strand">
+    <h2><a href="teaching.html">Teaching &amp; Mentoring</a></h2>
+    <p>Taught 10+ CS courses at BUET and CS 61A at UC Berkeley. EECS Evergreen Award for mentoring undergraduate researchers, 2023 and 2024.</p>
   </div>
-</section>
-
-<!-- =================== AWARDS =================== -->
-<section id="awards">
-  <h2>Awards, Fellowships &amp; Grants</h2>
-  <div class="kv-grid">
-      <div class="kv"><div class="what">Google Graduate Researcher Funding</div><div class="detail">Google-BAIR Research Collaboration, 2024</div></div>
-      <div class="kv"><div class="what">Google Compute Grant</div><div class="detail">Google-BAIR Research Collaboration, 2022–2024</div></div>
-      <div class="kv"><div class="what">EECS Evergreen Award for Undergraduate Researcher Mentoring</div><div class="detail">UC Berkeley, 2023 and 2024</div></div>
-      <div class="kv"><div class="what">William Oldham Fellowship</div><div class="detail">Electrical Engineering and Computer Sciences, UC Berkeley, 2019</div></div>
-      <div class="kv"><div class="what">Best Thesis Poster Award</div><div class="detail">Out of 57 submissions, first undergraduate thesis poster presentation, BUET, 2014 · <a href="http://cse.buet.ac.bd/news/news.php?newsid=93">link</a></div></div>
-      <div class="kv"><div class="what">Gold Prize, Samsung R&amp;D Institute Bangladesh</div><div class="detail">Android Application Development Contest, a nationwide development contest arranged by Samsung R&amp;D Institute Bangladesh, 2013</div></div>
-      <div class="kv"><div class="what">Dean's Honor List</div><div class="detail">BUET, all academic years during Bachelor's degree</div></div>
-      <div class="kv"><div class="what">Undergraduate Scholarship</div><div class="detail">BUET, all academic years during Bachelor's degree, 2010–2014</div></div>
-  </div>
-</section>
-
-<!-- =================== PROJECTS =================== -->
-<section id="projects">
-  <h2>Projects</h2>
-
-  <details class="group" open>
-    <summary>Software Systems: Design, Development &amp; Consultancy <span class="count">9 projects</span></summary>
-    <div class="inner">
-      <p class="muted small" style="margin:0 0 4px">Nationally important government and industry systems I architected, built, or consulted on, mostly as a lecturer at CSE, BUET.</p>
-      <div class="entry">
-        <h4>Government ERP, ICT &amp; Planning Divisions (2017)</h4>
-        <p>Consultant on Bangladesh's first government ERP built from scratch, a paperless-operations template for nine ministries. Defined the specification and architecture of two modules; oversaw vendor selection, development and testing.</p>
-      </div>
-      <div class="entry">
-        <h4>SWIFT Architecture, Bangladesh Bank (2016)</h4>
-        <p>Designed the SWIFT infrastructure for Bangladesh's central bank, covering network design, HSM, LDAP, Alliance Access servers and redundancy.</p>
-      </div>
-      <div class="entry">
-        <h4>Machine Readable Passport System (2015)</h4>
-        <p>Co-designed the MRP software deployed across 35 regional passport offices. Architected the data model and the biometric capture and validation module, and guided the implementation team.</p>
-      </div>
-      <div class="entry">
-        <h4>National College Admission (2018)</h4>
-        <p>Developed the stable matching algorithm, with correctness proof, that assigns ~1.4 million SSC graduates to colleges nationwide based on their ranked preferences.</p>
-      </div>
-      <div class="entry">
-        <h4>Hajj Pre-Registration (2017)</h4>
-        <p>Tested and monitored the national Hajj Pre-Registration System, serving ~127,000 pilgrims annually.</p>
-      </div>
-      <div class="entry">
-        <h4>Interactive Digital Textbooks (2016)</h4>
-        <p>Built trilingual (Arabic, Bengali, English) multimedia e-textbooks for the Madrasah Education Board. Contributed to the Android reader and the e-book authoring system.</p>
-      </div>
-      <div class="entry">
-        <h4>Scholarship Disbursement via Rupali-SureCash (2016)</h4>
-        <p>Government consultant on correctness testing and data verification for nationwide mobile-banking scholarship disbursement, one of the country's largest digital cash transfers.</p>
-      </div>
-      <div class="entry">
-        <h4>Ad Server (2016)</h4>
-        <p>Built a high-traffic ad server for a leading ad agency, serving Bangladesh's most-read news site (~60M monthly pageviews). Designed the client-side ad delivery and selection layer, balancing targeting with strict latency and bandwidth constraints.</p>
-      </div>
-      <div class="entry"><h4>TellTale (2013)</h4><p><strong>Winner, Samsung R&amp;D Institute Bangladesh national Android development contest.</strong> A community based story writing application. The story is written incrementally by different users of the community. Available both as a web application and an Android client. Server side is designed using PHP with CodeIgniter and MySQL.</p></div>
-    </div>
-  </details>
-</section>
-
-<!-- =================== TEACHING =================== -->
-<section id="teaching">
-  <h2>Teaching</h2>
-  <p>I have taught at three institutions. Immediately after obtaining my B.Sc. degree from the Department of CSE, BUET in July 2014, I joined the department as a lecturer (August 2014 – July 2018). There I taught <strong>10+ undergraduate CS courses</strong>, theory and sessional (lab), most with <strong>over 120 students</strong>, and supervised <strong>70+ student projects</strong>. I also taught Simulation and Modeling at MIST, and was a Graduate Student Instructor at UC Berkeley during my Ph.D.</p>
-
-  <h3>Courses Taught</h3>
-  <div class="grid" style="margin-bottom:12px">
-    <div class="card"><h4><a href="https://www.berkeley.edu/">University of California, Berkeley</a></h4>
-      <ul>
-        <li>Graduate Student Instructor, CS 61A: Structure and Interpretation of Computer Programs, and its advanced lecture series <span class="muted">· Fall 2021, Spring 2022</span></li>
-      </ul></div>
-    <div class="card"><h4><a href="https://mist.ac.bd/">Military Institute of Science and Technology (MIST)</a></h4>
-      <ul>
-        <li>Simulation and Modeling <span class="muted">· Spring 2017</span></li>
-      </ul></div>
-  </div>
-  <h4 style="margin:4px 0 10px"><a href="https://www.buet.ac.bd/">Bangladesh University of Engineering and Technology (BUET)</a> <span class="muted small" style="font-weight:400">· Aug 2014 – Jul 2018</span></h4>
-  <div class="grid">
-    <div class="card"><h4>AI &amp; Machine Learning</h4>
-      <ul>
-        <li>Artificial Intelligence Theory <span class="muted">· Jan 2015, Jan 2016</span></li>
-        <li>Artificial Intelligence Sessional <span class="muted">· Jan 2015, Jan 2016</span></li>
-        <li>Machine Learning Sessional <span class="muted">· Jan 2015, Jul 2015 (60 students)</span></li>
-      </ul></div>
-    <div class="card"><h4>Programming Languages</h4>
-      <ul>
-        <li>Structured Programming Language (C) Sessional <span class="muted">· Jan 2015</span></li>
-        <li>Assembly Language Programming <span class="muted">· Jul 2014, Jul 2016</span></li>
-      </ul></div>
-    <div class="card"><h4>Software Development</h4>
-      <ul>
-        <li>Software Development Sessional <span class="muted">· Jul 2017</span></li>
-        <li>Software Engineering and Information System Design Sessional <span class="muted">· Jul 2016</span></li>
-      </ul></div>
-    <div class="card"><h4>Microcontrollers &amp; Hardware</h4>
-      <ul>
-        <li>Microprocessors and Microcontrollers Theory <span class="muted">· Jul 2015, Jan 2017</span></li>
-        <li>Microprocessors and Microcontrollers Sessional <span class="muted">· Jul 2015, Jan 2016, Jan 2017, Jul 2017</span></li>
-        <li>Computer Interfacing Sessional <span class="muted">· Jul 2016 (~40 students)</span></li>
-      </ul></div>
-    <div class="card"><h4>Theory &amp; Others</h4>
-      <ul>
-        <li>Theory of Computation <span class="muted">· Jul 2016</span></li>
-        <li>Technical Writing and Presentation <span class="muted">· Jan 2015</span></li>
-        <li>Digital Electronics and Pulse Techniques <span class="muted">· Jul 2014</span></li>
-        <li>Digital Electronics and Pulse Techniques Sessional <span class="muted">· Jul 2014</span></li>
-      </ul></div>
-  </div>
-
-  <h3>Project Supervision</h3>
-  <p>I have supervised quite a few undergraduate software and hardware projects. A summary is given here. You can also find the <a href="#students-projects">project videos</a> below.</p>
-  <div class="table-wrap">
-    <table class="data">
-      <tr><th>Course</th><th>Students</th><th>Projects</th><th>Semester</th></tr>
-      <tr><td>CSE 324: Software Development</td><td class="num">22</td><td class="num">11</td><td>Jul 2017</td></tr>
-      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">120</td><td class="num">60</td><td>Jan 2017</td></tr>
-      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">60</td><td class="num">32</td><td>Jan 2016</td></tr>
-      <tr><td>CSE 316: Microprocessors and Microcontrollers Sessional (jointly)</td><td class="num">118</td><td class="num">60</td><td>Jul 2015</td></tr>
-      <tr><td>CSE 106: Structured Programming Language</td><td class="num">19</td><td class="num">10</td><td>Jan 2015</td></tr>
-    </table>
-  </div>
-
-  <h3 id="teaching-material">Teaching Material</h3>
-  <p class="muted small">We internally share most of the teaching materials in <a href="http://cse.buet.ac.bd/moodle/">Moodle</a> for our courses. I am sharing some of my prepared materials here, too.</p>
-  <div class="grid">
-    <div class="card"><h4>Machine Learning</h4>
-      <p>Materials on Decision Trees, Linear and Logistic Regression, Neural Networks, and CNN. I have also given talks and tutorials at <a href="http://old.green.edu.bd/index.php/department-of-cse/730">Green University, Bangladesh</a> and Samsung R&amp;D Bangladesh on WEKA and CNN. <a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYTHpZUVlfU0hBcW8">Materials</a></p></div>
-    <div class="card"><h4>Artificial Intelligence Sessional</h4>
-      <ul>
-        <li><a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYSTlGMUxtTnJOM00">Solving “Flood-It” using A* search</a></li>
-        <li><a href="https://drive.google.com/drive/folders/0B-Dd6Nh5I1eYS0YzT3c2d0ZqMTg?usp=sharing">Travelling Salesman Problem with local search</a></li>
-        <li><a href="https://drive.google.com/open?id=0B-Dd6Nh5I1eYdm1CMGlnMXlVY00">Alpha-Beta pruning agents for two-player games</a></li>
-      </ul></div>
-    <div class="card"><h4>Microcontrollers Sessional</h4>
-      <ul>
-        <li><a href="https://docs.google.com/document/d/1h73ogTL1YoT8x02egaoEzfPHgZn1vsxXG5rnmNpjfTo/edit?usp=sharing">AVR: Polling &amp; External Interrupt for Digital IO</a></li>
-        <li><a href="https://docs.google.com/document/d/1vBv38EOGM-Bvn2SCUHUE8iZCimaciyhjn0eEL9ueWbU/edit?usp=sharing">Bicolor LED matrix with ATmega32: static, flash, and rotating display</a></li>
-        <li><a href="https://docs.google.com/document/d/1vhEXWvLbW2bRiCUVzfd7ghD1L1BWRKs9n-36r9TMDT0/edit?usp=sharing">ADC and LCD module with ATmega32</a></li>
-      </ul></div>
-  </div>
-  <p class="muted small"><em>I extensively use Google to find resources while preparing the materials and I try to acknowledge the sources I use. However, by mistake I might have missed some references. If you see any such unacknowledged reference, please let me know. Thanks.</em></p>
-
-  <h3 id="students-projects">Student Mentorship: Embedded Systems</h3>
-  <p class="muted small">As part of CSE 316: Microprocessor and Microcontroller Sessional, students complete a project using the ATmega32. Most offerings produce a number of awesome projects. Each tile opens the video on YouTube.</p>
-  <h4 style="margin:0 0 8px">Playlists</h4>
-  <div class="playlists">
-    <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U7eoUVyAyJ0f0M6l_CTot30">▶ January 2017</a>
-    <a href="https://www.youtube.com/watch?v=ffhUsx_OedA&amp;list=PLW05EyVnaEOGUPdlTfO-L7ZKQliHrqD-i">▶ January 2016</a>
-    <a href="https://www.youtube.com/playlist?list=PLeQab8wOM6U4cQuwCaiSwcwzrc84xdFIC">▶ July 2015</a>
-  </div>
-  <h4 style="margin:16px 0 8px">Featured videos</h4>
-  <div class="videos" data-limit="6">
-    <a class="vid" href="https://www.youtube.com/watch?v=ffhUsx_OedA"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/ffhUsx_OedA/hqdefault.jpg')"></div><div class="cap">Low Cost CNG Meter</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=sashjo0Djfg"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/sashjo0Djfg/hqdefault.jpg')"></div><div class="cap">GPS Navigator for Runners</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=zrXoMmvHLKM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/zrXoMmvHLKM/hqdefault.jpg')"></div><div class="cap">Smart Sleeping Mat: Monitoring Sleeping Positions of Heart Patients</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=EQspIUsRKQ0"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/EQspIUsRKQ0/hqdefault.jpg')"></div><div class="cap">Science Combat</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=CCYiNa1wtP4"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/CCYiNa1wtP4/hqdefault.jpg')"></div><div class="cap">BB-8: A Robot Inspired From Star Wars</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=qtvAje42GIo"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/qtvAje42GIo/hqdefault.jpg')"></div><div class="cap">Chocolate Canon: A Hand Gesture Based Remote Object Dispatcher</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=XKFDJ7eX0XM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/XKFDJ7eX0XM/hqdefault.jpg')"></div><div class="cap">Micro Ping Pong: A Hand Gesture Based Ping Pong Game</div></a>
-    <a class="vid" href="https://www.youtube.com/watch?v=L5_0OlfjsEM"><div class="frame" style="background-image:url('https://i.ytimg.com/vi/L5_0OlfjsEM/hqdefault.jpg')"></div><div class="cap">Light Following Robot</div></a>
-  </div>
-</section>
-
-<!-- =================== LEADERSHIP =================== -->
-<section id="leadership">
-  <h2>Leadership &amp; Service</h2>
-  <div class="kv-grid">
-      <div class="kv"><div class="what">Reviewer</div><div class="detail">NeurIPS, ICML, AAAI, IEEE Transactions on Cybernetics</div></div>
-      <div class="kv"><div class="what">Organizing Committee Member</div><div class="detail"><a href="http://cse.buet.ac.bd/walcom2015/">WALCOM 2015</a>; NSysS <a href="https://cse.buet.ac.bd/nsyss/">2015</a>, <a href="http://cse.buet.ac.bd/nsyss2016/">2016</a>, <a href="https://cse.buet.ac.bd/nsyss2017/">2017</a></div></div>
-      <div class="kv"><div class="what">Founding Member</div><div class="detail"><a href="https://www.facebook.com/esab.bd">Engineering Students Association of Bangladesh (ESAB)</a></div></div>
-      <div class="kv"><div class="what">Information and Communication Secretary</div><div class="detail"><a href="https://www.facebook.com/esab.bd">ESAB</a>, Sep 2011 – Nov 2013</div></div>
-      <div class="kv"><div class="what">Judge</div><div class="detail">
-        <ul class="plain small">
-          <li>2nd IBBL-ACC National Science Festival, Jan 2016, Adamjee Cantonment College, Dhaka</li>
-          <li>1st AML-ACC National Science Festival, Dec 2014, Adamjee Cantonment College, Dhaka</li>
-          <li>First Security Islami Bank – Children Science Congress, Aug 2014, National Museum of Science &amp; Technology, Dhaka</li>
-        </ul></div></div>
-      <div class="kv"><div class="what">Problem Setter</div><div class="detail">National High School Programming Contest 2015 (NHSPC'15) Quiz</div></div>
-  </div>
-</section>
-
-<!-- =================== ACADEMIC PROJECTS =================== -->
-<section id="academic-projects">
-  <h2>Academic Projects</h2>
-
-  <details class="group" open>
-    <summary>Masters' Projects <span class="count">3 projects</span></summary>
-    <div class="inner">
-      <div class="entry">
-        <h4>Finding and Describing Images with Sentences <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/1014052021.pdf">[PDF]</a></h4>
-        <p class="clamp">Relating images with sentences for retrieval requires identifying objects within images and understanding their semantic composition, which is a very challenging task. In this study, we inspected some of the state-of-the-art methods on searching images with sentence description.</p>
-        <button class="more-link">more</button>
-        <p class="meta">Supervisor: <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=eunus">Prof. Mohammed Eunus Ali</a></p>
-      </div>
-      <div class="entry">
-        <h4>Investigating Fraudulent Behavior on Ad Networks <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/ns.pdf">[PDF]</a></h4>
-        <p class="clamp">An investigation on the common fraudulent behaviors encountered from the view point of a member of the ad network and the state-of-the-art techniques to tackle these issues.</p>
-        <p class="meta">Supervisor: Assistant Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=anindyaiqbal">Anindya Iqbal</a></p>
-      </div>
-      <div class="entry">
-        <h4>Content Based Image Retrieval <a class="small" href="http://teacher.buet.ac.bd/azadsalam/publications/tetra_patterns.pdf">[Slides]</a></h4>
-        <p class="clamp">Implementation of a paper on content-based image retrieval based on local tetra patterns.</p>
-        <p class="meta">Supervisor: Associate Prof. <a href="http://cse.buet.ac.bd/faculty/facdetail.php?id=mmislam">Md. Monirul Islam</a></p>
-      </div>
-    </div>
-  </details>
-
-  <details class="group">
-    <summary>Undergraduate Projects <span class="count">11 projects</span></summary>
-    <div class="inner">
-      <div class="grid" data-limit="6">
-        <div class="card"><h4>Machine Learning &amp; Pattern Recognition</h4><p>Decision Tree (ID3), K-Nearest Neighbor, Naive Bayes, Neural Networks, Semi-supervised and Ensemble Learning (Bagging, Boosting), K-means &amp; Bisecting K-means.</p></div>
-        <div class="card"><h4>Climate Portal for Bangladesh</h4><p>Web app to visualize and analyze climate data (1947–2009, 37 stations): regression, Mann-Kendall trend test, Sen's slope, and agricultural forecast. PHP, CodeIgniter, MySQL.</p></div>
-        <div class="card"><h4>Map Tracking Robot</h4><p>A robot that tracks a map, built with EPuck using its IR sensors and camera.</p></div>
-        <div class="card"><h4>4-bit Microprocessor</h4><p>MIPS-based 4-bit processor with an interpreter, single-stage pipelining, microprogrammed control unit and separate data and instruction RAM.</p></div>
-        <div class="card"><h4>Mega-Structure Modeling: Saint Basil's Cathedral</h4><p>A 3D model of Saint Basil's Cathedral, Russia, using OpenGL in C++.</p></div>
-        <div class="card"><h4>Physics Simulator: A Ball Shooter Game</h4><p>A 3D OpenGL game implementing basic physics according to Newton's laws of dynamics.</p></div>
-        <div class="card"><h4>Weather Buddy</h4><p>An Android weather forecast app. Server side in PHP with CodeIgniter and MySQL.</p></div>
-        <div class="card"><h4>Automatic Door with Color Pattern Lock</h4><p>An automatic door with a 3-color, Android-style pattern lock, built with an ATmega32 microcontroller and PIR sensor.</p></div>
-        <div class="card"><h4>C Code Beautifier</h4><p>Formats C code in Allman style. Built with C and iGraphics, a 2D OpenGL library.</p></div>
-        <div class="card"><h4>Remote Desktop Access</h4><p>Remote control, desktop sharing, chat and file transfer between computers. Java RMI and socket programming over TCP/IP.</p></div>
-        <div class="card"><h4>Twin Game</h4><p>A Java board game on a grid of Bangla letters: clear the board by linking identical pairs with a line that bends at most twice, as fast as possible.</p></div>
-      </div>
-    </div>
-  </details>
-</section>
-
-<!-- =================== CONTACT =================== -->
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Email: salam_azad at berkeley dot edu, azadsalam2611 at gmail dot com</p>
-  <p><a href="https://scholar.google.com/citations?user=3h3FvhwAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;·&nbsp; <a href="https://github.com/azadsalam">GitHub</a></p>
 </section>
 
 </main>
 
-
 <footer>Website template adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>. Want to reuse this layout? Start from <a href="template.html">template.html</a>.</footer>
 
-<script>
-  // Phone menu
-  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', menu.classList.toggle('open')));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
-
-  // Highlight the tab for the section in view
-  const links = [...menu.querySelectorAll('a')];
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section').forEach(sec => io.observe(sec));
-
-  // "Show more" for any list with data-limit
-  document.querySelectorAll('[data-limit]').forEach(list => {
-    const n = +list.dataset.limit, items = [...list.children];
-    if (items.length <= n) return;
-    items.slice(n).forEach(i => i.classList.add('is-hidden'));
-    const b = document.createElement('button');
-    b.className = 'show-more';
-    const label = () => b.textContent = list.classList.contains('expanded') ? 'Show less' : `Show all ${items.length}`;
-    label();
-    b.onclick = () => { list.classList.toggle('expanded'); items.slice(n).forEach(i => i.classList.toggle('is-hidden')); label(); };
-    list.after(b);
-  });
-
-  // "more" on clamped descriptions
-  document.querySelectorAll('.entry').forEach(e => {
-    const p = e.querySelector('.clamp'), b = e.querySelector('.more-link');
-    if (p && b) b.onclick = () => { p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'less' : 'more'; };
-  });
-</script>
+<script src="site.js"></script>
 </body>
 </html>
